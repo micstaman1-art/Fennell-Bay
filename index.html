@@ -31,7 +31,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 .wx{position:absolute!important;inset:0;overflow:hidden;pointer-events:none}.wx .rain,.wx .gusts{display:none}.wet .wx .rain,.windy .wx .gusts{display:block}
 .rain{position:absolute;inset:0 -20%;transform:skewX(-7deg)}.windy .rain{transform:skewX(-24deg)}
 .rain i{position:absolute;inset:-240px 0 0;will-change:transform;animation:rain .85s linear infinite;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='240'%3E%3Cg stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 20v26M70 96v22M112 38v28M150 150v24M196 70v26M44 170v28M94 206v20M176 214v18M206 4v16M132 108v18'/%3E%3C/g%3E%3C/svg%3E")}
-.rain i+i{animation-duration:.6s;opacity:.4;background-position:90px 0;display:none}.pouring .rain i+i{display:block}.pouring .rain i{opacity:.75}
+.rain i+i{animation-duration:.6s;opacity:.4;background-position:90px 0;display:none}.rain i+i+i{animation-duration:.48s;background-position:35px 60px;background-size:170px 240px}.pouring .rain i+i{display:block}.pouring .rain i{opacity:.95}.pouring .rain i+i{opacity:.8}.pouring .rain{transform:skewX(-11deg)}.pouring.windy .rain{transform:skewX(-26deg)}.pouring .gloom{opacity:1!important}.pouring .wx:after{content:'';position:absolute;inset:0;background:linear-gradient(#26394a66,#5d7486 78%,#5d748600);opacity:.42}
 @keyframes rain{to{transform:translate3d(0,240px,0)}}
 .gusts svg{position:absolute;left:0;width:20em;height:3.6em;overflow:visible;transform:translate3d(-24em,0,0);animation:gust 5s linear infinite;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.7}
 .gusts b{position:absolute;left:0;width:.95em;height:.5em;border-radius:100% 0;background:#6f9a3e;transform:translate3d(-3em,0,0);animation:leaf 4s linear infinite}.gusts b:nth-of-type(even){background:#b9822f}
@@ -80,6 +80,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #tv .when{position:absolute;left:3em;top:1em}#tv .when h1{font-size:1.75em}#tv .clock{font-size:4.9em;line-height:1;margin:.04em 0}#tv .when p{font-size:1.75em;font-weight:600}#now{color:#fff;margin-top:.4em;width:max-content;white-space:nowrap}#now .wxb{background:#062a3ab8}#tv #now p{font-size:1em;line-height:1.25}.wxs{display:flex;gap:.6em;align-items:stretch}.wxb{border-radius:.6em;padding:.45em .8em;display:grid;align-content:center}.wxb p{font-weight:600}.wxb .small{display:flex;align-items:baseline;gap:.5em;font-weight:600;line-height:1.25}.small b{font:400 1.6em/1.2 "Paytone One",sans-serif}.small span::first-letter{text-transform:uppercase}.small span{display:block}
 .nowrow{display:flex;align-items:center;gap:.7em;font-weight:600;line-height:1.2}.nowrow b{font:400 2.5em/1.15 "Paytone One",sans-serif}.nowrow span{display:block}.nowrow span::first-letter{text-transform:uppercase}#tv .nowrow{font-size:1.05em}.fc{margin:-4px 0 16px}.fc p{color:var(--soft)}.fc .wxb{background:var(--fill);border-radius:8px;padding:10px 12px;flex:1}.fc .nowrow b{font-size:2.1em}
 #sign{z-index:3;position:absolute;right:3.2em;top:.65em;display:flex;align-items:center;gap:.7em;background:#fff;color:#0c2a36;border-radius:.4em;padding:.35em .35em .35em .9em}#sign svg,#sign .noqr{width:5.5em;height:5.5em;display:block}#sign b{font:400 1.1em/1.15 "Paytone One",sans-serif}
+#nye{position:absolute;z-index:3;right:14.6em;top:.65em;background:#0c2a36e0;color:#fff;border-radius:.4em;padding:.45em .9em .55em;text-align:center;font-weight:600;font-size:.95em;line-height:1.25}#nye[hidden]{display:none}#nye b{display:block;font:400 1.3em/1.2 "Paytone One",sans-serif;color:#ffd45e;font-variant-numeric:tabular-nums}
 #codeis{display:block;font:600 .84em/1.3 Figtree,sans-serif;margin-top:.35em}#codeis[hidden]{display:none}#codeis span{display:block;font-weight:800;font-size:1.15em}
 #tv .low{font-size:.8em;display:grid;grid-template-columns:27fr 41fr 32fr;min-height:0}
 #tv h2{font-size:2em;margin-bottom:.45em}
@@ -105,6 +106,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #live .card{align-self:flex-start;max-height:100%;width:100%;margin:0 .25em .2em 0;background:#fff;color:#0c2a36;box-shadow:.2em .25em 0 #6d4c3380;padding:.8em 1.1em;overflow:hidden;overflow-wrap:anywhere}#live .card h3{font-size:1.55em;line-height:1.22;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#live .card>small{display:block;font-size:1.05em;font-weight:600;color:#4b6671;margin:.15em 0 .6em}
 #live .say{font-size:1.25em;line-height:1.28;padding:.4em .7em;margin-top:.4em;background:#e3f2f4;border-radius:.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .opt{position:relative;display:flex;justify-content:space-between;gap:.8em;align-items:center;overflow:hidden;background:#e3f2f4;border-radius:.4em;font-weight:600;text-align:left}.opt i{position:absolute;inset:0 auto 0 0;background:#9ed3dc}.opt span,.opt b{position:relative;overflow-wrap:anywhere}#live .opt{font-size:1.25em;padding:.36em .7em;margin-top:.36em;line-height:1.25}#live .opt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note .ins{font-size:.88em;margin-top:.3em;padding:.3em .6em;background:#e3f2f4;color:#0c2a36;border-radius:.35em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#live .insay{-webkit-line-clamp:5}
 .note{background:#fff;color:#0c2a36;padding:.45em .9em;margin-bottom:.5em;box-shadow:.2em .25em 0 #6d4c3380;font-size:1.25em;line-height:1.3;overflow-wrap:anywhere}
 .bins{display:flex;align-items:center;gap:.8em;white-space:normal}.bins>span{display:flex;gap:.25em;flex:none}.bins svg{height:3.1em;width:auto;display:block}.bins b,.bins small{display:block}.bins b{font-weight:800}.paper.bins small{color:var(--soft);font-size:15px}
 .note.pin{background:#ffc93c}.note p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.note small{font-size:.82em;font-weight:600;opacity:.8}
@@ -120,7 +122,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 .flag{background:#ffc93c;color:#0c2a36;font-weight:600;font-size:14px;padding:6px 16px;text-align:center}.flag button{border:0;background:none;text-decoration:underline;font-weight:800;min-height:32px}
 #tv .flag{position:absolute;top:0;left:34vw;width:27vw;z-index:4;border-radius:0 0 8px 8px}
 @media(max-width:899px),(orientation:portrait){#tv{--u:9px;font-size:11.5px;height:auto;min-height:100vh;display:block;overflow:visible}#tv .sky{height:540px}#tv .when{left:16px;top:64px}#tv .clock{font-size:5em}#tools{left:16px;right:auto;top:10px;bottom:auto}
-#tv.idle #tools{opacity:1;pointer-events:auto}#sign{right:16px;top:auto;bottom:16px}.stage{height:330px;flex:none}#tv .low{display:block}#left{margin:16px}#ahead{padding:12px 16px 20px;display:block}#roll{flex:none}#more{display:block;margin:auto;padding:16px 40px 4px}#less{top:4px;padding:16px 40px}#jetty{margin:0 16px;padding-bottom:20px;grid-template-rows:auto}#plane{top:19em}#plane span{max-width:75vw}#tv .flag{position:static;width:auto}}
+#tv.idle #tools{opacity:1;pointer-events:auto}#sign{right:16px;top:auto;bottom:16px}#nye{right:16px;top:64px}.stage{height:330px;flex:none}#tv .low{display:block}#left{margin:16px}#ahead{padding:12px 16px 20px;display:block}#roll{flex:none}#more{display:block;margin:auto;padding:16px 40px 4px}#less{top:4px;padding:16px 40px}#jetty{margin:0 16px;padding-bottom:20px;grid-template-rows:auto}#plane{top:19em}#plane span{max-width:75vw}#tv .flag{position:static;width:auto}}
 </style>
 <main id="tv" hidden>
  <div class="sky"><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div>
@@ -129,6 +131,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
   <div id="test" role="group" aria-label="Test mode" hidden></div>
   <div id="plane" role="status"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 32Q14 20 40 22L104 26L116 8H120L116 36Q70 46 30 42Q12 42 8 32Z" fill="#ffc93c"/><path d="M34 26L48 6H64L58 26Z" fill="#fff"/><path d="M36 38L50 54H66L62 38Z" fill="#e0a913"/><rect x="3" y="16" width="4" height="32" rx="2" fill="#062a3a"/><path d="M22 23L30 14H42L44 23Z" fill="#8fd4ea"/></svg><u></u><span></span></div>
   <div id="say" role="status" hidden><p></p><small></small></div>
+  <div id="nye" hidden></div>
   <div id="sign"><b>Scan<br>to join<small id="codeis" hidden></small></b><div id="qr"></div></div>
  </div>
  <div class="low"><div id="left"><section id="tday"></section><figure id="cam" class="cam" hidden><div><img alt="The lake from Belmont" hidden></div><figcaption><span class="shotat"></span>, <a href="https://www.windy.com/webcams/1638846846" target="_blank" rel="noopener">Windy.com</a></figcaption></figure></div><section id="ahead"><h2>Coming up</h2><div id="roll" tabindex="0" role="region" aria-label="Coming up"></div><button id="more" aria-label="Show later days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button><button id="less" class="end" aria-label="Show earlier days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button></section><div id="jetty"><section id="notes"></section><section id="shop"></section><section id="live"></section></div></div>
@@ -155,10 +158,10 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 input:not([type=checkbox]),textarea,select{width:100%;min-height:48px;padding:10px 12px;font-size:16px;border:2px solid var(--line);border-radius:8px;background:var(--bg)}
 #tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 4px env(safe-area-inset-bottom,0px);z-index:5}
 #tabs button{flex:1;max-width:130px;min-height:60px;border:0;padding:0;background:none;font-size:12px;letter-spacing:-.02em;font-weight:600;color:var(--soft);display:grid;justify-items:center;align-content:center;gap:3px}#tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#tabs [aria-current=page]{color:var(--go);font-weight:800}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:22px}.three .btn{padding:10px 4px;display:grid;justify-items:center;gap:4px;font-size:15px}.three svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}.three .btn{padding:10px 4px;display:grid;justify-items:center;gap:4px;font-size:15px}.three svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .post{border-top:1px solid var(--line);padding:18px 0}.post h3{font-size:19px!important;line-height:1.3;overflow-wrap:anywhere}.post .by{color:var(--soft);font-size:14px;margin:2px 0 10px}.post .pola{width:min(100%,320px);margin:4px auto 12px;padding:12px 12px 0;border:0;font-size:16px;text-align:inherit}.post .pola img{aspect-ratio:1}.post .opt{width:100%;border:2px solid transparent;color:#0c2a36;min-height:48px;padding:8px 12px;margin-top:8px;font-size:16px}.post .opt[aria-pressed=true]{border-color:#0b6078}.post .opt small{display:block;font-weight:400;font-size:13px}
 .post .re{background:var(--fill);border-radius:8px;padding:9px 12px;margin-top:8px;overflow-wrap:anywhere;display:flex;gap:10px;justify-content:space-between;align-items:center}.post .re small{color:var(--soft)}.post .re .edit{min-height:32px;font-size:14px}.post footer{display:flex;gap:18px;align-items:center;margin-top:8px}.heart{display:flex;gap:7px;align-items:center}.heart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.heart[aria-pressed=true]{color:#c2203c}.heart[aria-pressed=true] svg{fill:currentColor}@media(prefers-color-scheme:dark){.heart[aria-pressed=true]{color:#ff8095}}
-.pre{display:block;max-width:100%;max-height:38vh;margin:0 auto 14px;border-radius:6px}.big{padding:0!important;background:#000!important;max-width:min(900px,100vw)!important}.big img{display:block;width:100%;max-height:84vh;object-fit:contain}.big .btn{display:block;margin:12px auto}
+.inb{background:var(--fill);color:var(--ink,inherit);border-radius:8px;padding:10px 12px;margin:10px 0 4px;white-space:normal}.inb p{overflow-wrap:anywhere;margin-bottom:8px;font-size:16px}.inb>div{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.pre{display:block;max-width:100%;max-height:38vh;margin:0 auto 14px;border-radius:6px}.big{padding:0!important;background:#000!important;max-width:min(900px,100vw)!important}.big img{display:block;width:100%;max-height:84vh;object-fit:contain}.big .btn{display:block;margin:12px auto}
 #gate{position:fixed;inset:0;z-index:20;background:#0b5a73;color:#fff;display:grid;place-items:center;padding:20px;overflow:auto}#gate[hidden]{display:none}#gate div{width:min(100%,380px);display:grid;gap:12px}#gate h2{font-size:34px}#gate label{font-weight:600;font-size:18px}#gate input{font-size:20px!important;background:#fff!important;color:#0c2a36;border:3px solid #fff!important}#gate input:focus{outline:3px solid #ffc93c}#gate p{font-size:15px;min-height:3em}#gate .btn{background:#ffc93c;color:#0c2a36}#gate .btn:disabled{opacity:.6}
 dialog{border:0;border-radius:14px 14px 0 0;background:var(--bg);color:var(--ink);width:100%;max-width:560px;margin:auto auto 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}dialog::backdrop{background:#04161fb0}@media(min-width:700px){dialog{margin:auto;border-radius:14px;padding:24px}}
 dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display:block;font-weight:600;margin:0 0 14px;border:0;padding:0}dialog label small{display:block;font-weight:400;color:var(--soft)}
@@ -254,6 +257,7 @@ function drawLive(deal){ // TV: one question or poll, or two photos, at a time
   else if(pg[0].type==='photo')h=pg.map(p=>`<figure class="pola${pg.length<2?' one':''}" style="margin:0">${img(p.id,p.text)}<p>${E(p.text||'')}</p><small>${E(name(p.by))}</small></figure>`).join('');
   else{const p=pg[0],by=`<small>${E(name(p.by))}, ${ago(p.at).replace(/^To/,'to')}</small>`;
     if(p.type==='poll'){const v=votes(p);h=`<div class="card"><h3>${E(p.text)}</h3>${by}${v.o.map(o=>`<div class="opt"><i style="width:${o.pc}%"></i><span>${E(o.t)}</span><b>${o.w.length}</b></div>`).join('')}</div>`}
+    else if(p.type==='in')h=`<div class="card"><h3>${E(p.text)}</h3>${by}<div class="say insay">${inTV(p)}</div>${replies(p).slice(-2).map(x=>`<div class="say"><b>${E(name(x.by))}</b> ${E(x.text)}</div>`).join('')}</div>`;
     else{const a=replies(p),n=a.length;h=`<div class="card"><h3>${E(p.text)}</h3>${by}${a.slice(-3).map(x=>`<div class="say"><b>${E(name(x.by))}</b> ${E(x.text)}</div>`).join('')||'<div class="say">No answers yet. Scan the code to help out.</div>'}${n>3?`<small style="margin-top:.5em">And ${n-3} more on your phone</small>`:''}</div>`}}
   if(h===lhtml&&$('#live').firstChild)return;const fresh=lhtml&&(h.match(/data-pic="[^"]+"|<h3>.*?<\/h3>/g)||[]).join()!==(lhtml.match(/data-pic="[^"]+"|<h3>.*?<\/h3>/g)||[]).join();lhtml=h;
   $('#live').innerHTML=`<h2>Live</h2><div class="stage${fresh?' in':''}">${h}</div>`;loadPics();
@@ -263,11 +267,11 @@ function postCard(p){
   const id=E(p.id),a=replies(p),h=on(p.hearts),mine=h.includes(me);let body;
   if(p.type==='photo')body=`<button class="pola" data-a="zoom" data-id="${id}" aria-label="Open photo">${img(p.id,p.text)}<p>${E(p.text||'')}</p></button>`;
   else if(p.type==='poll'){const v=votes(p);body=`<h3>${E(p.text)}</h3><div class="by">${v.n?v.n+(v.n===1?' vote':' votes'):'No votes yet. Tap one.'}</div>${v.o.map(o=>`<button class="opt" data-a="vote" data-id="${id}" data-k="${o.k}" aria-pressed="${o.w.includes(me)}"><i style="width:${o.pc}%"></i><span>${E(o.t)}${o.w.length?`<small>${E(o.w.map(name).join(', '))}</small>`:''}</span><b>${o.w.length}</b></button>`).join('')}`}
-  else body=`<h3>${E(p.text)}</h3>`;
+  else body=`<h3>${E(p.text)}</h3>${p.type==='in'?inBox(p,'posts'):''}`;
   return`<article class="post">${body}${a.map(x=>`<div class="re"><span><b>${E(name(x.by))}</b> ${E(x.text)} <small>${ago(x.at).replace(/^To/,'to')}</small></span>${x.by===me?`<button class="edit" data-a="unreply" data-id="${id}" data-k="${E(x.id)}">Delete</button>`:''}</div>`).join('')}
   <div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${ago(p.at).replace(/^To/,'to')}</div><footer><button class="edit heart" data-a="heart" data-id="${id}" aria-pressed="${mine}" aria-label="Love this">${HEART}${h.length||''}</button><button class="edit" data-a="reply" data-id="${id}">${p.type==='ask'?'Answer':'Reply'}</button><button class="edit" data-a="post" data-id="${id}">Edit</button></footer></article>`;
 }
-function livePage(){const l=posts();return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button></div>${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask the family something, or start a poll. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">Posts disappear after 24 hours.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
+function livePage(){const l=posts();return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button><button class="btn" data-a="askin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-4 3-6 6.500-6 2 0 3.700.6 5 1.800M15 19l2.500 2.500L22 16.500"/></svg>Who's in?</button></div>${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask something, start a poll or see who\'s in. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">Posts disappear after 24 hours.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
 
 /* ---- storage: one small adapter, so moving to another host means replacing only this block ---- */
 const settled={};
@@ -275,7 +279,7 @@ function take(col,docs,sure){ // new contents of one collection
   const old=S[col];
   if(settled[col])for(const[id,d]of Object.entries(docs)){
     if(col==='meals'){const was=on(old[id]?.cooks),fresh=on(d.cooks).filter(p=>!was.includes(p));if(fresh.length)announce(`${name(fresh[0])} is cooking ${id.slice(11)} ${rel(id.slice(0,10)).replace(/^To/,'to')}`)}
-    else if(!old[id]&&d.by){const w=name(d.by);if(col==='events')announce(`${w} added: ${d.title}`);if(col==='notices')announce(`New notice from ${w}`);if(col==='posts'){lpos=0;announce(d.type==='photo'?`${w} shared a photo`:d.type==='poll'?`${w} wants your vote: ${d.text}`:`${w} asks: ${d.text}`)}}
+    else if(!old[id]&&d.by){const w=name(d.by);if(col==='events')announce(`${w} added: ${d.title}`);if(col==='notices')announce(`New notice from ${w}`);if(col==='posts'){lpos=0;announce(d.type==='photo'?`${w} shared a photo`:d.type==='poll'?`${w} wants your vote: ${d.text}`:d.type==='in'?`Who's in? ${d.text}`:`${w} asks: ${d.text}`)}}
   }
   S={...S,[col]:docs};if(sure)settled[col]=true;draw();
 }
@@ -372,7 +376,7 @@ function showExample(){
   meals:{[t+'-lunch']:{cooks:y(2),dish:'Ham rolls and salad',wash:y(5)},[t+'-dinner']:{cooks:y(1,3),dish:'Barbecue'},[d(1)+'-dinner']:{cooks:y(0),dish:'Tacos'},[d(2)+'-lunch']:{cooks:y(4)},[d(3)+'-dinner']:{cooks:y(6),dish:'Lasagne'}},
   notices:{a:{text:'Bins go out Tuesday night. Yellow lid this week.',pin:true,by:'x0',at:3},b:{text:'Whoever has the blue esky, can it come back to the shed please?',by:'x1',at:2},c:{text:'Spare towels are in the hall cupboard.',by:'x2',at:1}},
   pelican:{a:{text:'Whose turn is it to feed me?',by:'x2',at:Date.now()}},
-  posts:{p1:{type:'photo',text:'Sunset off the jetty',by:'x4',at:Date.now()-6e5,hearts:y(1,2,3)},p2:{type:'photo',text:'Nan caught one!',by:'x3',at:Date.now()-12e5},q1:{type:'ask',text:'Does anyone have a spare phone charger?',by:'x5',at:Date.now()-3e5,replies:{a:{text:'Yep, top drawer in the kitchen',by:'x0',at:2},b:{text:'I have a USB-C one too',by:'x1',at:3}}},v1:{type:'poll',text:'What should we do on Saturday?',a:'Kayaks',b:'Beach at Caves',c:'Board games',by:'x0',at:Date.now()-9e5,votes:{x1:'b',x2:'c',x3:'b',x4:'a',x5:'b'}}},
+  posts:{i1:{type:'in',text:'Kayaks to the bridge at 3',by:'x1',at:Date.now()-1e5,ins:y(1,3,4),guests:{g1:{n:'Tommy'},g2:{n:'Mia'}}},p1:{type:'photo',text:'Sunset off the jetty',by:'x4',at:Date.now()-6e5,hearts:y(1,2,3)},p2:{type:'photo',text:'Nan caught one!',by:'x3',at:Date.now()-12e5},q1:{type:'ask',text:'Does anyone have a spare phone charger?',by:'x5',at:Date.now()-3e5,replies:{a:{text:'Yep, top drawer in the kitchen',by:'x0',at:2},b:{text:'I have a USB-C one too',by:'x1',at:3}}},v1:{type:'poll',text:'What should we do on Saturday?',a:'Kayaks',b:'Beach at Caves',c:'Board games',by:'x0',at:Date.now()-9e5,votes:{x1:'b',x2:'c',x3:'b',x4:'a',x5:'b'}}},
   shop:Object.fromEntries(['Milk x3','Bread','Snags','Tomato sauce','Ice','Bananas','Sunscreen','Dishwashing tablets','Eggs'].map((text,i)=>['s'+i,{text,by:'x'+i%7,at:i,got:i===8}]))};
   for(const[id,a,b]of[['p1','#ff9e5e','#3b3f78'],['p2','#8fd4ea','#1f7f94']]){const c=document.createElement('canvas');c.width=c.height=300;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,300);l.addColorStop(0,a);l.addColorStop(1,b);g.fillStyle=l;g.fillRect(0,0,300,300);g.fillStyle='#ffe9b0';g.beginPath();g.arc(150,140,38,0,7);g.fill();g.fillStyle='#123c4c';g.fillRect(0,190,300,110);pics[id]=c.toDataURL('image/jpeg',.8)}
   me='x3';npos=0;lpos=0;for(const c of COLS)settled[c]=true;page=0;draw();
@@ -411,7 +415,7 @@ function drawTV(){
   const grid=getComputedStyle($('#tv')).display==='grid',n=board(),nb=$('#notes'),sb=$('#shop');
   $('#jetty').style.setProperty('--badge',document.querySelector('body>iframe')?'60px':'0px'); // keep clear of the host's corner badge
   if(npos>=n.length)npos=0;
-  const noteHtml=k=>'<h2>Noticeboard</h2>'+n.slice(npos,npos+k).map(x=>x.pics?binCard(x,'note'):`<div class="note${x.pin?' pin':''}"><p>${E(x.text)}</p><small>${E(name(x.by))}</small></div>`).join('')+(notes().length?'':'<div class="note"><p>No notices yet. Scan the code to post the first one.</p></div>');
+  const noteHtml=k=>'<h2>Noticeboard</h2>'+n.slice(npos,npos+k).map(x=>x.pics?binCard(x,'note'):`<div class="note${x.pin?' pin':''}"><p>${E(x.text)}</p>${x.whosin?`<p class="ins">${inTV(x)}</p>`:''}<small>${E(name(x.by))}</small></div>`).join('')+(notes().length?'':'<div class="note"><p>No notices yet. Scan the code to post the first one.</p></div>');
   if(!grid)nb.innerHTML=noteHtml(3);
   else{nshown=Math.min(3,n.length-npos)||0;nb.innerHTML=noteHtml(nshown);while(nshown>1&&nb.scrollHeight>nb.clientHeight+1)nb.innerHTML=noteHtml(--nshown)} // as many as fit, the rest on the next turn
   const buy=toBuy(),shopHtml=k=>`<h2>Shopping list</h2><div class="pad">${buy.length?`<ul>${buy.slice(0,k).map(x=>`<li><span>${E(x.text)}</span></li>`).join('')}${buy.length>k?`<li class="plus"><span>And ${buy.length-k} more</span></li>`:''}</ul>`:'Nothing to buy. Scan the code to add something.'}</div>`;
@@ -445,7 +449,14 @@ function drawQR(){
 const queue=[];let flying=false;
 function announce(t){if(view!=='tv'||queue.length>5)return;queue.push(t);fly()}
 function fly(){if(flying||!queue.length)return;flying=true;const p=$('#plane');p.querySelector('span').textContent=queue.shift();p.classList.add('fly');setTimeout(()=>{p.classList.remove('fly');flying=false;setTimeout(fly,600)},17000)}
-let test=null;
+let test=null,nyeWas='';
+function nye(){ // from 20 December until the end of New Year's Day
+  const d=new Date(),m=d.getMonth(),n=d.getDate(),x=$('#nye');let h='';
+  if(m===0&&n===1)h='<b>Happy New Year!</b>';
+  else if(m===11&&n>=20){const s=Math.max(0,Math.ceil((new Date(d.getFullYear()+1,0,1)-d)/1000)),D=Math.floor(s/86400),H=Math.floor(s/3600)%24,M=Math.floor(s/60)%60,p=v=>String(v).padStart(2,'0');h=(D?`<b>${D} day${D>1?'s':''} ${H} hr${H===1?'':'s'}</b>`:H?`<b>${H} hr${H>1?'s':''} ${M} min</b>`:`<b>${p(M)}:${p(s%60)}</b>`)+'to New Year'}
+  if(h!==nyeWas){nyeWas=h;x.innerHTML=h;x.hidden=!h}
+}
+nye();setInterval(nye,1000);
 function tick(){
   const d=new Date();if(test)d.setHours(0,test.m);const m=d.getHours()*60+d.getMinutes();
   $('#clock').textContent=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}).toLowerCase();$('#date').textContent=nice(today());
@@ -456,7 +467,27 @@ function tick(){
 const TABS={today:['Today','M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],live:['Live','M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7'],calendar:['Calendar','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],meals:['Meals','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4'],notices:['Notices','M5 4h14v12l-4 4H5zM15 20v-4h4M8 8h8M8 12h5'],shop:['Shopping','M3 4h2l2.5 11h10L20 7H6.2M9 19.5a.7.7 0 1 0 0 .1M16.500 19.5a.7.7 0 1 0 0 .1']};
 const slot=(k,m)=>{const x=meal(k,m);return`<button class="slot" data-a="meal" data-id="${k}-${m}"><small>${m==='lunch'?'Lunch':'Dinner'}</small>${who(x)}${x.dish?`<em>${E(x.dish)}</em>`:''}${on(x.wash).length?`<small>Washing up: ${E(words(x.wash))}</small>`:''}</button>`};
 const evRow=v=>`<div class="row"><span><b>${E(v.title)}</b><small>${[time(v.time),E(v.place),on(v.going).length?E(words(v.going))+(on(v.going).length>1?' are in':' is in'):''].filter(Boolean).join('. ')}</small></span><button class="edit" data-a="event" data-id="${E(v.id)}" aria-label="Edit ${E(v.title)}">Edit</button><button class="vote" data-a="going" data-id="${E(v.id)}" aria-pressed="${v.going?.[me]===true}">${v.going?.[me]===true?"I'm in":'Join'}</button></div>`;
-const paper=x=>`<div class="paper${x.pin?' pin':''}">${E(x.text)}<footer><span>${E(name(x.by))}${x.at>1e6?', '+rel(key(new Date(x.at))).replace(/^To/,'to'):''}</span><button class="edit" data-a="notice" data-id="${E(x.id)}">Edit</button></footer></div>`;
+// Who's in: people from the list, plus names typed in for kids and friends who aren't on it.
+const guests=x=>Object.entries(x.guests||{}).filter(e=>e[1]?.n);
+const inNames=x=>[...on(x.ins).map(name),...guests(x).map(e=>e[1].n)];
+const inTV=x=>{const n=inNames(x);return n.length?`<b>${n.length} in:</b> ${E(n.join(', '))}`:"Who's in? Add yourself on your phone."};
+const inBox=(x,col)=>{const n=inNames(x),i=x.ins?.[me]===true,id=E(x.id);return`<div class="inb"><p>${n.length?`<b>${n.length} in</b> ${E(n.join(', '))}`:'Nobody yet. Be the first.'}</p><div><button class="vote" data-a="imin" data-id="${id}" data-k="${col}" aria-pressed="${i}">I'm in</button><button class="edit" data-a="addin" data-id="${id}" data-k="${col}">Add others</button></div></div>`};
+function openIn(col,id){
+  const x=S[col][id];if(!x)return;form={kind:'joiners',id,preset:{col}};const d=$('#dlg');
+  d.innerHTML=`<form id="ff"><h2 id="dt">Who's in?</h2><p class="lead">${E(x.text)}</p><fieldset><legend>Tap everyone who's in</legend><div class="chips">${list('people').map(p=>`<label><input type="checkbox" name="ins" value="${E(p.id)}"${x.ins?.[p.id]===true?' checked':''}><span style="--c:${hue(p.id)}">${E(p.name)}</span></label>`).join('')}${guests(x).map(([k,g])=>`<label><input type="checkbox" name="guests" value="${E(k)}" checked><span style="--c:#0b6078">${E(g.n)}</span></label>`).join('')}</div></fieldset><label>Anyone not on the list, like the kids<input id="f-extra" type="text" maxlength="120" autocomplete="off" placeholder="Tommy, Mia"></label><div class="acts"><button class="btn">Save</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>`;
+  if(!d.open)d.showModal();
+}
+async function saveIn(){ // sends only what changed, so two people adding at once don't undo each other
+  const{id,preset:{col}}=form,x=S[col][id],p={ins:{},guests:{}};if(!x)return $('#dlg').close();
+  for(const c of $$('#ff [name=ins]'))if(c.checked!==c.defaultChecked)p.ins[c.value]=c.checked;
+  for(const c of $$('#ff [name=guests]'))if(!c.checked)p.guests[c.value]=null;
+  const have=new Set(guests(x).map(e=>e[1].n.toLowerCase()));
+  for(const raw of $('#f-extra').value.split(/[,\n]| and /)){const n=raw.trim().replace(/\s+/g,' ').slice(0,30);if(!n||have.has(n.toLowerCase()))continue;have.add(n.toLowerCase());const k=list('people').find(q=>q.name.toLowerCase()===n.toLowerCase());if(k)p.ins[k.id]=true;else p.guests[newId()]={n,by:me}}
+  for(const k of['ins','guests'])if(!Object.keys(p[k]).length)delete p[k];
+  if(!Object.keys(p).length)return $('#dlg').close();
+  $('#ff .btn').disabled=true;if(await save(col,id,p))$('#dlg').close();else $('#ff .btn').disabled=false;
+}
+const paper=x=>`<div class="paper${x.pin?' pin':''}">${E(x.text)}${x.whosin?inBox(x,'notices'):''}<footer><span>${E(name(x.by))}${x.at>1e6?', '+rel(key(new Date(x.at))).replace(/^To/,'to'):''}</span><button class="edit" data-a="notice" data-id="${E(x.id)}">Edit</button></footer></div>`;
 function drawPhone(){
   const t=today(),el=$('#me');el.textContent=S.people[me]?name(me):'Who are you?';el.style.setProperty('--c',S.people[me]?hue(me):'#0c2a36');
   $('#off').hidden=!offline||example;$('#off').textContent=offline;
@@ -529,30 +560,34 @@ function draw(){
 const FORMS={
  event:{col:'events',add:'Add a plan',edit:'Edit plan',f:[['title','What are we doing?','text',1],['date','Day','date',1],['time','Time (optional)','time'],['place','Where (optional)','text']]},
  meal:{col:'meals',f:[['cooks',"Who's cooking?",'who'],['dish',"What's on the menu? (optional)",'text'],['wash','Washing up','who']]},
- notice:{col:'notices',add:'Post a notice',edit:'Edit notice',f:[['text','Notice','area',1],['pin','Pin to the top','tick']]},
+ notice:{col:'notices',add:'Post a notice',edit:'Edit notice',f:[['text','Notice','area',1],['whosin',"Ask who's in",'tick'],['pin','Pin to the top','tick']]},
  pelican:{col:'pelican',add:'Make the pelican talk',edit:'Change what it says',f:[['text','What should it say?','text',1]]},
  photo:{col:'posts',add:'Share this photo',edit:'Change the caption',f:[['text','Caption','text']]},
  ask:{col:'posts',add:'Ask a question',edit:'Change the question',f:[['text','What do you want to ask?','text',1]]},
  poll:{col:'posts',add:'Start a poll',edit:'Change the poll',f:[['text','Your question','text',1],['a','First choice','text',1],['b','Second choice','text',1],['c','Third choice, if you want one','text'],['d','Fourth','text'],['e','Fifth','text']]},
+ in:{col:'posts',add:"Ask who's in",edit:'Change this',f:[['text',"What's happening?",'text',1]]},
+ joiners:{col:'posts',f:[]},
  reply:{col:'posts',f:[['say','What do you want to say?','text',1]]},
  setup:{col:'board',f:[['house','Name of the house','text'],['start','First day','date'],['end','Last day','date'],['link','Address for the QR code','url']]},
  person:{col:'people',f:[['name','Your name','text',1]]}};
 function open(kind,id,preset={}){
+  if(kind==='joiners')return openIn(preset.col,id);
   const F=FORMS[kind],cur=S[F.col][id]||{},v={...(kind==='setup'?{house:'Fennell Bay',start:days()[0],end:days().at(-1),link:link()}:{}),...cur,...preset},isNew=!S[F.col][id];
   form={kind,id,preset};const d=$('#dlg');
   const title=kind==='meal'?`${id.endsWith('lunch')?'Lunch':'Dinner'}, ${rel(id.slice(0,10)).replace(/^To/,'to')}`:kind==='setup'?'Setup':kind==='reply'?(cur.type==='ask'?'Answer':'Reply'):kind==='person'?'Change your name':isNew?F.add:F.edit;
   d.innerHTML=`<form id="ff"><h2 id="dt">${title}</h2>${kind==='photo'?`<img class="pre" src="${isNew?shotNew:pics[id]||''}" alt="Your photo">`:''}${F.f.map(([n,l,t,q])=>t==='who'?`<fieldset><legend>${l}</legend><div class="chips">${list('people').map(p=>`<label><input type="checkbox" id="f-${n}-${E(p.id)}" name="${n}" value="${E(p.id)}"${v[n]?.[p.id]===true?' checked':''}><span style="--c:${hue(p.id)}">${E(p.name)}</span></label>`).join('')}</div></fieldset>`
    :t==='tick'?`<label class="tick"><input type="checkbox" id="f-${n}"${v[n]?' checked':''}>${l}</label>`
    :`<label>${l}${t==='area'?`<textarea id="f-${n}" rows="3" maxlength="280"${q?' required':''}>${E(v[n])}</textarea>`:`<input id="f-${n}" type="${t}" value="${E(v[n])}"${t==='text'?' maxlength="80"':''}${t==='url'?' pattern="https://.+" title="Starts with https://"':''}${q?' required':''} autocomplete="off">`}${t==='url'?'<small>Leave this alone unless the board gets a new address.</small>':''}</label>`).join('')}
-   <div class="acts"><button class="btn">${kind==='notice'&&isNew?'Post notice':isNew&&kind==='event'?'Add to calendar':isNew&&kind==='pelican'?'Say it':isNew&&kind==='photo'?'Share photo':isNew&&kind==='ask'?'Ask':isNew&&kind==='poll'?'Start poll':kind==='reply'?'Send':'Save'}</button><button type="button" class="btn alt" data-a="close">Cancel</button>${!isNew&&F.edit?'<button type="button" class="btn bad" data-a="del">Delete</button>':''}</div></form>`;
+   <div class="acts"><button class="btn">${kind==='notice'&&isNew?'Post notice':isNew&&kind==='event'?'Add to calendar':isNew&&kind==='pelican'?'Say it':isNew&&kind==='photo'?'Share photo':isNew&&kind==='ask'?'Ask':isNew&&kind==='poll'?'Start poll':isNew&&kind==='in'?"Ask who's in":kind==='reply'?'Send':'Save'}</button><button type="button" class="btn alt" data-a="close">Cancel</button>${!isNew&&F.edit?'<button type="button" class="btn bad" data-a="del">Delete</button>':''}</div></form>`;
   if(!d.open)d.showModal();
 }
 const vals=()=>Object.fromEntries(FORMS[form.kind].f.map(([n,,t])=>[n,t==='who'?Object.fromEntries($$(`#ff [name=${n}]`).map(c=>[c.value,c.checked])):t==='tick'?$('#f-'+n).checked:$('#f-'+n).value.trim()]));
 async function submit(){
+  if(form.kind==='joiners')return saveIn();
   const v=vals(),{kind}=form,F=FORMS[kind],isNew=!S[F.col][form.id],id=form.id||newId();
   if(kind==='setup'&&v.end<v.start){$('#f-end').setCustomValidity('The last day needs to be after the first day.');$('#f-end').reportValidity();$('#f-end').oninput=e=>e.target.setCustomValidity('');return}
   if(kind==='setup'&&v.link===location.origin+location.pathname)v.link='';
-  if(isNew&&F.add){v.by=me;v.at=Date.now()}if(isNew&&kind==='pelican')for(const x of list('pelican'))if(Date.now()-x.at>86400000)drop('pelican',x.id);if(isNew&&kind==='event')v.going={[me]:true};
+  if(isNew&&F.add){v.by=me;v.at=Date.now()}if(isNew&&kind==='pelican')for(const x of list('pelican'))if(Date.now()-x.at>86400000)drop('pelican',x.id);if(isNew&&kind==='event')v.going={[me]:true};if(isNew&&(kind==='in'||v.whosin))v.ins={[me]:true};
   $('#ff .btn').disabled=true;
   if(kind==='reply'){if(await save('posts',id,{replies:{[newId()]:{text:v.say,by:me,at:Date.now()}}}))$('#dlg').close();else $('#ff .btn').disabled=false;return}
   if(isNew&&F.col==='posts')v.type=kind;
@@ -580,7 +615,7 @@ const ACT={
  tab:x=>go(x.id),who:()=>go('who'),iam:x=>iam(x.id),tv:()=>show('tv'),phone:()=>show('phone'),
  test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  photo:()=>need(()=>$('#pick').click()),ask:()=>need(()=>open('ask')),poll:()=>need(()=>open('poll')),
- post:x=>need(()=>{if(S.posts[x.id])open(S.posts[x.id].type,x.id)}),reply:x=>need(()=>open('reply',x.id)),older:()=>{older+=20;draw()},
+ post:x=>need(()=>{if(S.posts[x.id])open(S.posts[x.id].type,x.id)}),reply:x=>need(()=>open('reply',x.id)),askin:()=>need(()=>open('in')),addin:x=>need(()=>openIn(x.k,x.id)),imin:x=>need(()=>save(x.k,x.id,{ins:{[me]:S[x.k][x.id].ins?.[me]!==true}})),older:()=>{older+=20;draw()},
  heart:x=>need(()=>save('posts',x.id,{hearts:{[me]:S.posts[x.id].hearts?.[me]!==true}})),
  vote:x=>need(()=>save('posts',x.id,{votes:{[me]:S.posts[x.id].votes?.[me]===x.k?'':x.k}})),
  unreply:x=>{const old=S.posts[x.id].replies[x.k];save('posts',x.id,{replies:{[x.k]:null}}).then(ok=>ok&&toast('Deleted',()=>save('posts',x.id,{replies:{[x.k]:old}})))},
@@ -624,13 +659,13 @@ const LAT=-32.992,LON=151.6;let skyAt=0;
 const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const q=await fetch(u,{signal:c.signal});if(!q.ok)throw q.status;return await q.json()}finally{clearTimeout(t)}};
 async function openMeteo(){
   const j=await get(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m&hourly=uv_index,precipitation_probability&daily=temperature_2m_max,precipitation_probability_max&forecast_days=2&timezone=Australia%2FSydney`),c=j.current,w=c.weather_code,D=j.daily||{},hr=(j.hourly?.time||[]).indexOf(String(c.time).slice(0,13)+':00'),left=hr<0?[]:(j.hourly.precipitation_probability||[]).slice(hr,24).filter(Number.isFinite); // chance of rain for what is left of today // precipitation covers 15 minutes
-  return{temp:c.temperature_2m,cloud:w===45||w===48?100:c.cloud_cover,rain:(w>50&&w<68)||(w>79&&w<83)||w>94||c.precipitation>=.1,heavy:[65,82,96,99].includes(w)||c.precipitation>=1,storm:w>94,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,uv:j.hourly?.uv_index?.[hr],days:[{rain:left.length?Math.max(...left)+'% rain':''},{max:D.temperature_2m_max?.[1],rain:D.precipitation_probability_max?.[1]==null?'':D.precipitation_probability_max[1]+'% rain'}],by:'Open-Meteo',url:'https://open-meteo.com/'};
+  return{temp:c.temperature_2m,cloud:w===45||w===48?100:c.cloud_cover,rain:(w>50&&w<68)||(w>79&&w<83)||w>94||c.precipitation>=.1,heavy:[63,65,81,82,96,99].includes(w)||c.precipitation>=.4,storm:w>94,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,uv:j.hourly?.uv_index?.[hr],days:[{rain:left.length?Math.max(...left)+'% rain':''},{max:D.temperature_2m_max?.[1],rain:D.precipitation_probability_max?.[1]==null?'':D.precipitation_probability_max[1]+'% rain'}],by:'Open-Meteo',url:'https://open-meteo.com/'};
 }
 async function metNo(){
   const t=(await get(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${LAT}&lon=${LON}`)).properties.timeseries,x=t.filter(e=>new Date(e.time)<=new Date()).at(-1)||t[0],i=x.data.instant.details,n=x.data.next_1_hours||{},k=n.summary?.symbol_code||'',mm=n.details?.precipitation_amount||0;
   const days=[0,1].map(d=>{const k=add(today(),d),l=t.filter(e=>key(new Date(e.time))===k);if(!l.length)return{};const mmDay=l.reduce((a,e)=>a+(e.data.next_1_hours?.details?.precipitation_amount||0),0),top=f=>Math.max(...l.map(e=>e.data.instant.details[f]??-1));
     return{max:top('air_temperature'),rain:mmDay>=10?'heavy rain':mmDay>=1?'rain':mmDay>=.2?'light rain':'dry'}});
-  return{temp:i.air_temperature,cloud:/fog/.test(k)?100:i.cloud_area_fraction,rain:/rain|sleet|thunder/.test(k),heavy:/heavy/.test(k)||mm>=3,storm:/thunder/.test(k),wind:i.wind_speed*3.6,gust:0,uv:i.ultraviolet_index_clear_sky,days,by:'MET Norway',url:'https://www.met.no/en'};
+  return{temp:i.air_temperature,cloud:/fog/.test(k)?100:i.cloud_area_fraction,rain:/rain|sleet|thunder/.test(k),heavy:/heavy/.test(k)||mm>=1.5,storm:/thunder/.test(k),wind:i.wind_speed*3.6,gust:0,uv:i.ultraviolet_index_clear_sky,days,by:'MET Norway',url:'https://www.met.no/en'};
 }
 function outlook(w){ // big temperature now, rest of today's rain and the UV beside it, tomorrow beneath
   const num=Number.isFinite,[a={},b={}]=w.days||[],deg=x=>Math.round(x)+'°';
@@ -658,13 +693,13 @@ async function weather(){
   if(test)return;
   if(document.hidden||Date.now()-skyAt<540000)return;skyAt=Date.now();
   const demo=new URLSearchParams(location.search).get('weather');if(demo)return paintSky(pretend(demo)); // ?weather=rain-wind shows any mix
-  let w;try{w=await openMeteo()}catch{try{w=await metNo()}catch{if(test){skyAt=0;return}if(sky&&Date.now()-sky.got>7200000){document.body.className='';$('#now').hidden=true;sky=null}return}}
+  let w;try{w=await openMeteo();if(!w.heavy&&(w.rain||w.cloud>=70)){const m=await metNo().catch(()=>0);if(m.heavy)w.rain=w.heavy=true}}catch{try{w=await metNo()}catch{if(test){skyAt=0;return}if(sky&&Date.now()-sky.got>7200000){document.body.className='';$('#now').hidden=true;sky=null}return}}
   if(test){skyAt=0;return}
   paintSky(w);sky.got=Date.now();
 }
-$$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
+$$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='bb0727a0';
+const BUILD='8f7399f7';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
