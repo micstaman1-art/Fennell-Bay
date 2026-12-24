@@ -483,7 +483,7 @@ function outlook(w){ // big temperature now, rest of today's rain and the UV bes
   return`<div class="wxs"><div class="wxb"><div class="nowrow">${num(w.temp)?`<b>${deg(w.temp)}</b>`:''}<div>${a.rain?`<span>${E(a.rain)}</span>`:''}${num(w.uv)?`<span>UV ${Math.round(w.uv)}</span>`:''}</div></div></div>${num(b.max)?`<div class="wxb"><p>Tomorrow</p><div class="small"><b>${deg(b.max)}</b>${b.rain?`<span>${E(b.rain)}</span>`:''}</div></div>`:''}</div>`;
 }
 function paintSky(w){
-  const windy=w.wind>=32||w.gust>=50,grey=w.rain||w.cloud>=70,some=!grey&&w.cloud>=25;
+  const windy=w.wind>=60||w.gust>=85,grey=w.rain||w.cloud>=70,some=!grey&&w.cloud>=25;
   for(const[c,on]of Object.entries({'sky-grey':grey,'sky-some':some,wet:w.rain,pouring:w.rain&&w.heavy,windy,storm:w.storm}))document.body.classList.toggle(c,!!on);
   sky={...w,html:outlook(w)};$('#now').innerHTML=sky.html;$('#now').hidden=false;if(view==='phone'&&tab==='today')draw();
 }
@@ -496,7 +496,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='6a51a710';
+const BUILD='1d5bc1c5';
 async function freshen(){
   if(!BUILD||example||form||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
