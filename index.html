@@ -190,7 +190,11 @@ const COLS=['people','events','meals','notices','board','shop','pelican','posts'
 const HUES=['#b3203a','#0b6078','#7a4a12','#5b3fa0','#1f6b3a','#b0447f','#2f56b0','#a3480c','#45606b','#6d2f63','#0a6b66','#7d5b00'];
 const blank=()=>Object.fromEntries(COLS.map(c=>[c,{}]));
 let S=blank(),me=null,tab='today',view='tv',example=false,sky=null,earlier=false,npos=0,nshown=0,loaded=false,db=null,offline='',page=0,form=null,undo=null;
-try{me=localStorage.getItem('fb-me')}catch{}
+// Names entered twice: the first one disappears and everything it added belongs to the second, on their phone too.
+const SAME={my1eqk9gx00hl:'my1glqgk9gjqu'};
+const whoAmI=()=>{try{const i=localStorage.getItem('fb-me');return SAME[i]||i}catch{return null}};
+const tidy=(col,docs)=>{for(const[a,b]of Object.entries(SAME)){if(col==='people'){if(docs[b]){docs={...docs};delete docs[a]}}else{const j=JSON.stringify(docs);if(j.includes(a))docs=JSON.parse(j.split(a).join(b))}}return docs};
+me=whoAmI();
 
 /* ---- dates: always local, stored as YYYY-MM-DD ---- */
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -288,7 +292,7 @@ async function connect(){
   db=firebase(DATABASE_URL.trim().replace(/\/+$/,'')+'/board',m=>{if(m!==offline){offline=m;if(m)loaded=true;draw()}});
   const got={};
   for(const col of COLS)db.collection(col).onSnapshot(s=>{
-    const docs=Object.fromEntries(s.docs.map(d=>[d.id,d.data()])),sure=!s.metadata.fromCache;
+    const docs=tidy(col,Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))),sure=!s.metadata.fromCache;
     if(sure){got[col]=1;if(COLS.every(c=>got[c])){clearTimeout(slow);loaded=true;offline=''}}
     if(example)real[col]=docs;else take(col,docs,sure);
   },()=>{clearTimeout(slow);loaded=true;offline='Lost the connection. Reopen the board to carry on.';draw()});
@@ -331,7 +335,7 @@ function showExample(){
   for(const[id,a,b]of[['p1','#ff9e5e','#3b3f78'],['p2','#8fd4ea','#1f7f94']]){const c=document.createElement('canvas');c.width=c.height=300;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,300);l.addColorStop(0,a);l.addColorStop(1,b);g.fillStyle=l;g.fillRect(0,0,300,300);g.fillStyle='#ffe9b0';g.beginPath();g.arc(150,140,38,0,7);g.fill();g.fillStyle='#123c4c';g.fillRect(0,190,300,110);pics[id]=c.toDataURL('image/jpeg',.8)}
   me='x3';npos=0;lpos=0;for(const c of COLS)settled[c]=true;page=0;draw();
 }
-function endExample(){S=real;real=null;example=false;try{me=localStorage.getItem('fb-me')}catch{me=null}draw()}
+function endExample(){S=real;real=null;example=false;me=whoAmI();draw()}
 
 /* ---- TV ---- */
 let rolled='',home;
@@ -604,7 +608,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='b404c5d9';
+const BUILD='f516724a';
 async function freshen(){
   if(!BUILD||example||form||test||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
