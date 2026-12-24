@@ -232,7 +232,9 @@ const bought=()=>list('shop').filter(x=>x.got).sort((a,b)=>(b.gotAt||0)-(a.gotAt
 
 /* ---- live: photos, questions and polls. Pictures are kept apart from the rest and fetched only when they are on screen ---- */
 const pics={},asked={},ABC=['a','b','c','d','e'];let lpos=0,lhtml='',shotNew='',older=20;
-const posts=()=>list('posts').filter(p=>FORMS[p.type]&&p.at).sort((a,b)=>b.at-a.at);
+const DAY=86400000; // Live posts last a day: hidden at 24 hours, then wiped from the database with their photo by whichever device is open
+async function sweep(){if(!db||example||!loaded||document.hidden)return;for(const p of list('posts'))if(p.at&&Date.now()-p.at>DAY+1800000)try{if(p.type==='photo')await db.photo?.del(p.id);await db.doc('posts/'+p.id).delete();delete pics[p.id]}catch{}}
+const posts=()=>list('posts').filter(p=>FORMS[p.type]&&p.at&&Date.now()-p.at<DAY).sort((a,b)=>b.at-a.at);
 const replies=p=>Object.entries(p.replies||{}).filter(e=>e[1]?.text).map(([id,x])=>({id,...x})).sort((a,b)=>a.at-b.at);
 const votes=p=>{const o=ABC.filter(k=>p[k]),v=Object.entries(p.votes||{}).filter(e=>o.includes(e[1])&&S.people[e[0]]);return{n:v.length,o:o.map(k=>{const w=v.filter(e=>e[1]===k).map(e=>e[0]);return{k,t:p[k],w,pc:v.length?Math.round(w.length/v.length*100):0}})}};
 const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<360?Math.floor(m/60)+(m<120?' hour ago':' hours ago'):rel(key(new Date(t)))};
@@ -265,7 +267,7 @@ function postCard(p){
   return`<article class="post">${body}${a.map(x=>`<div class="re"><span><b>${E(name(x.by))}</b> ${E(x.text)} <small>${ago(x.at).replace(/^To/,'to')}</small></span>${x.by===me?`<button class="edit" data-a="unreply" data-id="${id}" data-k="${E(x.id)}">Delete</button>`:''}</div>`).join('')}
   <div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${ago(p.at).replace(/^To/,'to')}</div><footer><button class="edit heart" data-a="heart" data-id="${id}" aria-pressed="${mine}" aria-label="Love this">${HEART}${h.length||''}</button><button class="edit" data-a="reply" data-id="${id}">${p.type==='ask'?'Answer':'Reply'}</button><button class="edit" data-a="post" data-id="${id}">Edit</button></footer></article>`;
 }
-function livePage(){const l=posts();return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button></div>${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask the family something, or start a poll. It shows up on the TV too.</p>'}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
+function livePage(){const l=posts();return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button></div>${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask the family something, or start a poll. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">Posts disappear after 24 hours.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
 
 /* ---- storage: one small adapter, so moving to another host means replacing only this block ---- */
 const settled={};
@@ -648,7 +650,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='b868e28f';
+const BUILD='54ce433a';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
@@ -669,7 +671,7 @@ function start(d){
   tick();draw();wake();connect().then(()=>{if(d?.example)showExample();if(d?.form){open(d.form.kind,d.form.id,merge(d.form.preset||{},d.vals||{}))}else if(d?.nm&&$('#nm'))$('#nm').value=d.nm});
   weather();setInterval(weather,60000);document.addEventListener('visibilitychange',weather);
   let seen=today();setInterval(()=>{tick();if(today()!==seen){seen=today();draw()}},5000);
-  setInterval(()=>{if(view==='tv'){turn();pelican(true)}},14000);setInterval(()=>{if(view==='tv')drawLive(true)},7000);
+  setInterval(()=>{if(view==='tv'){turn();pelican(true)}},14000);setInterval(()=>{if(view==='tv')drawLive(true)},7000);setTimeout(sweep,20000);setInterval(sweep,600000);
 }
 start();
 }
