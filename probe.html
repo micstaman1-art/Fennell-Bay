@@ -1,5 +1,0 @@
-<!DOCTYPE html><meta charset=utf-8><title>probe</title><pre id=o></pre><script>
-const say=t=>o.textContent+=t+'\n';
-for(const v of['v1.0','v2.0'])fetch('https://node.windy.com/webcams/'+v+'/detail/1638846846').then(r=>r.json()).then(d=>say(v+' ok '+d.lastUpdate),e=>say(v+' blocked '+e));
-for(const s of['normal','full']){const i=new Image;i.onload=()=>say(s+' photo '+i.naturalWidth+'x'+i.naturalHeight);i.onerror=()=>say(s+' photo refused');i.src='https://imgproxy.windy.com/_/'+s+'/plain/current/1638846846/original.jpg?v=2&t='+Date.now()}
-</script>
