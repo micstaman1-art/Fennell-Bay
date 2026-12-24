@@ -493,14 +493,18 @@ const shopRows=()=>{const a=toBuy(),g=bought();return(a.map(shopRow).join('')||`
 const nameBtns=()=>list('people').sort((a,b)=>String(a.name).localeCompare(b.name)).map(p=>`<button data-a="iam" data-id="${E(p.id)}" style="--c:${hue(p.id)}">${E(p.name)}</button>`).join('')||(loaded?'<p class="empty" style="grid-column:1/-1">Nobody has joined yet. Add yourself first.</p>':'<p class="empty" style="grid-column:1/-1">Loading names…</p>');
 
 /* ---- lake camera: the newest photo from the Belmont camera and the time it came in, both from Windy.com, checked every 10 minutes (website only) ---- */
-const CAM=PAGE_URL?'':'1638846846',shot={at:0,url:'',next:0};
+const CAM=PAGE_URL?null:{id:'1638846846',name:'Belmont',alt:'The lake from Belmont'},SPARE={id:'1551751709',name:'Swansea Channel',alt:'The ocean entrance at Swansea'}; // the spare steps in by day when Belmont's photo is over 3 hours old
+const shot={at:0,url:'',next:0,c:CAM};
 function shotTime(t){const d=new Date(t),k=key(d);return(d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit',hour12:true}).toLowerCase())+(k===today()?' today':k===add(today(),-1)?' yesterday':', '+nice(k,{weekday:'short',day:'numeric',month:'short'}))}
-function paintShot(){for(const b of $$('.cam')){const i=b.querySelector('div img');if(shot.url&&i.getAttribute('src')!==shot.url)i.src=shot.url;i.hidden=!shot.url;b.querySelector('.shotat').textContent=shot.at?'Belmont, '+shotTime(shot.at):'Belmont'}}
+function paintShot(){for(const b of $$('.cam')){const i=b.querySelector('div img');if(shot.url&&i.getAttribute('src')!==shot.url)i.src=shot.url;i.hidden=!shot.url;if(!shot.c)continue;i.alt=shot.c.alt;b.querySelector('a').href='https://www.windy.com/webcams/'+shot.c.id;b.querySelector('.shotat').textContent=shot.c.name+(shot.at?', '+shotTime(shot.at):'')}}
 async function cam(place){
   const tv=view==='tv';if(place===1){$('#cam').hidden=!CAM||!tv;$('#phcam').hidden=!CAM||tv||tab!=='today';paintShot()}
   if(!CAM||document.hidden||!navigator.onLine||Date.now()<shot.next)return;shot.next=Date.now()+600000;
-  try{const q=await fetch(`https://node.windy.com/webcams/v2.0/detail/${CAM}`);if(!q.ok)throw 0;const at=(await q.json()).lastUpdate;if(!(at>0))throw 0;if(at===shot.at)return paintShot();
-    const url=`https://imgproxy.windy.com/_/normal/plain/current/${CAM}/original.jpg?v=2&t=${at}`,i=new Image;i.src=url;await i.decode();shot.at=at;shot.url=url;paintShot()} // the old photo stays up until the new one has loaded
+  const when=async c=>{const q=await fetch(`https://node.windy.com/webcams/v2.0/detail/${c.id}`);if(!q.ok)throw 0;const t=(await q.json()).lastUpdate;if(!(t>0))throw 0;return t};
+  try{let c=CAM,at=await when(CAM).catch(()=>0);const h=new Date().getHours(),old=Date.now()-10800000;
+    if(at<old&&h>=5&&h<21){const t=await when(SPARE).catch(()=>0);if(t>old){c=SPARE;at=t}}
+    if(!at)throw 0;if(at===shot.at&&c===shot.c)return paintShot();
+    const url=`https://imgproxy.windy.com/_/normal/plain/current/${c.id}/original.jpg?v=2&t=${at}`,i=new Image;i.src=url;await i.decode();shot.c=c;shot.at=at;shot.url=url;paintShot()} // the old photo stays up until the new one has loaded
   catch{shot.next=Date.now()+60000}
 }
 setInterval(()=>cam(),60000);document.fonts?.ready.then(()=>{if(view==='tv')draw()});document.addEventListener('visibilitychange',()=>cam());
@@ -649,7 +653,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='25d771eb';
+const BUILD='5e3f5d89';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
