@@ -105,6 +105,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 .note.pin{background:#ffc93c}.note p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.note small{font-size:.82em;font-weight:600;opacity:.8}
 #jetty li{font-size:1.3em;line-height:1.3;display:flex;gap:.6em;padding:.2em 0;font-weight:600}#jetty li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jetty li b{background:#2b1a0d;color:#fff;border-radius:.3em;padding:0 .5em;align-self:start}
 #tools{position:absolute;right:33em;bottom:1em;display:flex;gap:8px;z-index:3;transition:opacity .4s}#tools button{background:#062a3acc;color:#fff;border:0;border-radius:8px;min-height:44px;padding:6px 14px;font-size:15px;font-weight:600}
+#test{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(700px,calc(100vw - 24px));background:#fff;color:#0c2a36;border-radius:12px;padding:14px 18px 16px;z-index:8;font-size:15px;box-shadow:0 6px 30px #04161f80}#test[hidden]{display:none}#test header{display:flex;justify-content:space-between;align-items:center;gap:12px}#test h3{font-size:18px}#test label{display:flex;align-items:center;gap:14px;font-weight:600;margin:6px 0}#test output{min-width:5.2em;font-size:18px;font-weight:800}#test input{flex:1;min-width:0;width:auto;min-height:44px;padding:0;border:0;background:none;accent-color:#0b6078}#test p{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#test button{border:2px solid #b9ccd2;background:#fff;color:#0c2a36;border-radius:8px;min-height:44px;padding:4px 13px;font-size:15px;font-weight:600}#test button[aria-pressed=true]{background:#0b6078;border-color:#0b6078;color:#fff}#test header button{background:#0c2a36;border-color:#0c2a36;color:#fff}
 #tv.idle #tools{opacity:0;pointer-events:none}
 #say{position:absolute;z-index:2;background:#fff;color:#0c2a36;border:.16em solid #0c2a36;border-radius:1em;padding:.45em .9em .55em;width:max-content;max-width:min(20em,60vw);transform-origin:100% 100%;overflow-wrap:anywhere}#say p{font-size:1.35em;font-weight:800;line-height:1.2}#say small{font-size:1em;font-weight:600;color:#4b6671}#say::after{content:"";position:absolute;right:1.1em;bottom:-.68em;width:1em;height:1em;background:#fff;border:solid #0c2a36;border-width:0 .16em .16em 0;transform:skewX(28deg) rotate(45deg)}#say.pop{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(0)}}.talk .bill{animation:talk .32s ease-in-out 12 alternate;transform-origin:-6px -6px}@keyframes talk{to{transform:rotate(-9deg)}}
 #plane{position:absolute;left:0;top:3.6em;display:flex;align-items:center;white-space:nowrap;z-index:2;visibility:hidden}
@@ -119,7 +120,8 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 <main id="tv" hidden>
  <div class="sky"><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div>
   <div class="when"><h1 class="house">Fennell Bay</h1><div class="clock" id="clock"></div><p id="date"></p><div id="now" hidden></div></div>
-  <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button></div>
+  <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="test">Test mode</button></div>
+  <div id="test" role="group" aria-label="Test mode" hidden></div>
   <div id="plane" role="status"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 32Q14 20 40 22L104 26L116 8H120L116 36Q70 46 30 42Q12 42 8 32Z" fill="#ffc93c"/><path d="M34 26L48 6H64L58 26Z" fill="#fff"/><path d="M36 38L50 54H66L62 38Z" fill="#e0a913"/><rect x="3" y="16" width="4" height="32" rx="2" fill="#062a3a"/><path d="M22 23L30 14H42L44 23Z" fill="#8fd4ea"/></svg><u></u><span></span></div>
   <div id="say" role="status" hidden><p></p><small></small></div>
   <div id="sign"><div class="face"><b>Scan to join</b><div id="qr"></div></div><i></i></div>
@@ -342,8 +344,9 @@ function drawQR(){
 const queue=[];let flying=false;
 function announce(t){if(view!=='tv'||queue.length>5)return;queue.push(t);fly()}
 function fly(){if(flying||!queue.length)return;flying=true;const p=$('#plane');p.querySelector('span').textContent=queue.shift();p.classList.add('fly');setTimeout(()=>{p.classList.remove('fly');flying=false;setTimeout(fly,600)},17000)}
+let test=null;
 function tick(){
-  const d=new Date(),m=d.getHours()*60+d.getMinutes();
+  const d=new Date();if(test)d.setHours(0,test.m);const m=d.getHours()*60+d.getMinutes();
   $('#clock').textContent=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}).toLowerCase();$('#date').textContent=nice(today());
   document.body.dataset.phase=m<300||m>=1245?'night':m<400?'dawn':m<1130?'day':'dusk';
 }
@@ -403,7 +406,7 @@ setInterval(()=>cam(),60000);document.fonts?.ready.then(()=>{if(view==='tv')draw
 function draw(){
   document.documentElement.classList.toggle('tv',view==='tv');$('#tv').hidden=view!=='tv';$('#ph').hidden=view!=='phone';$$('.ex').forEach(x=>x.hidden=!example);
   const h=setup().house||'Fennell Bay';$$('.house').forEach(x=>x.textContent=h);
-  cam(1);if(view==='tv'){drawTV();drawQR();pelican()}else drawPhone();
+  if(test&&view!=='tv')endTest();cam(1);if(view==='tv'){drawTV();drawQR();pelican()}else drawPhone();
 }
 
 /* ---- forms ---- */
@@ -452,6 +455,7 @@ function show(v){view=v;if(v==='phone'&&!S.people[me]&&tab==='today'&&loaded)tab
 
 const ACT={
  tab:x=>go(x.id),who:()=>go('who'),iam:x=>iam(x.id),tv:()=>show('tv'),phone:()=>show('phone'),
+ test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  full:()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('Full screen is blocked here. Use the TV or browser menu.'));navigator.wakeLock?.request('screen').catch(()=>{})},
  example:showExample,unexample:endExample,earlier:()=>{earlier=!earlier;draw()},
  event:x=>need(()=>open('event',x.id,x.date?{date:x.date}:x.id?{}:{date:days().find(k=>k>=today())||today()})),
@@ -508,18 +512,32 @@ function paintSky(w){
   for(const[c,on]of Object.entries({'sky-grey':grey,'sky-some':some,wet:w.rain,pouring:w.rain&&w.heavy,windy,storm:w.storm}))document.body.classList.toggle(c,!!on);
   sky={...w,html:outlook(w)};$('#now').innerHTML=sky.html;$('#now').hidden=false;if(view==='phone'&&tab==='today')draw();
 }
+const pretend=k=>({temp:21,cloud:/grey|cloudy|rain|storm/.test(k)?100:/some/.test(k)?45:0,rain:/rain|storm/.test(k),heavy:/heavy|storm/.test(k),storm:/storm/.test(k),wind:/wind|storm/.test(k)?70:5,gust:0,uv:6.2,days:[{max:27,rain:'40% rain'},{max:22,rain:'80% rain'}],by:'a preview',url:'https://open-meteo.com/'});
+/* ---- test mode: try any time and weather on this screen only. It ends by itself after 10 minutes ---- */
+const KINDS={clear:'Clear',some:'Some cloud',cloudy:'Cloudy',rain:'Rain','heavy-rain':'Heavy rain',storm:'Storm'},TIMES={Dawn:350,Day:720,Dusk:1170,Night:1320};let testEnd;
+function showTest(){
+  const p=$('#test');p.hidden=!test;clearTimeout(testEnd);if(!test)return;testEnd=setTimeout(endTest,600000);
+  if(!p.firstChild)p.innerHTML=`<header><h3>Test mode</h3><button data-a="untest">Back to live</button></header><label>Time <input type="range" min="0" max="1439" step="1"><output></output></label><p>${Object.keys(TIMES).map(n=>`<button data-a="testt" data-id="${n}">${n}</button>`).join('')}</p><p>${Object.entries(KINDS).map(([k,n])=>`<button data-a="testw" data-id="${k}">${n}</button>`).join('')}<button data-a="testwind">Wind</button></p>`;
+  tick();p.querySelector('input').value=test.m;p.querySelector('output').textContent=$('#clock').textContent;
+  for(const b of p.querySelectorAll('p button'))b.setAttribute('aria-pressed',b.dataset.a==='testw'?b.dataset.id===test.k:b.dataset.a==='testwind'?test.wind:document.body.dataset.phase===b.dataset.id.toLowerCase());
+  const w=pretend(test.k);w.wind=test.wind?70:5;paintSky(w);
+}
+function startTest(){if(test)return endTest();const d=new Date(),c=document.body.classList;test={m:d.getHours()*60+d.getMinutes(),k:c.contains('storm')?'storm':c.contains('pouring')?'heavy-rain':c.contains('wet')?'rain':c.contains('sky-grey')?'cloudy':c.contains('sky-some')?'some':'clear',wind:c.contains('windy'),was:sky};showTest()}
+function endTest(){if(!test)return;const was=test.was;test=null;showTest();tick();if(was){const g=was.got;paintSky(was);sky.got=g}else{for(const c of['sky-grey','sky-some','wet','pouring','windy','storm'])document.body.classList.remove(c);$('#now').hidden=true;sky=null}skyAt=0;weather()}
+$('#test').addEventListener('input',e=>{if(test){test.m=+e.target.value;showTest()}});
 async function weather(){
+  if(test)return;
   if(document.hidden||Date.now()-skyAt<540000)return;skyAt=Date.now();
-  const demo=new URLSearchParams(location.search).get('weather');
-  if(demo)return paintSky({temp:21,cloud:/grey|cloudy|rain|storm/.test(demo)?100:/some/.test(demo)?45:0,rain:/rain|storm/.test(demo),heavy:/heavy|storm/.test(demo),storm:/storm/.test(demo),wind:/wind|storm/.test(demo)?70:5,gust:0,uv:6.2,days:[{max:27,rain:'40% rain'},{max:22,rain:'80% rain'}],by:'a preview',url:'https://open-meteo.com/'}); // ?weather=rain-wind shows any mix
-  try{paintSky(await openMeteo())}catch{try{paintSky(await metNo())}catch{if(sky&&Date.now()-sky.got>7200000){document.body.className='';$('#now').hidden=true;sky=null}return}}
-  sky.got=Date.now();
+  const demo=new URLSearchParams(location.search).get('weather');if(demo)return paintSky(pretend(demo)); // ?weather=rain-wind shows any mix
+  let w;try{w=await openMeteo()}catch{try{w=await metNo()}catch{if(test){skyAt=0;return}if(sky&&Date.now()-sky.got>7200000){document.body.className='';$('#now').hidden=true;sky=null}return}}
+  if(test){skyAt=0;return}
+  paintSky(w);sky.got=Date.now();
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='d0cfc4d5';
+const BUILD='6c8824d2';
 async function freshen(){
-  if(!BUILD||example||form||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
+  if(!BUILD||example||form||test||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
     if(!/^[0-9a-f]{8}$/.test(v)||v===BUILD||sessionStorage.getItem('fb-tried')===v||form)return;
     sessionStorage.setItem('fb-tried',v);if(document.fullscreenElement)sessionStorage.setItem('fb-full','1'); // one try per version, so it can't loop
