@@ -124,7 +124,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
   <div id="say" role="status" hidden><p></p><small></small></div>
   <div id="sign"><div class="face"><b>Scan to join</b><div id="qr"></div></div><i></i></div>
  </div>
- <div class="low"><div id="left"><section id="tday"></section><figure id="cam" class="cam" hidden><div></div><figcaption>Newest daytime photo from Belmont, <a href="https://www.windy.com/webcams/1638846846" target="_blank" rel="noopener">Windy.com</a></figcaption></figure></div><section id="ahead"><h2>Coming up</h2><div id="roll" tabindex="0" role="region" aria-label="Coming up"></div><button id="more" aria-label="Show later days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button><button id="less" class="end" aria-label="Show earlier days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button></section><div id="jetty"><section id="notes"></section><section id="shop"></section></div></div>
+ <div class="low"><div id="left"><section id="tday"></section><figure id="cam" class="cam" hidden><div></div><figcaption>Newest photo at Belmont, <a href="https://www.windy.com/webcams/1638846846" target="_blank" rel="noopener">Windy.com</a></figcaption></figure></div><section id="ahead"><h2>Coming up</h2><div id="roll" tabindex="0" role="region" aria-label="Coming up"></div><button id="more" aria-label="Show later days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button><button id="less" class="end" aria-label="Show earlier days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button></section><div id="jetty"><section id="notes"></section><section id="shop"></section></div></div>
  <div class="flag ex" hidden>Example data. Nothing here is saved. <button data-a="unexample">Back to our board</button></div>
 </main>
 
@@ -517,7 +517,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='c5cd62d0';
+const BUILD='d0cfc4d5';
 async function freshen(){
   if(!BUILD||example||form||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
