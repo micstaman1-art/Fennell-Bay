@@ -102,6 +102,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #jetty{margin-right:4em;padding:1.1em 1.7em calc(.8em + var(--badge,0px));overflow:hidden;display:grid;grid-template-rows:minmax(0,2fr) minmax(0,1fr);gap:.7em;color:#2b1a0d;background:repeating-linear-gradient(180deg,#d3a878 0 3.1em,#a87c50 3.1em 3.25em);border-inline:.8em solid #6d4c33}
 #jetty h2{background:#6d4c33;color:#fff;display:table;padding:.15em .6em .22em;font-size:1.75em;margin-bottom:.5em}#notes,#shop{overflow:hidden;min-height:0}#shop{display:flex;flex-direction:column}#jetty #shop h2{align-self:start;font-size:1.35em;margin-bottom:.3em;padding:.1em .6em .16em}#shop .pad{flex:1;min-height:0;overflow:hidden;background:#fff;color:#0c2a36;box-shadow:.2em .25em 0 #6d4c3380;padding:.3em .8em;margin:0 .25em .3em 0;font-size:1.15em;line-height:1.35}#shop .pad ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1em}#jetty #shop li{font-size:1em;line-height:1.3;padding:.04em 0;gap:.5em;align-items:center}#shop li::before{content:"";flex:none;width:.72em;height:.72em;border:.12em solid #0b6078;border-radius:.18em}#shop li.plus::before{display:none}
 .note{background:#fff;color:#0c2a36;padding:.45em .9em;margin-bottom:.5em;box-shadow:.2em .25em 0 #6d4c3380;font-size:1.25em;line-height:1.3;overflow-wrap:anywhere}
+.bins{display:flex;align-items:center;gap:.8em;white-space:normal}.bins>span{display:flex;gap:.25em;flex:none}.bins svg{height:3.1em;width:auto;display:block}.bins b,.bins small{display:block}.bins b{font-weight:800}.paper.bins small{color:var(--soft);font-size:15px}
 .note.pin{background:#ffc93c}.note p{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.note small{font-size:.82em;font-weight:600;opacity:.8}
 #jetty li{font-size:1.3em;line-height:1.3;display:flex;gap:.6em;padding:.2em 0;font-weight:600}#jetty li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jetty li b{background:#2b1a0d;color:#fff;border-radius:.3em;padding:0 .5em;align-self:start}
 #tools{position:absolute;right:33em;bottom:1em;display:flex;gap:8px;z-index:3;transition:opacity .4s}#tools button{background:#062a3acc;color:#fff;border:0;border-radius:8px;min-height:44px;padding:6px 14px;font-size:15px;font-weight:600}
@@ -204,6 +205,11 @@ const tags=m=>on(m).map(id=>`<span class="tag" style="--c:${hue(id)}">${E(name(i
 const words=m=>{const n=on(m).map(name);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n.at(-1)};
 const evs=k=>list('events').filter(e=>e.date===k).sort((a,b)=>(a.time||'').localeCompare(b.time||'')||(a.at||0)-(b.at||0));
 const meal=(k,m)=>S.meals[k+'-'+m]||{};
+// Bin nights: the evening they go out and the lid colour that swaps each week. The green garden bin goes every time.
+const BINS=[['2026-12-29','recycling'],['2027-01-05','general'],['2027-01-12','recycling']];
+const binSvg=c=>`<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M6 17H34L31 50H9Z" fill="#33414a"/><path d="M12 22L13.500 45M20 22V45M28 22L26.500 45" stroke="#55656f" stroke-width="1.500"/><circle cx="11" cy="51" r="3.500" fill="#12222b"/><circle cx="29" cy="51" r="3.500" fill="#12222b"/><path d="M16 4h8v4h-8z" fill="${c}"/><rect x="3" y="7" width="34" height="10" rx="2" fill="${c}" stroke="#0c2a36" stroke-opacity=".25"/></svg>`;
+const binNights=()=>{const t=today();return BINS.filter(([d])=>d>=t).map(([d,k])=>({now:d===t,when:d===t?'tonight':d===add(t,1)?'tomorrow night':d<add(t,7)?nice(d,{weekday:'long'})+' night':nice(d,{weekday:'long',day:'numeric',month:'short'}),what:k==='general'?'General (red) and garden (green)':'Recycling (yellow) and garden (green)',pics:binSvg(k==='general'?'#d23b3b':'#f0c02e')+binSvg('#4f9f4a')}))};
+const binCard=(b,c)=>`<div class="${c} bins${b.now?' pin':''}"><span>${b.pics}</span><div><b>Bins out ${b.when}</b><small>${b.what}</small></div></div>`;
 const notes=()=>list('notices').sort((a,b)=>(!!b.pin-!!a.pin)||(b.at||0)-(a.at||0));
 const toBuy=()=>list('shop').filter(x=>!x.got).sort((a,b)=>(a.at||0)-(b.at||0));
 const bought=()=>list('shop').filter(x=>x.got).sort((a,b)=>(b.gotAt||0)-(a.gotAt||0));
@@ -309,9 +315,9 @@ function drawTV(){
   if(h!==rolled){rolled=h;const el=$('#roll'),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y} // keep its place when something changes
   fit();arrow();
   const grid=getComputedStyle($('#tv')).display==='grid',n=notes(),nb=$('#notes'),sb=$('#shop');
-  $('#jetty').style.setProperty('--badge',document.querySelector('iframe')?'60px':'0px'); // keep clear of the host's corner badge
+  $('#jetty').style.setProperty('--badge',document.querySelector('body>iframe')?'60px':'0px'); // keep clear of the host's corner badge
   if(npos>=n.length)npos=0;
-  const noteHtml=k=>'<h2>Noticeboard</h2>'+(n.slice(npos,npos+k).map(x=>`<div class="note${x.pin?' pin':''}"><p>${E(x.text)}</p><small>${E(name(x.by))}</small></div>`).join('')||'<div class="note"><p>No notices yet. Scan the code to post the first one.</p></div>');
+  const bin=binNights()[0],noteHtml=k=>'<h2>Noticeboard</h2>'+(bin?binCard(bin,'note'):'')+(n.slice(npos,npos+k).map(x=>`<div class="note${x.pin?' pin':''}"><p>${E(x.text)}</p><small>${E(name(x.by))}</small></div>`).join('')||'<div class="note"><p>No notices yet. Scan the code to post the first one.</p></div>');
   if(!grid)nb.innerHTML=noteHtml(3);
   else{nshown=Math.min(3,n.length-npos)||0;nb.innerHTML=noteHtml(nshown);while(nshown>1&&nb.scrollHeight>nb.clientHeight+1)nb.innerHTML=noteHtml(--nshown)} // as many as fit, the rest on the next turn
   const buy=toBuy(),shopHtml=k=>`<h2>Shopping list</h2><div class="pad">${buy.length?`<ul>${buy.slice(0,k).map(x=>`<li><span>${E(x.text)}</span></li>`).join('')}${buy.length>k?`<li class="plus"><span>And ${buy.length-k} more</span></li>`:''}</ul>`:'Nothing to buy. Scan the code to add something.'}</div>`;
@@ -382,7 +388,7 @@ function drawPhone(){
       for(const x of list('meals'))for(const p of on(x.cooks))c[p]=(c[p]||0)+1;const r=Object.keys(S.people).sort((a,z)=>(c[z]||0)-(c[a]||0)),max=Math.max(1,...Object.values(c));
       h=`<h2>Meals</h2><p class="empty">${need?need+(need===1?' meal still needs':' meals still need')+' a cook. Tap one to put your name down.':'Every meal has a cook.'}</p>${pre}`+show.map(k=>`<section class="day"><div class="hd"><h3>${rel(k)}</h3></div><div class="two">${slot(k,'lunch')}${slot(k,'dinner')}</div></section>`).join('')+(r.length?'<h2>Cooking turns</h2>'+r.map(p=>`<div class="bar" style="--c:${hue(p)}"><span>${E(name(p))}</span><i style="width:${(c[p]||0)/max*100}%"></i><span>${c[p]||0}</span></div>`).join(''):'');
     }
-  }else if(tab==='notices')h=`<div class="hd"><h2>Noticeboard</h2><button class="btn" data-a="notice">Post a notice</button></div>`+(notes().map(paper).join('')||'<p class="empty">No notices yet. Good first ones: the wifi password, bin night, which bathroom to use.</p>');
+  }else if(tab==='notices')h=`<div class="hd"><h2>Noticeboard</h2><button class="btn" data-a="notice">Post a notice</button></div>`+binNights().map(b=>binCard(b,'paper')).join('')+(notes().map(paper).join('')||'<p class="empty">No notices yet. Good first ones: the wifi password, which bathroom to use.</p>');
   const f=document.activeElement,k=f?.dataset?.a&&b.contains(f)?`[data-a="${f.dataset.a}"][data-id="${CSS.escape(f.dataset.id||'')}"]`:'';
   b.innerHTML=h;if(k)b.querySelector(k)?.focus({preventScroll:true});
 }
@@ -535,7 +541,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='6c8824d2';
+const BUILD='8eb966e4';
 async function freshen(){
   if(!BUILD||example||form||test||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
