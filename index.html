@@ -21,6 +21,8 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,.clock{font-family:"Pa
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #spin{position:fixed;top:0;right:0;bottom:0;left:0;z-index:25;background:#0b3b4c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:14px;overflow:hidden;transition:background-color .5s;--w:min(94vw,58vh)}#spin[hidden]{display:none}#spin.won{background:var(--c)}
+#onair,#air{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;color:#fff}#onair{z-index:20}#air{z-index:26;display:flex;flex-direction:column}#onair[hidden],#air[hidden]{display:none}#onair video{width:100%;height:100%;object-fit:contain;display:block}#onair p{position:absolute;left:2vw;top:2vw;margin:0;padding:.35em .7em;border-radius:8px;background:#b3261e;font-weight:700;font-size:max(18px,1.6vw)}
+#air video{flex:1;min-height:0;width:100%;object-fit:contain}#air p{margin:0;padding:12px 16px;font-size:18px;font-weight:700;text-align:center;background:#0c2a36}#air p.on{background:#b3261e}#air .acts{display:flex;gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#0c2a36;margin:0}#air .acts .btn{flex:1;background:#ffffff26;color:#fff;padding:10px 6px}#air .acts .btn.big1{background:#fff;color:#b3261e}
 #cast{display:none}#spin.cast>#disc,#spin.cast>#picked{display:none}#spin.cast>#cast{display:flex;flex-direction:column;width:100%;max-width:720px;height:100%;gap:12px}#cast h2{font-size:28px;color:#fff;margin:6px 0 0}#cast p{font-size:16px;margin:0}#cast .names{flex:1;min-height:0;overflow-y:auto;align-content:start;margin:0;padding:2px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}#cast .names button{min-height:50px;font-size:16px;line-height:1.1;padding:4px;border:2px solid transparent}#cast .names button[aria-pressed=false]{background:none;border-color:#ffffff4d;color:#ffffffa6;text-decoration:line-through}#cast .acts{display:flex;gap:10px;padding-bottom:env(safe-area-inset-bottom)}#cast .acts .btn{flex:1;background:#ffffff26;color:#fff}#cast .acts .btn.big1{flex:2;background:#ffc93c;color:#0c2a36}#cast .btn:disabled{opacity:.45}
 #disc{position:relative;width:var(--w);height:var(--w);flex:none}#disc>svg{display:block;width:100%;height:100%;will-change:transform;border-radius:50%;box-shadow:0 0 0 .8vmin #fff,0 1.5vmin 5vmin #0006}#disc text{font-weight:800;fill:#fff;font-family:Figtree,sans-serif}#disc::before{content:"";position:absolute;z-index:1;left:50%;top:-2.5vmin;margin-left:-3.2vmin;border:3.2vmin solid transparent;border-top:6.4vmin solid #ffc93c;border-bottom:0;filter:drop-shadow(0 .4vmin .4vmin #0007)}#disc::after{content:"";position:absolute;left:44%;top:44%;width:12%;height:12%;border-radius:50%;background:#fff}
 #picked{text-align:center;width:min(94vw,900px)}#picked p{font:400 clamp(34px,9vmin,120px)/1.05 "Paytone One",Figtree,sans-serif;min-height:1.05em;overflow-wrap:anywhere}#picked small{display:block;font-size:max(15px,2.2vmin);margin-top:.5em;min-height:1.3em}#picked .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2vh}#picked .btn{font-size:max(17px,2.4vmin);padding:.6em 1.2em;background:#ffffff26;color:#fff}#picked .btn.big1{background:#ffc93c;color:#0c2a36}#picked .btn:disabled{opacity:.45}#picked .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
@@ -212,6 +214,7 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 </div>
 <form id="gate" hidden><div><h2>Fennell Bay</h2><label for="gatecode">Enter the code to open the family board</label><input id="gatecode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60"><p id="gatesay" role="status">The code is on the TV, next to the QR code. You only need it once on this device.</p><button class="btn">Open the board</button></div></form>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="onair" hidden><video playsinline autoplay></video><p></p></div><div id="air" role="dialog" aria-label="Your live stream" hidden><video playsinline autoplay muted></video><p role="status"></p><div class="acts"></div></div>
 <div id="spin" role="dialog" aria-label="Name spinner" hidden><div id="cast"></div><div id="disc"></div><div id="picked"><p aria-live="polite"></p><small></small><div class="acts"></div></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 <input type="file" id="tune" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden>
@@ -343,7 +346,7 @@ function postCard(p){
   <div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${ago(p.at).replace(/^To/,'to')}</div><footer><button class="edit heart" data-a="heart" data-id="${id}" aria-pressed="${mine}" aria-label="Love this">${HEART}${h.length||''}</button><button class="edit" data-a="reply" data-id="${id}">${p.type==='ask'?'Answer':'Reply'}</button><button class="edit" data-a="post" data-id="${id}">Edit</button>${p.type==='photo'?`<button class="edit" data-a="archive" data-id="${id}">Archive</button>`:''}</footer></article>`;
 }
 function albumPage(){const l=album();return`<h2>Photo archive</h2><button class="btn alt" data-a="album">Back to Live</button><p class="by">These stay here until someone deletes them. They don't show on the TV.</p>${l.slice(0,older).map(p=>`<article class="post"><button class="pola" data-a="zoom" data-id="${E(p.id)}" aria-label="Open photo">${img(p.id,p.text)}<p>${E(p.text||'')}</p></button><div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${E(new Date(p.at).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}))}</div><footer><button class="edit" data-a="unalbum" data-id="${E(p.id)}">Delete</button></footer></article>`).join('')||'<p class="empty">Nothing archived yet. Tap Archive under a photo on Live to keep it here.</p>'}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
-function livePage(){if(alb)return albumPage();const l=posts(),kept=album().length;return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button><button class="btn" data-a="askin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-4 3-6 6.500-6 2 0 3.700.6 5 1.800M15 19l2.500 2.500L22 16.500"/></svg>Who's in?</button></div>${canPic()?`<button class="btn alt" data-a="album" style="margin-top:10px">Photo archive${kept?` (${kept})`:''}</button>`:''}${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask something, start a poll or see who\'s in. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">Posts disappear after 24 hours. Archive a photo to keep it.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
+function livePage(){if(alb)return albumPage();const l=posts(),kept=album().length;return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button><button class="btn" data-a="askin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-4 3-6 6.500-6 2 0 3.700.6 5 1.800M15 19l2.500 2.500L22 16.500"/></svg>Who's in?</button></div>${canLive()?'<button class="btn" data-a="live" style="width:100%">Stream live to the TV</button>':''}${canPic()?`<button class="btn alt" data-a="album" style="margin-top:10px">Photo archive${kept?` (${kept})`:''}</button>`:''}${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask something, start a poll or see who\'s in. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">Posts disappear after 24 hours. Archive a photo to keep it.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
 
 /* ---- storage: one small adapter, so moving to another host means replacing only this block ---- */
 const settled={};
@@ -552,6 +555,69 @@ async function madeVoice(t,mouth){ // true once said, null if the browser wants 
   const wav=await new Promise((ok,no)=>{const s=setTimeout(no,40000);maker.onmessage=e=>{clearTimeout(s);ok(e.data)};maker.onerror=e=>{e.preventDefault();clearTimeout(s);maker=null;no(e)};maker.postMessage(t)});
   return playSound(wav,mouth);
 }
+/* ---- live streaming: the picture goes straight from the phone or laptop to the TV. The board only carries the short notes the two need to find each other:
+   board/stream says who is live, each TV leaves board/v_<id> asking to watch, and the streamer answers in board/a_<id>. All are removed afterwards ---- */
+let air=null,rx=null;const tries={},ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]};
+const stream=()=>S.board.stream||{},fresh90=()=>Date.now()-(stream().at||0)<90000;
+const canLive=()=>!!(BUILD&&window.RTCPeerConnection&&navigator.mediaDevices?.getUserMedia),canShare=()=>!!navigator.mediaDevices?.getDisplayMedia&&!/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);
+const iced=pc=>new Promise(r=>{const t=setTimeout(r,2500),f=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}};pc.addEventListener('icegatheringstatechange',f);f()});
+function relay(){if(!loaded||example)return;if(air)serve();if(view==='tv')watch()}
+/* the one streaming */
+const lens=(face,mic)=>navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:mic});
+async function goLive(kind){
+  if(air||halted())return;const s=stream();if(s.on&&s.by!==me&&fresh90())return toast(`${name(s.by)} is live right now`);
+  const a=air={id:newId(),kind,face:'environment',sound:kind==='screen',peers:{},t0:Date.now()};
+  try{a.media=kind==='screen'?await navigator.mediaDevices.getDisplayMedia({video:{width:{max:1920},height:{max:1080},frameRate:{ideal:30}},audio:true}):await lens(a.face,true).catch(e=>{if(e.name==='NotAllowedError')throw e;return lens(a.face,false)})}
+  catch(e){air=null;return toast(kind==='screen'?'Nothing was shared.':'Allow the camera for this site, then try again.')}
+  a.media.getAudioTracks().forEach(t=>t.enabled=a.sound); // the microphone starts off: a phone near the TV would howl
+  const v=a.media.getVideoTracks()[0];v.onended=()=>{if(air===a&&!a.flipping)stopLive()};$('#air video').srcObject=a.media;$('#air').hidden=false;camBar();
+  try{a.lock=await navigator.wakeLock?.request('screen')}catch{}
+  if(!await save('board','stream',{id:a.id,by:me,kind,on:true,boss:keeper,at:Date.now()}))return endAir();
+  if(air!==a)return;a.sent=true;a.beat=setInterval(()=>save('board','stream',{at:Date.now()}),25000);a.look=setInterval(camBar,3000);
+}
+function camBar(){
+  const a=air;if(!a)return;const up=Object.values(a.peers).some(p=>p.connectionState==='connected'),p=$('#air p');p.classList.toggle('on',up);
+  p.textContent=up?(a.kind==='screen'?'Your screen is live on the TV':"You're live on the TV"):Date.now()-a.t0>20000?"Can't reach the TV. Join the house Wi-Fi, and check the TV is on the board.":'Connecting to the TV…';
+  const h=(a.kind==='camera'?'<button class="btn" data-a="airflip">Flip camera</button>':'')+(a.media.getAudioTracks().length?`<button class="btn" data-a="airmic" aria-pressed="${a.sound}">Sound is ${a.sound?'on':'off'}</button>`:'')+'<button class="btn big1" data-a="airstop">Stop</button>',c=$('#air .acts');if(c.innerHTML!==h)c.innerHTML=h;
+}
+function serve(){
+  const a=air,s=stream();if(!a.sent)return;if(halted())return endAir();
+  if(s.id===a.id)a.seen=true;if(a.seen&&(s.id!==a.id||s.on!==true)){endAir();return toast('Your stream was stopped')}
+  for(const[k,v]of Object.entries(S.board))if(k.startsWith('v_')&&v.s===a.id&&!a.peers[k]&&Object.values(a.peers).filter(p=>!/closed|failed/.test(p.connectionState)).length<4)answer(a,k,v);
+}
+async function answer(a,k,v){
+  const pc=a.peers[k]=new RTCPeerConnection(ICE);pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed')pc.close();if(air===a)camBar()};
+  try{a.media.getTracks().forEach(t=>pc.addTrack(t,a.media));await pc.setRemoteDescription({type:'offer',sdp:v.offer});await pc.setLocalDescription(await pc.createAnswer());await iced(pc);if(air!==a)return;
+    const x=pc.getSenders().find(t=>t.track?.kind==='video'),q=x?.getParameters();if(q?.encodings?.[0]){q.encodings[0].maxBitrate=4000000;x.setParameters(q).catch(()=>{})}
+    await save('board','a_'+k.slice(2),{s:a.id,answer:pc.localDescription.sdp})}catch{pc.close()}
+}
+async function flip(){const a=air;if(!a||a.flipping)return;a.flipping=true;const old=a.media.getVideoTracks()[0],to=a.face==='user'?'environment':'user';old.stop(); // iPhones only open one camera at a time
+  try{const m=await navigator.mediaDevices.getUserMedia({video:{facingMode:to,width:{ideal:1280},height:{ideal:720}}}).catch(()=>{toast("That camera wouldn't open.");return lens(a.face,false)}),t=m.getVideoTracks()[0];if(air!==a)return t.stop();
+    if(t.getSettings().facingMode!==a.face)a.face=to;a.media.removeTrack(old);a.media.addTrack(t);t.onended=old.onended;$('#air video').srcObject=a.media;for(const p of Object.values(a.peers))p.getSenders().find(x=>x.track?.kind==='video')?.replaceTrack(t).catch(()=>{})}
+  catch{if(air===a)stopLive()}finally{a.flipping=false}}
+function endAir(){const a=air;if(!a)return;air=null;clearInterval(a.beat);clearInterval(a.look);Object.values(a.peers).forEach(p=>p.close());a.media?.getTracks().forEach(t=>{t.onended=null;t.stop()});a.lock?.release?.().catch(()=>{});$('#air video').srcObject=null;$('#air').hidden=true}
+function stopLive(){const a=air;endAir();if(a&&stream().id===a.id)save('board','stream',{on:false});for(const[k,v]of Object.entries(S.board))if(/^[va]_/.test(k)&&(v.s===a?.id||stream().id!==v.s))drop('board',k)}
+/* the TV */
+function watch(){
+  const s=stream(),a=adm(),want=s.on===true&&!!s.id&&!a.tv&&!(a.phones&&!s.boss)&&(rx?.up||fresh90());
+  if(rx&&(!want||rx.s!==s.id))closeRx();if(rx){$('#onair video').muted=!!(a.quiet&&!s.boss)||rx.hush;const n=S.board['a_'+rx.id];if(n&&n.s===rx.s&&!rx.got){rx.got=true;rx.pc.setRemoteDescription({type:'answer',sdp:n.answer}).catch(()=>again(rx))}}
+  else if(want&&canLive()&&!document.hidden&&(tries[s.id]||0)<4)openRx(s);
+}
+async function openRx(s){
+  tries[s.id]=(tries[s.id]||0)+1;const w=rx={s:s.id,id:newId(),pc:new RTCPeerConnection(ICE),up:false,got:false,hush:false},pc=w.pc,v=$('#onair video');
+  w.timer=setTimeout(()=>again(w),20000);
+  const cam=pc.addTransceiver('video',{direction:'recvonly'});pc.addTransceiver('audio',{direction:'recvonly'});
+  try{const c=RTCRtpReceiver.getCapabilities('video').codecs;cam.setCodecPreferences([...c.filter(x=>/h264/i.test(x.mimeType)),...c.filter(x=>!/h264/i.test(x.mimeType))])}catch{} // the kind a Fire Stick has a chip for goes first
+  pc.ontrack=e=>{if(rx!==w)return;w.media=w.media||new MediaStream;w.media.addTrack(e.track);v.srcObject=w.media};
+  pc.onconnectionstatechange=()=>{if(rx!==w)return;const c=pc.connectionState;clearTimeout(w.lost);
+    if(c==='connected'){clearTimeout(w.timer);w.up=true;$('#onair p').textContent=`${name(stream().by)} is live`;$('#onair').hidden=false;v.play().catch(()=>{if(rx!==w)return;w.hush=v.muted=true;v.play().catch(()=>{});$('#onair p').textContent+='. Press any button for sound'})}
+    else if(c==='failed')again(w);else if(c==='disconnected')w.lost=setTimeout(()=>again(w),8000)};
+  try{await pc.setLocalDescription(await pc.createOffer());await iced(pc);if(rx===w)await save('board','v_'+w.id,{s:w.s,offer:pc.localDescription.sdp})}catch{again(w)}
+}
+function again(w){if(rx!==w)return;closeRx();setTimeout(relay,1500)}
+function closeRx(){const w=rx;if(!w)return;rx=null;clearTimeout(w.timer);clearTimeout(w.lost);w.pc.close();const v=$('#onair video');v.srcObject=null;$('#onair').hidden=true;for(const k of['v_','a_'])if(S.board[k+w.id])drop('board',k+w.id)}
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(rx?.hush){rx.hush=false;$('#onair video').muted=false;$('#onair p').textContent=`${name(stream().by)} is live`}});
+addEventListener('pagehide',()=>{if(air)stopLive()});
 /* ---- name spinner: fills the screen on the phone that opened it and on the TV, and both turn together ---- */
 const SPIN=7000,sp=()=>S.board.spin||{};let shown=false,cut=null,spinHere=false,wheel=[],wkey='',ang=0,spun=null,turning=false;
 const inIt=()=>list('people').filter(p=>sp().gone?.[p.id]!==true).sort((a,b)=>String(a.name).localeCompare(b.name)||(a.id<b.id?-1:1));
@@ -641,7 +707,7 @@ function adminPage(keep){const a=adm(),row=(t,on,yes,no,act,more='')=>`<section 
   ${row(a.tv?'The TV is paused':'The TV is on',a.tv,'Unpause','Pause TV','admtv',`<label for="tvmsg">What the TV says while it's paused</label><textarea id="tvmsg" rows="2" maxlength="160" placeholder="The board is paused right now.">${E(keep??a.tvmsg??'')}</textarea>${a.tv?'<button class="btn alt" data-a="admmsg">Update the message</button>':''}`)}
   <section class="day adm"><h3>Sounds on the TV</h3><p>Send a sound file, up to ${TUNE} seconds. Nothing plays from 10 pm to 7 am.</p><div class="two">${canPic()?'<button class="btn" data-a="admtune">Send a sound file</button>':''}${canRec()?'<button class="btn alt" data-a="record">Record your voice</button>':''}<button class="btn alt" data-a="pelican">Make the pelican talk</button><button class="btn alt" data-a="admhush">Stop the sound</button></div></section>
   ${row(a.quiet?"Everyone else's messages are silent":"Everyone's messages play out loud",a.quiet,'Turn sound on','Silence them','admquiet',"<p>Silenced messages still show on the TV. Sound files you send still play.</p>")}
-  <section class="day adm"><h3>More</h3><div class="two"><button class="btn alt" data-a="admnames">Delete names</button><button class="btn alt" data-a="admload">Refresh the TV</button><button class="btn alt" data-a="admwheel">Close the name spinner</button><button class="btn alt" data-a="admout">Log out</button></div></section>`}
+  <section class="day adm"><h3>More</h3><div class="two"><button class="btn alt" data-a="admnames">Delete names</button><button class="btn alt" data-a="admload">Refresh the TV</button><button class="btn alt" data-a="admair">Stop the live stream</button><button class="btn alt" data-a="admwheel">Close the name spinner</button><button class="btn alt" data-a="admout">Log out</button></div></section>`}
 const order=(p,t)=>save('board','admin',p).then(ok=>{if(ok&&t)toast(t);return ok});
 function openTune(){form={kind:'tune',id:null,preset:{}};const f=form;tune=null;return{f,show:h=>{$('#dlg').innerHTML=`<form id="ff"><h2 id="dt">Send a sound to the TV</h2>${h}<div class="acts">${tune?'<button class="btn">Send to the TV</button>':''}<button type="button" class="btn alt" data-a="close">Cancel</button></div></form>`;if(!$('#dlg').open)$('#dlg').showModal()}}}
 $('#tune').addEventListener('change',async e=>{const x=e.target.files[0];e.target.value='';if(!x)return;const{f,show}=openTune();show('<p class="rec">Getting it ready…</p>');
@@ -784,7 +850,7 @@ function draw(){
   const h=setup().house||'Fennell Bay';$$('.house').forEach(x=>x.textContent=h);
   const h1=halted();$('#halt').hidden=!h1;if(h1&&form&&form.kind!=='login'&&$('#dlg').open)$('#dlg').close();
   const c1=view==='tv'&&!example&&adm().tv===true;$('#shut').hidden=!c1;if(c1)$('#shut p').textContent=adm().tvmsg||'The board is paused right now.';if(view==='tv')orders();
-  if(test&&view!=='tv')endTest();drawSpin();cam(1);if(view==='tv'){drawTV();drawQR();pelican();hear()}else drawPhone();
+  if(test&&view!=='tv')endTest();drawSpin();relay();cam(1);if(view==='tv'){drawTV();drawQR();pelican();hear()}else drawPhone();
 }
 
 /* ---- forms ---- */
@@ -856,7 +922,10 @@ const ACT={
  spincut:()=>{const w=sp().win;if(!w||turning)return;soundOn().then(pop);setSpin({gone:{[w]:true},win:null})},spinall:()=>setSpin({gone:null,win:null}),spinoff:()=>{const prep=!!cut&&!shown;cut=null;spinHere=false;drawSpin();if(!prep)setSpin({on:false});shown=false},
  admin:askCode,admphones:()=>{const on=!adm().phones;order({phones:on},on?'Phones are paused':'Phones are back on')},
  admtv:()=>{const on=!adm().tv,t=$('#tvmsg').value.trim();$('#tvmsg').blur();order(on?{tv:true,tvmsg:t}:{tv:false},on?'The TV is paused':'The TV is back on')},admmsg:()=>{const t=$('#tvmsg').value.trim();$('#tvmsg').blur();order({tvmsg:t},'Message updated')},
- admtune:()=>$('#tune').click(),admhush:()=>order({hush:Date.now()},'Stopped'),admquiet:()=>order({quiet:!adm().quiet}),admwheel:()=>setSpin({on:false}).then(ok=>ok&&toast('The spinner is off the TV')),admload:()=>order({reload:Date.now()},'The TV is refreshing'),
+ admtune:()=>$('#tune').click(),admhush:()=>order({hush:Date.now()},'Stopped'),admquiet:()=>order({quiet:!adm().quiet}),live:()=>need(()=>{if(!canShare())return goLive('camera');form={kind:'live',id:null,preset:{}};$('#dlg').innerHTML='<form id="ff"><h2 id="dt">Stream live to the TV</h2><div class="acts"><button type="button" class="btn" data-a="airscreen">Share my screen</button><button type="button" class="btn" data-a="aircam">Use my camera</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>';$('#dlg').showModal()}),
+ airscreen:()=>{$('#dlg').close();goLive('screen')},aircam:()=>{$('#dlg').close();goLive('camera')},airstop:stopLive,airflip:flip,airmic:()=>{if(!air)return;air.sound=!air.sound;air.media.getAudioTracks().forEach(t=>t.enabled=air.sound);camBar()},
+ admair:()=>save('board','stream',{on:false}).then(ok=>ok&&toast('The live stream is off')),
+ admwheel:()=>setSpin({on:false}).then(ok=>ok&&toast('The spinner is off the TV')),admload:()=>order({reload:Date.now()},'The TV is refreshing'),
  admnames:()=>{go('who');cull=true;draw()},admout:()=>{keeper=cull=false;try{localStorage.removeItem('fb-own')}catch{}go('today');toast('Logged out of admin')},
  test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},voice:()=>{muted=!muted;mem.set('fb-mute',muted?'1':'0');showVoice();if(muted){lineup.length=0;missed=null;$('#say em').hidden=true;window.speechSynthesis?.cancel()}},testvoice:()=>{lineup.push({id:'',text:"G'day, I'm the pelican. Can you hear me?"});speakUp()},testsea:x=>{test.sea=+x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  photo:()=>need(()=>$('#pick').click()),ask:()=>need(()=>open('ask')),poll:()=>need(()=>open('poll')),
@@ -969,9 +1038,9 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='1b0fd676';
+const BUILD='52fa03a8';
 async function freshen(){
-  if(!BUILD||example||form||test||!$('#spin').hidden||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
+  if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
     if(!/^[0-9a-f]{8}$/.test(v)||v===BUILD||sessionStorage.getItem('fb-tried')===v||form)return;
     sessionStorage.setItem('fb-tried',v);if(document.fullscreenElement)sessionStorage.setItem('fb-full','1'); // one try per version, so it can't loop
