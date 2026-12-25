@@ -108,7 +108,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #tv h2{font-size:2em;margin-bottom:.45em}
 #left{margin:2.4em 0 1.8em 3.75em;display:flex;flex-direction:column;gap:.9em;min-height:0;min-width:0}#tday{flex:1;min-height:0;background:#fff;color:#0c2a36;border-radius:.6em;padding:1.3em 1.6em;overflow:hidden;--red:#c2203c}
 #tday .meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;border-bottom:.12em solid #cfe0e4;padding-bottom:.8em}
-#tday small,#tday .dish{display:block;font-size:1.25em}#tday .meals small,#tday .dish{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tday small{color:#4b6671;font-weight:600}#tday .who{font-size:1.5em;line-height:1.3}
+#tday small,#tday .dish{display:block;font-size:1.25em}#tday .meals small,#tday .dish{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tday .wl{margin-top:.45em}#tday .wash{font-size:1.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#roll .up{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.84em;line-height:1.3;color:#cfe8ee;margin-top:.15em}#tday small{color:#4b6671;font-weight:600}#tday .who{font-size:1.5em;line-height:1.3}
 #tday ul{margin-top:.9em}#tday li{font-size:1.4em;line-height:1.25;padding:.5em .75em;margin-top:.45em;overflow-wrap:anywhere;background:#e3f2f4;border-radius:.4em}#tday li.plain{background:none;padding-inline:0}#tday .cook{font-weight:800}
 .cam{margin:0}.cam div{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:.6em;background:#0b4458}.cam div img{position:absolute;right:0;bottom:0;width:110%;height:110%;object-fit:cover}.cam div img[hidden]{display:none}#cam figcaption{font-size:1.1em;line-height:1.3;font-weight:600;color:#cfe8ee;padding-top:.35em;white-space:nowrap}#cam a{color:inherit;text-decoration:none}#phcam a{color:inherit}#phcam{padding:0 16px 24px}#phcam h2{font-size:25px;margin-bottom:12px}#phcam div{border-radius:8px}#phcam figcaption{color:var(--soft);font-size:14px;margin-top:6px}
 .cook{font-weight:800;overflow-wrap:anywhere}#tday li small{font-size:.86em;color:#0b6078}
@@ -446,7 +446,7 @@ const planCell=l=>l.slice(0,l.length>3?2:3).map(v=>`<div class="ev${l.length===1
 const who=m=>on(m.cooks).length?`<b class="cook">${E(words(m.cooks))}</b>`:'<span class="need">Needs a cook</span>';
 function drawTV(){
   const t=today(),e=evs(t);
-  const side=$('#tday'),paint=n=>side.innerHTML='<h2>Today</h2><div class="meals">'+['lunch','dinner'].map(m=>{const x=meal(t,m);return`<div class="meal"><small>${m==='lunch'?'Lunch':'Dinner'}</small><div class="who">${who(x)}</div>${x.dish?`<span class="dish">${E(x.dish)}</span>`:''}${on(x.wash).length?`<small>Dishes: ${E(words(x.wash))}</small>`:''}</div>`}).join('')
+  const side=$('#tday'),paint=n=>side.innerHTML='<h2>Today</h2><div class="meals">'+['lunch','dinner'].map(m=>{const x=meal(t,m);return`<div class="meal"><small>${m==='lunch'?'Lunch':'Dinner'}</small><div class="who">${who(x)}</div>${x.dish?`<span class="dish">${E(x.dish)}</span>`:''}<small class="wl">Dishes</small><div class="who wash">${on(x.wash).length?`<b class="cook">${E(words(x.wash))}</b>`:'<span class="need">Needs someone</span>'}</div></div>`}).join('')
    +`</div><ul>${e.slice(0,n).map(v=>`<li><b>${E(v.title)}</b>${spot(v)?`<small>${E(spot(v))}</small>`:''}</li>`).join('')||'<li class="plain">Nothing planned. Scan the code and add something.</li>'}${e.length>n?`<li class="plain">And ${e.length-n} more</li>`:''}</ul>`;
   let n0=e.length;paint(n0);const shotBox=$('#cam div');shotBox.style.width='';
   if(getComputedStyle($('#tv')).display==='grid'){ // plans come first: the camera shrinks to the room left over, and goes away on a really full day
@@ -455,7 +455,7 @@ function drawTV(){
     if(c){const w=Math.max(.42,Math.min(1,(A-gap-side.offsetHeight-1)/full));shotBox.style.width=w*100+'%'}
     side.style.flex='';
   }
-  const rows=days().filter(k=>k>t),h=rows.length?`<table><thead><tr><th>Day</th><th>Plans</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody>${rows.map(k=>`<tr><td>${k===add(t,1)?'Tomorrow':nice(k,{weekday:'short',day:'numeric'}).replace(',','')}</td><td>${planCell(evs(k))}</td>${['lunch','dinner'].map(m=>`<td><div>${who(meal(k,m))}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p style="font-size:1.4em">That was the last day on the calendar.</p>';
+  const rows=days().filter(k=>k>t),h=rows.length?`<table><thead><tr><th>Day</th><th>Plans</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody>${rows.map(k=>`<tr><td>${k===add(t,1)?'Tomorrow':nice(k,{weekday:'short',day:'numeric'}).replace(',','')}</td><td>${planCell(evs(k))}</td>${['lunch','dinner'].map(m=>`<td><div>${who(meal(k,m))}</div>${on(meal(k,m).wash).length?`<small class="up">Dishes: ${E(words(meal(k,m).wash))}</small>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p style="font-size:1.4em">That was the last day on the calendar.</p>';
   if(h!==rolled){rolled=h;const el=$('#roll'),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y} // keep its place when something changes
   fit();arrow();
   const grid=getComputedStyle($('#tv')).display==='grid',n=board(),nb=$('#notes'),sb=$('#shop');
@@ -846,7 +846,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='9184d983';
+const BUILD='37a6bc02';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();

@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>One-time change</title><pre id="o" style="white-space:pre-wrap"></pre><script>
+(async()=>{const o=document.getElementById('o'),B='https://fennelbay-75e56-default-rtdb.asia-southeast1.firebasedatabase.app/board',J=async u=>{const r=await fetch(B+u+'.json',{cache:'no-store'});if(!r.ok)throw u+' '+r.status;return r.json()};
+try{const P=await J('/people'),ids=Object.keys(P||{}).filter(i=>/^zander$/i.test((P[i].name||'').trim()));o.textContent='Zander ids: '+ids.join(',')+'\n';if(ids.length!==1)throw 'need exactly one';
+const before=await J('/meals')||{};o.textContent+='BEFORE '+JSON.stringify(before)+'\n';const b={};for(let t=Date.UTC(2026,11,25);t<=Date.UTC(2027,0,7);t+=864e5)for(const m of['lunch','dinner'])b[new Date(t).toISOString().slice(0,10)+'-'+m+'/wash/'+ids[0]]=true;
+const r=await fetch(B+'/meals.json',{method:'PATCH',body:JSON.stringify(b)});if(!r.ok)throw 'write '+r.status;const a=await J('/meals');
+o.textContent+='SET '+Object.keys(b).length+' ALL ON '+Object.keys(b).every(k=>a[k.split('/')[0]]?.wash?.[ids[0]]===true)+'\nOTHERS KEPT '+Object.keys(before).every(k=>JSON.stringify(before[k].cooks)===JSON.stringify(a[k].cooks)&&before[k].dish===a[k].dish&&Object.entries(before[k].wash||{}).every(([i,v])=>i===ids[0]||a[k].wash[i]===v))+'\nDONE'}catch(e){o.textContent+='STOPPED '+e}})()
+</script>
