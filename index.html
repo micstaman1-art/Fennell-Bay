@@ -26,6 +26,8 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #picked{text-align:center;width:min(94vw,900px)}#picked p{font:400 clamp(34px,9vmin,120px)/1.05 "Paytone One",Figtree,sans-serif;min-height:1.05em;overflow-wrap:anywhere}#picked small{display:block;font-size:max(15px,2.2vmin);margin-top:.5em;min-height:1.3em}#picked .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2vh}#picked .btn{font-size:max(17px,2.4vmin);padding:.6em 1.2em;background:#ffffff26;color:#fff}#picked .btn.big1{background:#ffc93c;color:#0c2a36}#picked .btn:disabled{opacity:.45}#picked .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #spin.won #picked p{animation:landed .5s cubic-bezier(.2,1.6,.4,1)}@keyframes landed{from{transform:scale(.4)}}
 @media(orientation:landscape){#spin{flex-direction:row;gap:4vw;--w:min(88vh,54vw)}#picked{width:36vw}}
+#halt,#shut{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:30;background:#0c2a36;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}#halt[hidden],#shut[hidden]{display:none}#halt p{font-weight:700;font-size:24px;line-height:1.3}#halt .btn{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));background:#ffffff1c;color:#fff}#shut p{font:400 min(7vw,12vh)/1.15 "Paytone One",Figtree,sans-serif;max-width:88vw;overflow-wrap:anywhere;white-space:pre-line}
+.adm p,.adm label{font-size:15px;color:var(--soft);display:block;margin:6px 0 8px}.adm textarea{width:100%;font-size:17px;margin-bottom:8px}.adm .hd{gap:12px}.adm .two .btn{padding:10px 8px}
 .btn{min-height:44px;padding:9px 18px;border:0;border-radius:8px;background:var(--go);color:var(--goink);font-weight:800}
 .rec{margin:4px 0 16px;font-size:17px}.rec i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);margin-right:9px;animation:reddot 1s ease-in-out infinite alternate}@keyframes reddot{to{opacity:.25}}#dlg audio{display:block;width:100%;margin:0 0 18px}.btn.alt{background:var(--fill);color:var(--ink)}.btn.bad{background:none;color:var(--red)}
 .tag{display:inline-block;padding:.05em .55em;border-radius:.35em;background:var(--c,#456);color:#fff;font-weight:800;margin:.1em .2em .1em 0;overflow-wrap:anywhere}
@@ -154,6 +156,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #tv.idle #tools{opacity:1;pointer-events:auto}#sign{right:16px;top:auto;bottom:16px}#nye{right:16px;top:64px}.stage{height:330px;flex:none}#tv .low{display:block}#left{margin:16px}#ahead{padding:12px 16px 20px;display:block}#roll{flex:none}#more{display:block;margin:auto;padding:16px 40px 4px}#less{top:4px;padding:16px 40px}#jetty{margin:0 16px;padding-bottom:20px;grid-template-rows:auto}#plane{top:19em}#plane span{max-width:75vw}#tv .flag{position:static;width:auto}}
 </style>
 <main id="tv" hidden>
+ <div id="shut" role="alert" hidden><p></p></div>
  <div class="sky"><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div>
   <div class="when"><h1 class="house">Fennell Bay</h1><div class="clock" id="clock"></div><p id="date"></p><div id="now" hidden></div><div id="tide"></div></div>
   <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="voice">Pelican voice: on</button><button data-a="spin">Name spinner</button><button data-a="test">Test mode</button></div>
@@ -205,11 +208,13 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
  <div id="body"></div>
  <figure id="phcam" class="cam" hidden><h2>Lake camera</h2><div><img alt="The lake from Belmont" hidden></div><figcaption><span class="shotat"></span>. See the last 24 hours on <a href="https://www.windy.com/webcams/1638846846" target="_blank" rel="noopener">Windy.com</a>.</figcaption></figure>
  <nav id="tabs"></nav>
+ <div id="halt" role="alert" hidden><p>The board is paused on phones right now.</p><button class="btn" data-a="admin">Admin</button></div>
 </div>
 <form id="gate" hidden><div><h2>Fennell Bay</h2><label for="gatecode">Enter the code to open the family board</label><input id="gatecode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60"><p id="gatesay" role="status">The code is on the TV, next to the QR code. You only need it once on this device.</p><button class="btn">Open the board</button></div></form>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="spin" role="dialog" aria-label="Name spinner" hidden><div id="cast"></div><div id="disc"></div><div id="picked"><p aria-live="polite"></p><small></small><div class="acts"></div></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
+<input type="file" id="tune" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -235,13 +240,14 @@ const SAME={my1eqk9gx00hl:'my1glqgk9gjqu'};
 const whoAmI=()=>{try{const i=localStorage.getItem('fb-me');return SAME[i]||i}catch{return null}};
 const tidy=(col,docs)=>{for(const[a,b]of Object.entries(SAME)){if(col==='people'){if(docs[b]){docs={...docs};delete docs[a]}}else{const j=JSON.stringify(docs);if(j.includes(a))docs=JSON.parse(j.split(a).join(b))}}return docs};
 me=whoAmI();
-// Names can only be deleted on a phone that has opened the organiser's private link. This holds a fingerprint of the key, never the key
-const KEEPER='d3fec0dcfff4573d10237c7211c4011654e0f37ca517978aeac1bad2157ba693';let keeper=false,cull=false;
+// Admin: a phone that has typed the code, or opened the organiser's private link. These are fingerprints of the two, not the things themselves
+const KEEPERS=['d3fec0dcfff4573d10237c7211c4011654e0f37ca517978aeac1bad2157ba693','6b6fe2556f693bef299764ca00fb9bc750782004ec80c1ef9e0be7cdf1e92207'];let keeper=false,cull=false;
+const isKey=async k=>{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fennell-bay-name:'+k)))].map(b=>b.toString(16).padStart(2,'0')).join('');return KEEPERS.includes(h)};
 async function openKeeper(){
   const m=location.hash.match(/^#own=([\w-]{16,64})$/);let k=m?.[1]||null;
   if(m)history.replaceState(null,'',location.pathname+location.search+'#join'); // keep the key out of the address bar
-  try{if(!k)k=localStorage.getItem('fb-own');if(k){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fennell-bay-name:'+k)))].map(b=>b.toString(16).padStart(2,'0')).join('');keeper=h===KEEPER;if(keeper&&m)localStorage.setItem('fb-own',k)}}catch{}
-  if(keeper){if(m){tab='who';toast('This phone can delete names now.')}draw()}
+  try{if(!k)k=localStorage.getItem('fb-own');if(k){keeper=await isKey(k);if(keeper&&m)localStorage.setItem('fb-own',k)}}catch{}
+  if(keeper){if(m){tab='admin';toast("You're logged in as admin.")}draw()}
 }
 
 /* ---- dates: always local, stored as YYYY-MM-DD ---- */
@@ -254,6 +260,7 @@ const nice=(k,o={weekday:'long',day:'numeric',month:'long'})=>day(k).toLocaleDat
 const rel=k=>k===today()?'Today':k===add(today(),1)?'Tomorrow':nice(k,{weekday:'short',day:'numeric',month:'short'}).replace(',','');
 const time=t=>{if(!/^\d\d:\d\d$/.test(t||''))return'';const[h,m]=t.split(':').map(Number);return(h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' am':' pm')};
 const setup=()=>S.board.setup||{};
+const adm=()=>S.board.admin||{},PAUSED='The board is paused on phones right now.',halted=()=>view==='phone'&&!keeper&&!example&&adm().phones===true;
 function days(){let a=setup().start,b=setup().end;if(!isDay(a))a=today();if(!isDay(b)||b<a)b=add(a,13);const o=[];for(let k=a;k<=b&&o.length<60;k=add(k,1))o.push(k);return o}
 
 /* ---- lookups ---- */
@@ -307,7 +314,7 @@ const okPic=d=>typeof d==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.
 const canPic=()=>!db||example||!!db.photo;
 const img=(id,alt)=>`<img data-pic="${E(id)}" alt="${E(alt||'Photo')}"${pics[id]?` src="${pics[id]}"`:''}>`;
 function loadPics(){for(const i of $$('img[data-pic]:not([src])')){const id=i.dataset.pic;if(pics[id])i.src=pics[id];else if(!asked[id]&&db?.photo&&!example){asked[id]=1;db.photo.get(id).then(d=>{if(!okPic(d))throw 0;pics[id]=d;$$(`img[data-pic="${CSS.escape(id)}"]`).forEach(x=>x.src=d)}).catch(()=>setTimeout(()=>delete asked[id],20000))}}}
-async function putPic(id,d){pics[id]=d;if(!db||example)return true;return db.photo.set(id,d).then(()=>true,fail)}
+async function putPic(id,d){if(halted()){toast(PAUSED);return false}pics[id]=d;if(!db||example)return true;return db.photo.set(id,d).then(()=>true,fail)}
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image;i.onerror=()=>{URL.revokeObjectURL(u);no()};i.onload=()=>{ // a smaller copy, which also leaves behind the location a phone hides in its photos
   const k=Math.min(1,960/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.74);okPic(d)?ok(d):no()};i.src=u})}
 $('#pick').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{shotNew=await shrink(f);open('photo')}catch{toast("That photo wouldn't open. Try another one.")}});
@@ -349,11 +356,13 @@ function take(col,docs,sure){ // new contents of one collection
 const merge=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(o[k]&&typeof o[k]==='object'?o[k]:{},b[k]):b[k];return o};
 const chain={};
 function save(col,id,patch){
+  if(halted()){toast(PAUSED);return Promise.resolve(false)}
   if(!db||example){take(col,{...S[col],[id]:merge(S[col][id]||{},patch)},true);return Promise.resolve(true)}
   const p=col+'/'+id,exists=!!S[col][id];
   return chain[p]=(chain[p]||Promise.resolve()).then(()=>exists?db.doc(p).update(patch):db.doc(p).set(patch)).then(()=>true,fail);
 }
 function drop(col,id){
+  if(halted()){toast(PAUSED);return Promise.resolve(false)}
   if(!db||example){const c={...S[col]};delete c[id];take(col,c,true);return Promise.resolve(true)}
   return db.doc(col+'/'+id).delete().then(()=>true,fail);
 }
@@ -493,7 +502,7 @@ let said='',newest='',sayTurn=0;
 function pelican(next){ // the newest message pops up at once; if there are a few, take turns
   const l=chat(),box=$('#say');if(!l.length){box.hidden=true;said='';return}
   const last=l.at(-1);if(last.id!==newest){newest=last.id;sayTurn=l.length-1}else if(next&&!talking)sayTurn++;
-  const x=l[sayTurn%l.length],key=x.id+x.text;box.hidden=false;box.querySelector('p').textContent=x.voice?(muted?'Voice message (voice is off)':'Voice message'):x.text;box.querySelector('small').textContent=name(x.by);
+  const x=l[sayTurn%l.length],key=x.id+x.text;box.hidden=false;box.querySelector('p').textContent=x.voice?(x.boss?'Listen to this':'Voice message')+(muted?' (voice is off)':''):x.text;box.querySelector('small').textContent=name(x.by);
   const sky=$('#tv .sky').getBoundingClientRect(),h=$('#tv .head').getBoundingClientRect();
   box.style.right=Math.max(8,sky.right-h.left-h.width)+'px';box.style.bottom=sky.bottom-h.top+h.height*2.6+'px';
   for(const f of[1.35,1.2,1.05,.95,.85]){box.querySelector('p').style.fontSize=f+'em';if(box.offsetTop>=4)break} // long messages shrink to stay on screen
@@ -504,9 +513,14 @@ addEventListener('resize',()=>{if(view==='tv')pelican()});
 const mem={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let talking=false,muted=mem.get('fb-mute')==='1',missed=null,own=true,audio,maker;const heard=new Set((mem.get('fb-heard')||'').split(' ')),lineup=[];
 const asleep=()=>{const h=new Date().getHours();return h>=22||h<7}; // no talking from 10 pm to 7 am
+let told=null,playing=null;
+function silence(){lineup.length=0;missed=null;$('#say em').hidden=true;try{playing?.stop()}catch{}window.speechSynthesis?.cancel()}
+function orders(){ // things an admin asks the TV to do once
+  if(!loaded||example)return;const a=adm(),was=told;told={r:a.reload,h:a.hush};if(!was)return;
+  if(a.hush!==was.h)silence();if(a.reload!==was.r)location.reload()}
 function hear(){ // say each new message once, soon after it arrives
   if(window.CLOSED||view!=='tv'||example||document.hidden)return;
-  for(const x of chat())if(!heard.has(x.id)&&Date.now()-x.at<90000){heard.add(x.id);mem.set('fb-heard',[...heard].slice(-30).join(' '));if(!muted&&!asleep())lineup.push(x)}
+  for(const x of chat())if(!heard.has(x.id)&&Date.now()-x.at<90000){heard.add(x.id);mem.set('fb-heard',[...heard].slice(-30).join(' '));if(!muted&&!asleep()&&(x.boss||!(adm().quiet||adm().tv)))lineup.push(x)}
   speakUp();
 }
 const plain=t=>String(t).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/https?:\S+/g,'a link').trim().slice(0,300);
@@ -527,7 +541,7 @@ const deviceVoice=(t,mouth)=>new Promise(async done=>{ // true once said, false 
 });
 async function soundOn(){audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running'){audio.resume().catch(()=>{});await new Promise(f=>setTimeout(f,400))}return audio.state==='running'}
 async function playSound(wav,mouth){
-  const buf=await audio.decodeAudioData(wav),n=audio.createBufferSource();n.buffer=buf;n.connect(audio.destination);
+  const buf=await audio.decodeAudioData(wav),n=audio.createBufferSource();n.buffer=buf;n.connect(audio.destination);playing=n;
   await new Promise(f=>{n.onended=f;setTimeout(f,buf.duration*1000+1500);mouth(true);n.start()});return true;
 }
 async function madeVoice(t,mouth){ // true once said, null if the browser wants a button press before it allows sound
@@ -567,11 +581,11 @@ function turnTo(i,x){
   const T=matchMedia('(prefers-reduced-motion:reduce)').matches?1500:SPIN,t0=performance.now(),run=spun;let last=null,when=0;box.classList.remove('won');say1('…','Spinning','');const loud=noisy();if(loud)soundOn();
   const step=now=>{if(!turning||spun!==run)return;const t=Math.min(1,Math.max(0,(now-t0)/T)),a=from+(end-from)*(1-(1-t)**4),c=Math.floor(a/g);face(a);
     if(c!==last){if(last!==null&&now-when>38){when=now;if(loud)tick1(t)}last=c;const p=wheel[((Math.floor(-a/g)%n)+n)%n];if(p)$('#picked p').textContent=p.name}
-    if(t<1)return requestAnimationFrame(step);ang=end%360;turning=false;drawSpin();if(loud){tada();if(view==='tv'&&!muted){lineup.push({id:'',text:`It's ${wheel[i].name}!`});setTimeout(speakUp,1300)}}};
+    if(t<1)return requestAnimationFrame(step);ang=end%360;turning=false;drawSpin();if(loud){tada();if(view==='tv'&&!muted&&!adm().quiet){lineup.push({id:'',text:`It's ${wheel[i].name}!`});setTimeout(speakUp,1300)}}};
   requestAnimationFrame(step);
 }
 /* its sounds are made here, so there is nothing to download. The TV stays quiet from 10 pm to 7 am */
-const noisy=()=>view!=='tv'||!asleep();
+const noisy=()=>view!=='tv'||!(asleep()||adm().tv);
 function note(f,at,len,vol,type='triangle',to){if(audio?.state!=='running')return;const t=audio.currentTime+at,o=audio.createOscillator(),v=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v);v.connect(audio.destination);o.start(t);o.stop(t+len+.02)}
 const tick1=t=>note(1500-500*t,0,.045,.16+.2*t,'square',500),pop=()=>note(700,0,.18,.4,'sine',90);
 function tada(){[523,659,784].forEach((f,i)=>note(f,i*.11,.2,.3));[523,659,784,1047].forEach(f=>note(f,.36,1.3,.22));[1568,2093,2637,3136].forEach((f,i)=>note(f,.5+i*.09,.35,.1,'sine'))}
@@ -601,9 +615,9 @@ async function recGo(){
   m.start();paintRec('on');rec.tick=setInterval(()=>{const s=(Date.now()-t0)/1000;const x=$('#dlg .rec b');if(x)x.textContent='0:'+String(Math.min(LONGEST,Math.floor(s))).padStart(2,'0');if(s>=LONGEST)recStop()},200);
 }
 function recStop(){if(rec&&rec.m.state!=='inactive'){clearInterval(rec.tick);rec.m.stop()}}
-async function toWav(blob){ // phones record in different formats, so turn it into one that every TV can play, at a good loud level
+async function toWav(blob,most=LONGEST+1,rate=16000){ // phones record in different formats, so turn it into one that every TV can play, at a good loud level
   const C=window.AudioContext||window.webkitAudioContext,c=new C(),raw=await blob.arrayBuffer();let a;try{a=await c.decodeAudioData(raw)}finally{c.close()}
-  if(a.duration<.4)throw 0;const rate=16000,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,o=new O(1,Math.ceil(Math.min(a.duration,LONGEST+1)*rate),rate),n=o.createBufferSource();n.buffer=a;n.connect(o.destination);n.start();
+  if(a.duration<.15)throw 0;const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,o=new O(1,Math.ceil(Math.min(a.duration,most)*rate),rate),n=o.createBufferSource();n.buffer=a;n.connect(o.destination);n.start();
   const d=(await o.startRendering()).getChannelData(0);let top=0;for(const v of d)top=Math.max(top,Math.abs(v));if(top<.004)throw 0;const g=Math.min(12,.95/top);
   const b=new ArrayBuffer(44+d.length*2),v=new DataView(b),W=(p,t)=>[...t].forEach((x,i)=>v.setUint8(p+i,x.charCodeAt(0)));
   W(0,'RIFF');v.setUint32(4,36+d.length*2,true);W(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,'data');v.setUint32(40,d.length*2,true);
@@ -615,6 +629,24 @@ async function sendRec(){
   const sent=await db.photo.set(id,d).then(()=>true,fail)&&await save('pelican',id,{text:'Voice message',voice:true,by:me,at:Date.now()});
   if(sent)clips[id]=d;if(form!==f)return;if(sent){$('#dlg').close();toast('Sent. The TV is playing it now')}else{q.disabled=false;q.textContent='Send to the TV'}
 }
+/* ---- admin: a page on the phone, opened with the code ---- */
+const TUNE=60;let tune=null;
+function askCode(){if(keeper)return go('admin');form={kind:'login',id:null,preset:{}};$('#dlg').innerHTML='<form id="ff"><h2 id="dt">Admin</h2><label for="f-code">Code</label><input id="f-code" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" maxlength="40" required><div class="acts"><button class="btn">Log in</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>';if(!$('#dlg').open)$('#dlg').showModal();$('#f-code').focus()}
+async function login(){const c=$('#f-code').value.toLowerCase().replace(/\s+/g,'');if(!await isKey(c)){const i=$('#f-code');if(i){i.value='';i.focus()}return toast("That's not the code. Try again.")}
+  keeper=true;try{localStorage.setItem('fb-own',c)}catch{}$('#dlg').close();go('admin')}
+function adminPage(keep){const a=adm(),row=(t,on,yes,no,act,more='')=>`<section class="day adm"><div class="hd"><h3>${t}</h3><button class="btn${on?'':' alt'}" data-a="${act}" aria-pressed="${!!on}">${on?yes:no}</button></div>${more}</section>`;
+  return`<h2>Admin</h2>${row(a.phones?'Phones are paused':'Phones are on',a.phones,'Unpause','Pause phones','admphones','<p>When paused, nobody else can open or add anything on a phone. Yours still works.</p>')}
+  ${row(a.tv?'The TV is paused':'The TV is on',a.tv,'Unpause','Pause TV','admtv',`<label for="tvmsg">What the TV says while it's paused</label><textarea id="tvmsg" rows="2" maxlength="160" placeholder="The board is paused right now.">${E(keep??a.tvmsg??'')}</textarea>${a.tv?'<button class="btn alt" data-a="admmsg">Update the message</button>':''}`)}
+  <section class="day adm"><h3>Sounds on the TV</h3><p>Send a sound file, up to ${TUNE} seconds. Nothing plays from 10 pm to 7 am.</p><div class="two">${canPic()?'<button class="btn" data-a="admtune">Send a sound file</button>':''}${canRec()?'<button class="btn alt" data-a="record">Record your voice</button>':''}<button class="btn alt" data-a="pelican">Make the pelican talk</button><button class="btn alt" data-a="admhush">Stop the sound</button></div></section>
+  ${row(a.quiet?"Everyone else's messages are silent":"Everyone's messages play out loud",a.quiet,'Turn sound on','Silence them','admquiet',"<p>Silenced messages still show on the TV. Sound files you send still play.</p>")}
+  <section class="day adm"><h3>More</h3><div class="two"><button class="btn alt" data-a="admnames">Delete names</button><button class="btn alt" data-a="admload">Refresh the TV</button><button class="btn alt" data-a="admwheel">Close the name spinner</button><button class="btn alt" data-a="admout">Log out</button></div></section>`}
+const order=(p,t)=>save('board','admin',p).then(ok=>{if(ok&&t)toast(t);return ok});
+function openTune(){form={kind:'tune',id:null,preset:{}};const f=form;tune=null;return{f,show:h=>{$('#dlg').innerHTML=`<form id="ff"><h2 id="dt">Send a sound to the TV</h2>${h}<div class="acts">${tune?'<button class="btn">Send to the TV</button>':''}<button type="button" class="btn alt" data-a="close">Cancel</button></div></form>`;if(!$('#dlg').open)$('#dlg').showModal()}}}
+$('#tune').addEventListener('change',async e=>{const x=e.target.files[0];e.target.value='';if(!x)return;const{f,show}=openTune();show('<p class="rec">Getting it ready…</p>');
+  try{const w=await toWav(x,TUNE,24000);if(form!==f)return;tune=w;show(`<p class="rec">Have a listen, then send it.</p><audio controls src="${w}"></audio>`)}catch{if(form===f){$('#dlg').close();toast("That sound wouldn't open. Try an MP3, M4A or WAV file.")}}});
+async function sendTune(){if(!tune)return;if(asleep())return toast('Nothing plays from 10 pm to 7 am.');const f=form,id=newId(),d=tune,q=$('#ff .btn');q.disabled=true;q.textContent='Sending…';
+  const sent=await db.photo.set(id,d).then(()=>true,fail)&&await save('pelican',id,{text:'Listen to this',voice:true,boss:true,by:me||'',at:Date.now()});
+  if(sent)clips[id]=d;if(form!==f)return;if(sent){$('#dlg').close();toast('Sent. The TV is playing it now')}else{q.disabled=false;q.textContent='Send to the TV'}}
 async function openClip(id){
   const f=form={kind:'pelican',id,preset:{}},d=$('#dlg'),show=h=>{d.innerHTML=`<form id="ff"><h2 id="dt">Voice message from ${E(name(S.pelican[id]?.by))}</h2>${h}<div class="acts"><button type="button" class="btn alt" data-a="close">Close</button><button type="button" class="btn bad" data-a="del">Delete</button></div></form>`};
   show('<p class="rec">One moment…</p>');if(!d.open)d.showModal();const c=await clip(id);if(form===f)show(c?`<audio controls autoplay src="${c}"></audio>`:'<p class="rec">That recording is gone.</p>');
@@ -686,10 +718,12 @@ function drawPhone(){
   $('#off').hidden=!offline||example;$('#off').textContent=offline;
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,[n,p]])=>`<button data-a="tab" data-id="${k}"${k===tab?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${n}</button>`).join('');
   const b=$('#body');let h='';
-  if(tab==='who'){
+  if(tab==='admin'&&!keeper)tab='today';
+  if(tab==='admin'){const m=b.querySelector('#tvmsg');if(m&&m===document.activeElement)return;h=adminPage(m&&m.value!==m.defaultValue?m.value:null)}
+  else if(tab==='who'){
     if(b.querySelector('#nm')===document.activeElement&&document.activeElement){const g=b.querySelector('.names');if(g)g.innerHTML=nameBtns();return}
     const keep=b.querySelector('#nm')?.value||'';
-    h=`<h2>Who are you?</h2><p>Tap your name so everyone knows who added what. This phone will remember you.</p>${keeper?`<button class="btn ${cull?'bad':'alt'}" data-a="cull" style="margin-bottom:12px">${cull?'Done deleting':'Delete names'}</button>${cull?'<p class="by">Tap a name to delete it.</p>':''}`:''}<div class="names">${nameBtns()}</div><h3>Not on the list?</h3><form class="join" id="joinf"><input id="nm" aria-label="Your name" placeholder="Your name" maxlength="24" autocomplete="off" value="${E(keep)}"><button class="btn">Add me</button></form><div class="more"><button class="btn alt" data-a="tab" data-id="today">Just looking</button></div>`;
+    h=`<h2>Who are you?</h2><p>Tap your name so everyone knows who added what. This phone will remember you.</p>${keeper?`<button class="btn ${cull?'bad':'alt'}" data-a="cull" style="margin-bottom:12px">${cull?'Done deleting':'Delete names'}</button>${cull?'<p class="by">Tap a name to delete it.</p>':''}`:''}<div class="names">${nameBtns()}</div><h3>Not on the list?</h3><form class="join" id="joinf"><input id="nm" aria-label="Your name" placeholder="Your name" maxlength="24" autocomplete="off" value="${E(keep)}"><button class="btn">Add me</button></form><div class="more"><button class="btn alt" data-a="tab" data-id="today">Just looking</button><button class="btn alt" data-a="admin">Admin</button></div>`;
   }else if(tab==='shop'&&(loaded||example)){
     if(b.querySelector('#shoplist')){b.querySelector('#shoplist').innerHTML=shopRows();return} // leave the box being typed in alone
     h=`<h2>Shopping list</h2><form class="join" id="shopf"><input id="buy" aria-label="What do we need?" placeholder="Milk, bread, ice" maxlength="200" autocomplete="off" enterkeyhint="done"><button class="btn">Add</button></form><p class="empty" style="padding:6px 0 10px;font-size:14px">Put commas between items to add a few at once.</p><div id="shoplist">${shopRows()}</div>`;
@@ -697,7 +731,7 @@ function drawPhone(){
   else if(tab==='today'){
     const e=evs(t),n=notes().filter(x=>x.pin);
     h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}${sky.uvBy?'<p class="credit">UV observations courtesy of ARPANSA</p>':''}</div>`:''}${tides()?`<div class="fc">${tides()}<p class="credit">Tides within the lake, from <a href="https://tides.willyweather.com.au/nsw/hunter/lake-macquarie--within-the-lake.html" target="_blank" rel="noopener">WillyWeather</a></p></div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button> <button class="btn" data-a="spin">Name spinner</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="${x.voice?'clip':'pelican'}" data-id="${E(x.id)}">${x.voice?'Play':'Edit'}</button></div>`).join('')||'<p class="empty">Write or record something and the pelican says it on the TV.</p>'}<div class="acts"><button class="btn" data-a="pelican">Make the pelican talk</button>${canRec()?'<button class="btn" data-a="record"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Record your voice</button>':''}</div>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
-    <div class="more"><button class="btn alt" data-a="tv">Show TV board</button><button class="btn alt" data-a="setup">Setup</button>${example?'':'<button class="btn alt" data-a="example">See it with example data</button>'}</div>${sky?`<p class="empty" style="margin-top:20px">Fennell Bay weather from <a href="${sky.url}" style="color:inherit">${sky.by}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>. Rain radar from <a href="https://www.rainviewer.com/" style="color:inherit">RainViewer</a>.</p>`:''}`;
+    <div class="more"><button class="btn alt" data-a="tv">Show TV board</button><button class="btn alt" data-a="setup">Setup</button><button class="btn alt" data-a="admin">Admin</button>${example?'':'<button class="btn alt" data-a="example">See it with example data</button>'}</div>${sky?`<p class="empty" style="margin-top:20px">Fennell Bay weather from <a href="${sky.url}" style="color:inherit">${sky.by}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>. Rain radar from <a href="https://www.rainviewer.com/" style="color:inherit">RainViewer</a>.</p>`:''}`;
   }else if(tab==='calendar'||tab==='meals'){
     const all=days(),past=all.some(k=>k<t),show=all.filter(k=>earlier||k>=t),extra=tab==='calendar'?[...new Set(list('events').map(e=>e.date))].filter(k=>isDay(k)&&!all.includes(k)&&(earlier||k>=t)):[];
     const pre=past?`<button class="edit" data-a="earlier">${earlier?'Hide earlier days':'Show earlier days'}</button>`:'';
@@ -746,6 +780,8 @@ function draw(){
   stayAwake();
   document.documentElement.classList.toggle('tv',view==='tv');$('#tv').hidden=view!=='tv';$('#ph').hidden=view!=='phone';$$('.ex').forEach(x=>x.hidden=!example);
   const h=setup().house||'Fennell Bay';$$('.house').forEach(x=>x.textContent=h);
+  const h1=halted();$('#halt').hidden=!h1;if(h1&&form&&form.kind!=='login'&&$('#dlg').open)$('#dlg').close();
+  const c1=view==='tv'&&!example&&adm().tv===true;$('#shut').hidden=!c1;if(c1)$('#shut p').textContent=adm().tvmsg||'The board is paused right now.';if(view==='tv')orders();
   if(test&&view!=='tv')endTest();drawSpin();cam(1);if(view==='tv'){drawTV();drawQR();pelican();hear()}else drawPhone();
 }
 
@@ -776,7 +812,7 @@ function open(kind,id,preset={}){
 }
 const vals=()=>Object.fromEntries(FORMS[form.kind].f.map(([n,,t])=>[n,t==='who'?Object.fromEntries($$(`#ff [name=${n}]`).map(c=>[c.value,c.checked])):t==='tick'?$('#f-'+n).checked:$('#f-'+n).value.trim()]));
 async function submit(){
-  if(form.kind==='voice')return sendRec();if(S.pelican[form.id]?.voice)return;
+  if(form.kind==='login')return login();if(form.kind==='tune')return sendTune();if(form.kind==='voice')return sendRec();if(S.pelican[form.id]?.voice)return;
   if(form.kind==='joiners')return saveIn();
   const v=vals(),{kind}=form,F=FORMS[kind],isNew=!S[F.col][form.id],id=form.id||newId();
   if(kind==='setup'&&v.end<v.start){$('#f-end').setCustomValidity('The last day needs to be after the first day.');$('#f-end').reportValidity();$('#f-end').oninput=e=>e.target.setCustomValidity('');return}
@@ -816,6 +852,10 @@ const ACT={
  spin:()=>{if(view==='phone'){spinHere=true;return ACT.cast()}soundOn();spun=sp().n||'';setSpin({on:true,win:null}).then(ok=>{if(ok)drawSpin()});drawSpin()},
  spingo:()=>{if(turning||!wheel.length)return;soundOn();$$('#picked .btn').forEach(b=>b.disabled=true);const R=crypto.getRandomValues(new Uint32Array(2)),w=wheel[Math.floor(R[0]/2**32*wheel.length)];setSpin({on:true,n:newId(),win:w.id,off:.15+.7*R[1]/2**32}).then(ok=>{if(!ok)$$('#picked .btn').forEach(b=>b.disabled=false)})},
  spincut:()=>{const w=sp().win;if(!w||turning)return;soundOn().then(pop);setSpin({gone:{[w]:true},win:null})},spinall:()=>setSpin({gone:null,win:null}),spinoff:()=>{const prep=!!cut&&!shown;cut=null;spinHere=false;drawSpin();if(!prep)setSpin({on:false});shown=false},
+ admin:askCode,admphones:()=>{const on=!adm().phones;order({phones:on},on?'Phones are paused':'Phones are back on')},
+ admtv:()=>{const on=!adm().tv,t=$('#tvmsg').value.trim();$('#tvmsg').blur();order(on?{tv:true,tvmsg:t}:{tv:false},on?'The TV is paused':'The TV is back on')},admmsg:()=>{const t=$('#tvmsg').value.trim();$('#tvmsg').blur();order({tvmsg:t},'Message updated')},
+ admtune:()=>$('#tune').click(),admhush:()=>order({hush:Date.now()},'Stopped'),admquiet:()=>order({quiet:!adm().quiet}),admwheel:()=>setSpin({on:false}).then(ok=>ok&&toast('The spinner is off the TV')),admload:()=>order({reload:Date.now()},'The TV is refreshing'),
+ admnames:()=>{go('who');cull=true;draw()},admout:()=>{keeper=cull=false;try{localStorage.removeItem('fb-own')}catch{}go('today');toast('Logged out of admin')},
  test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},voice:()=>{muted=!muted;mem.set('fb-mute',muted?'1':'0');showVoice();if(muted){lineup.length=0;missed=null;$('#say em').hidden=true;window.speechSynthesis?.cancel()}},testvoice:()=>{lineup.push({id:'',text:"G'day, I'm the pelican. Can you hear me?"});speakUp()},testsea:x=>{test.sea=+x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  photo:()=>need(()=>$('#pick').click()),ask:()=>need(()=>open('ask')),poll:()=>need(()=>open('poll')),
  post:x=>need(()=>{if(S.posts[x.id])open(S.posts[x.id].type,x.id)}),reply:x=>need(()=>open('reply',x.id)),askin:()=>need(()=>open('in')),addin:x=>need(()=>openIn(x.k,x.id)),imin:x=>need(()=>save(x.k,x.id,{ins:{[me]:S[x.k][x.id].ins?.[me]!==true}})),older:()=>{older+=20;draw()},
@@ -927,7 +967,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='42a98b6e';
+const BUILD='e7884d77';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
