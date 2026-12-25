@@ -425,7 +425,7 @@ function drawTV(){
 function turn(){ // notices a few at a time, round and round
   npos+=nshown;if(npos>=board().length)npos=0;drawTV();
 }
-const chat=()=>list('pelican').filter(x=>Date.now()-(x.at||0)<900000).sort((a,b)=>(a.at||0)-(b.at||0)); // each message lasts 15 minutes
+const chat=()=>list('pelican').filter(x=>Date.now()-(x.at||0)<300000).sort((a,b)=>(a.at||0)-(b.at||0)); // each message lasts 5 minutes
 let said='',newest='',sayTurn=0;
 function pelican(next){ // the newest message pops up at once; if there are a few, take turns
   const l=chat(),box=$('#say');if(!l.length){box.hidden=true;said='';return}
@@ -503,7 +503,7 @@ function drawPhone(){
   }else if(!loaded&&!example)h='<p class="empty">Opening the board…</p>';
   else if(tab==='today'){
     const e=evs(t),n=notes().filter(x=>x.pin);
-    h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}</div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="pelican" data-id="${E(x.id)}">Edit</button></div>`).join('')||'<p class="empty">Write something and the pelican says it on the TV for 15 minutes.</p>'}<button class="btn" data-a="pelican">Make the pelican talk</button>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
+    h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}</div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="pelican" data-id="${E(x.id)}">Edit</button></div>`).join('')||'<p class="empty">Write something and the pelican says it on the TV for 5 minutes.</p>'}<button class="btn" data-a="pelican">Make the pelican talk</button>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
     <div class="more"><button class="btn alt" data-a="tv">Show TV board</button><button class="btn alt" data-a="setup">Setup</button>${example?'':'<button class="btn alt" data-a="example">See it with example data</button>'}</div>${sky?`<p class="empty" style="margin-top:20px">Fennell Bay weather from <a href="${sky.url}" style="color:inherit">${sky.by}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</p>`:''}`;
   }else if(tab==='calendar'||tab==='meals'){
     const all=days(),past=all.some(k=>k<t),show=all.filter(k=>earlier||k>=t),extra=tab==='calendar'?[...new Set(list('events').map(e=>e.date))].filter(k=>isDay(k)&&!all.includes(k)&&(earlier||k>=t)):[];
@@ -698,7 +698,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='8385d556';
+const BUILD='3d46e8f5';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
