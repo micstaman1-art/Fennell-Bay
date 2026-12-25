@@ -697,7 +697,7 @@ function drawPhone(){
   else if(tab==='today'){
     const e=evs(t),n=notes().filter(x=>x.pin);
     h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}${sky.uvBy?'<p class="credit">UV observations courtesy of ARPANSA</p>':''}</div>`:''}${tides()?`<div class="fc">${tides()}<p class="credit">Tides within the lake, from <a href="https://tides.willyweather.com.au/nsw/hunter/lake-macquarie--within-the-lake.html" target="_blank" rel="noopener">WillyWeather</a></p></div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button> <button class="btn" data-a="spin">Name spinner</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="${x.voice?'clip':'pelican'}" data-id="${E(x.id)}">${x.voice?'Play':'Edit'}</button></div>`).join('')||'<p class="empty">Write or record something and the pelican says it on the TV.</p>'}<div class="acts"><button class="btn" data-a="pelican">Make the pelican talk</button>${canRec()?'<button class="btn" data-a="record"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Record your voice</button>':''}</div>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
-    <div class="more"><button class="btn alt" data-a="tv">Show TV board</button><button class="btn alt" data-a="setup">Setup</button>${example?'':'<button class="btn alt" data-a="example">See it with example data</button>'}</div>${sky?`<p class="empty" style="margin-top:20px">Fennell Bay weather from <a href="${sky.url}" style="color:inherit">${sky.by}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</p>`:''}`;
+    <div class="more"><button class="btn alt" data-a="tv">Show TV board</button><button class="btn alt" data-a="setup">Setup</button>${example?'':'<button class="btn alt" data-a="example">See it with example data</button>'}</div>${sky?`<p class="empty" style="margin-top:20px">Fennell Bay weather from <a href="${sky.url}" style="color:inherit">${sky.by}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>. Rain radar from <a href="https://www.rainviewer.com/" style="color:inherit">RainViewer</a>.</p>`:''}`;
   }else if(tab==='calendar'||tab==='meals'){
     const all=days(),past=all.some(k=>k<t),show=all.filter(k=>earlier||k>=t),extra=tab==='calendar'?[...new Set(list('events').map(e=>e.date))].filter(k=>isDay(k)&&!all.includes(k)&&(earlier||k>=t)):[];
     const pre=past?`<button class="edit" data-a="earlier">${earlier?'Hide earlier days':'Show earlier days'}</button>`:'';
@@ -902,11 +902,23 @@ async function liveUV(){ // measured at Newcastle every minute by ARPANSA, the n
   try{const x=await(await fetch('https://uvdata.arpansa.gov.au/xml/uvvalues.xml',{signal:a.signal,cache:'no-store'})).text(),p=(x.match(/<location id="Newcastle">([\s\S]*?)<\/location>/i)||[])[1]||'',g=n=>(p.match(new RegExp('<'+n+'>([^<]*)<'))||[])[1]?.trim(),v=parseFloat(g('index')),d=(g('utcdatetime')||'').match(/(\d{4})\D(\d\d)\D(\d\d)\D+(\d\d):(\d\d)/);
     if(!(v>=0&&v<25)||!/^ok$/i.test(g('status')||'')||!d||Math.abs(Date.now()-Date.UTC(+d[1],d[2]-1,+d[3],+d[4],+d[5]))>1800000)return null;return v}catch{return null}finally{clearTimeout(t)}
 }
+/* Whether it is raining comes from the rain radar over the house, since the forecasts often have showers in the wrong place. 0 dry, 1 rain, 2 heavy, null if it can't be read */
+let frame='',frameAt=0,wetness=null,radarAt=0;
+async function radar(){
+  radarAt=Date.now();try{const j=await get('https://api.rainviewer.com/public/weather-maps.json'),f=j.radar.past.at(-1);if(Date.now()/1000-f.time>2400)return null;
+    if(f.path!==frame){const i=new Image;i.crossOrigin='anonymous';i.src=`${j.host}${f.path}/512/7/${LAT}/${LON}/2/0_0.png`;await i.decode(); // the picture is centred on the house, about half a kilometre to a dot
+      const c=document.createElement('canvas');c.width=c.height=7;const g=c.getContext('2d');g.drawImage(i,253,253,7,7,0,0,7,7);const d=g.getImageData(0,0,7,7).data;let wet=0,big=0;
+      for(let k=0;k<196;k+=4){const[r,G,b,a]=d.slice(k,k+4);if(a<128)continue;if(r-b>100||(r>90&&G<60)||(r>200&&b>200))big++;else if(b-r>20)wet++} // blue is rain, yellow to red is heavy, sand is too light to reach the ground
+      wetness=big>=10?2:wet+big>=12?1:0;frame=f.path}
+    frameAt=f.time;return wetness}catch{return null}}
+async function byRadar(w){w.fc=w.fc||{rain:w.rain,heavy:w.heavy,storm:w.storm};const n=await radar();if(n===null)Object.assign(w,w.fc);else Object.assign(w,{rain:n>0,heavy:n>1,storm:n>1&&w.fc.storm});return w}
 async function weather(){
   if(test)return;
+  if(sky?.fc&&!document.hidden&&Date.now()-skyAt<540000&&Date.now()-radarAt>170000){const w=sky,was=[w.rain,w.heavy,w.storm].join(),got=w.got;await byRadar(w);if(!test&&sky===w&&[w.rain,w.heavy,w.storm].join()!==was){paintSky(w);sky.got=got}return}
   if(document.hidden||Date.now()-skyAt<540000)return;skyAt=Date.now();
   const demo=new URLSearchParams(location.search).get('weather');if(demo)return paintSky(pretend(demo)); // ?weather=rain-wind shows any mix
   let w;try{w=await openMeteo();if(!w.heavy&&(w.rain||w.cloud>=70)){const m=await metNo().catch(()=>0);if(m.heavy)w.rain=w.heavy=true}}catch{try{w=await metNo()}catch{if(test){skyAt=0;return}if(sky&&Date.now()-sky.got>7200000){document.body.className='';$('#now').hidden=true;sky=null}return}}
+  await byRadar(w);
   if(test){skyAt=0;return}
   const now=Date.now();if(w.uvTop){skyAt=now-360000;const u=await uvTwo();if(test)return;if(u!==null){w.uv=u;w.uvTop=false}else if(uvWas&&now-uvWas.at<3600000){w.uv=uvWas.v;w.uvTop=false}}else if(Number.isFinite(w.uv))uvWas={v:w.uv,at:now}
   paintSky(w);sky.got=now;
@@ -915,7 +927,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='1edbb5de';
+const BUILD='42a98b6e';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
