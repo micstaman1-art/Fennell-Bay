@@ -20,6 +20,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,.clock{font-family:"Paytone One",Figtree,sans-serif;font-weight:400;line-height:1.1}
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#spin{position:fixed;top:0;right:0;bottom:0;left:0;z-index:25;background:#0b3b4c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:14px;overflow:hidden;transition:background-color .5s;--w:min(94vw,58vh)}#spin[hidden]{display:none}#spin.won{background:var(--c)}
+#disc{position:relative;width:var(--w);height:var(--w);flex:none}#disc>svg{display:block;width:100%;height:100%;will-change:transform;border-radius:50%;box-shadow:0 0 0 .8vmin #fff,0 1.5vmin 5vmin #0006}#disc text{font-weight:800;fill:#fff;font-family:Figtree,sans-serif}#disc::before{content:"";position:absolute;z-index:1;left:50%;top:-2.5vmin;margin-left:-3.2vmin;border:3.2vmin solid transparent;border-top:6.4vmin solid #ffc93c;border-bottom:0;filter:drop-shadow(0 .4vmin .4vmin #0007)}#disc::after{content:"";position:absolute;left:44%;top:44%;width:12%;height:12%;border-radius:50%;background:#fff}
+#picked{text-align:center;width:min(94vw,900px)}#picked p{font:400 clamp(34px,9vmin,120px)/1.05 "Paytone One",Figtree,sans-serif;min-height:1.05em;overflow-wrap:anywhere}#picked small{display:block;font-size:max(15px,2.2vmin);margin-top:.5em;min-height:1.3em}#picked .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2vh}#picked .btn{font-size:max(17px,2.4vmin);padding:.6em 1.2em;background:#ffffff26;color:#fff}#picked .btn.big1{background:#ffc93c;color:#0c2a36}#picked .btn:disabled{opacity:.45}#picked .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#spin.won #picked p{animation:landed .5s cubic-bezier(.2,1.6,.4,1)}@keyframes landed{from{transform:scale(.4)}}
+@media(orientation:landscape){#spin{flex-direction:row;gap:4vw;--w:min(88vh,54vw)}#picked{width:36vw}}
 .btn{min-height:44px;padding:9px 18px;border:0;border-radius:8px;background:var(--go);color:var(--goink);font-weight:800}
 .rec{margin:4px 0 16px;font-size:17px}.rec i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);margin-right:9px;animation:reddot 1s ease-in-out infinite alternate}@keyframes reddot{to{opacity:.25}}#dlg audio{display:block;width:100%;margin:0 0 18px}.btn.alt{background:var(--fill);color:var(--ink)}.btn.bad{background:none;color:var(--red)}
 .tag{display:inline-block;padding:.05em .55em;border-radius:.35em;background:var(--c,#456);color:#fff;font-weight:800;margin:.1em .2em .1em 0;overflow-wrap:anywhere}
@@ -150,7 +155,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 <main id="tv" hidden>
  <div class="sky"><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div>
   <div class="when"><h1 class="house">Fennell Bay</h1><div class="clock" id="clock"></div><p id="date"></p><div id="now" hidden></div><div id="tide"></div></div>
-  <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="voice">Pelican voice: on</button><button data-a="test">Test mode</button></div>
+  <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="voice">Pelican voice: on</button><button data-a="spin">Name spinner</button><button data-a="test">Test mode</button></div>
   <div id="test" role="group" aria-label="Test mode" hidden></div>
   <div id="plane" role="status"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 32Q14 20 40 22L104 26L116 8H120L116 36Q70 46 30 42Q12 42 8 32Z" fill="#ffc93c"/><path d="M34 26L48 6H64L58 26Z" fill="#fff"/><path d="M36 38L50 54H66L62 38Z" fill="#e0a913"/><rect x="3" y="16" width="4" height="32" rx="2" fill="#062a3a"/><path d="M22 23L30 14H42L44 23Z" fill="#8fd4ea"/></svg><u></u><span></span></div>
   <div id="say" role="status" hidden><p></p><small></small><em hidden>Press OK on the remote to hear me</em></div>
@@ -202,6 +207,7 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 </div>
 <form id="gate" hidden><div><h2>Fennell Bay</h2><label for="gatecode">Enter the code to open the family board</label><input id="gatecode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60"><p id="gatesay" role="status">The code is on the TV, next to the QR code. You only need it once on this device.</p><button class="btn">Open the board</button></div></form>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="spin" role="dialog" aria-label="Name spinner" hidden><div id="disc"></div><div id="picked"><p aria-live="polite"></p><small></small><div class="acts"></div></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
 
@@ -529,6 +535,41 @@ async function madeVoice(t,mouth){ // true once said, null if the browser wants 
   const wav=await new Promise((ok,no)=>{const s=setTimeout(no,40000);maker.onmessage=e=>{clearTimeout(s);ok(e.data)};maker.onerror=e=>{e.preventDefault();clearTimeout(s);maker=null;no(e)};maker.postMessage(t)});
   return playSound(wav,mouth);
 }
+/* ---- name spinner: fills the screen on the phone that opened it and on the TV, and both turn together ---- */
+const SPIN=7000,sp=()=>S.board.spin||{};let spinHere=false,wheel=[],wkey='',ang=0,spun=null,turning=false;
+const inIt=()=>list('people').filter(p=>sp().gone?.[p.id]!==true).sort((a,b)=>String(a.name).localeCompare(b.name)||(a.id<b.id?-1:1));
+const spinOn=()=>view==='tv'?sp().on===true&&Date.now()-(sp().at||0)<300000:spinHere; // the TV goes back to the board after 5 quiet minutes
+const face=a=>{$('#disc>svg').style.transform=`rotate(${ang=a}deg)`};
+function drawWheel(){
+  const l=inIt(),k=l.map(p=>p.id+p.name).join();if(k===wkey&&$('#disc>svg'))return;wkey=k;wheel=l;const n=l.length,g=360/(n||1),at=(d,R)=>[500+R*Math.sin(d*Math.PI/180),500-R*Math.cos(d*Math.PI/180)].map(x=>x.toFixed(1)).join(' ');
+  $('#disc').innerHTML=`<svg viewBox="0 0 1000 1000" aria-hidden="true">${n<2?`<circle cx="500" cy="500" r="500" fill="${n?HUES[1]:'#45606b'}"/>`:''}${l.map((p,i)=>{const f=Math.min(58,2*Math.PI*400/n*.62,310/(Math.max(3,p.name.length)*.58));return(n>1?`<path d="M500 500L${at(i*g,500)}A500 500 0 ${g>180?1:0} 1 ${at((i+1)*g,500)}Z" fill="${wedge(i,n)}" stroke="#fff" stroke-width="2"/>`:'')+`<text x="925" y="500" text-anchor="end" dominant-baseline="central" font-size="${f.toFixed(1)}" transform="rotate(${((i+.5)*g-90).toFixed(2)} 500 500)">${E(p.name)}</text>`}).join('')}</svg>`;face(ang);
+}
+const wedge=(i,n)=>HUES[i===n-1&&i%HUES.length===0?5:i%HUES.length]; // the last one never matches the first
+function drawSpin(){
+  const on=spinOn(),x=sp(),box=$('#spin');if(on&&box.hidden)spun=x.n||'';box.hidden=!on;if(!on){turning=drawSpin.was=false;return}
+  if(turning)return;
+  if((x.n||'')!==spun){spun=x.n||'';const i=wheel.findIndex(p=>p.id===x.win);if(i>=0)return void turnTo(i,x)}
+  drawWheel();const w=S.people[x.win],i=wheel.findIndex(p=>p.id===x.win),won=!!w&&i>=0,out=list('people').length-wheel.length;
+  box.classList.toggle('won',won);if(won){box.style.setProperty('--c',wheel.length>1?wedge(i,wheel.length):HUES[1]);face(-(i+(x.off||.5))*360/wheel.length)}
+  const fresh=drawSpin.was!==true;say1(won?w.name:wheel.length?'Who will it be?':"That's everyone",`${wheel.length} on the wheel${out?`, ${out} removed`:''}`,
+    (wheel.length?`<button class="btn big1" data-a="spingo">${won?'Spin again':'Spin'}</button>`:'')+(won?`<button class="btn" data-a="spincut">Remove ${E(w.name)}</button>`:'')+(out?'<button class="btn" data-a="spinall">Put everyone back</button>':'')+'<button class="btn" data-a="spinoff">Close</button>');
+  if(fresh)$('#picked .btn')?.focus({preventScroll:true});drawSpin.was=true;
+}
+function say1(t,sub,acts){const p=$('#picked p'),a=$('#picked .acts'),k=document.activeElement?.dataset?.a,had=a.contains(document.activeElement);if(p.textContent!==t)p.textContent=t;$('#picked small').textContent=sub;if(a.innerHTML!==acts){a.innerHTML=acts;if(had||view==='tv')(a.querySelector(`[data-a="${k}"]`)||a.querySelector('.btn'))?.focus({preventScroll:true})}}
+function turnTo(i,x){
+  turning=true;const box=$('#spin'),n=wheel.length,g=360/n,from=ang%360,to=-(i+(x.off||.5))*g;let end=to;while(end<from+360*6)end+=360;
+  const T=matchMedia('(prefers-reduced-motion:reduce)').matches?1500:SPIN,t0=performance.now(),run=spun;let last=null,when=0;box.classList.remove('won');say1('…','Spinning','');const loud=noisy();if(loud)soundOn().then(()=>whoosh());
+  const step=now=>{if(!turning||spun!==run)return;const t=Math.min(1,Math.max(0,(now-t0)/T)),a=from+(end-from)*(1-(1-t)**4),c=Math.floor(a/g);face(a);
+    if(c!==last){if(last!==null&&now-when>38){when=now;if(loud)tick1(t)}last=c;const p=wheel[((Math.floor(-a/g)%n)+n)%n];if(p)$('#picked p').textContent=p.name}
+    if(t<1)return requestAnimationFrame(step);ang=end%360;turning=false;drawSpin();if(loud){tada();if(view==='tv'&&!muted){lineup.push({id:'',text:`It's ${wheel[i].name}!`});setTimeout(speakUp,1300)}}};
+  requestAnimationFrame(step);
+}
+/* its sounds are made here, so there is nothing to download. The TV stays quiet from 10 pm to 7 am */
+const noisy=()=>view!=='tv'||!asleep();
+function note(f,at,len,vol,type='triangle',to){if(audio?.state!=='running')return;const t=audio.currentTime+at,o=audio.createOscillator(),v=audio.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+len);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(vol,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(v);v.connect(audio.destination);o.start(t);o.stop(t+len+.02)}
+const tick1=t=>note(1500-500*t,0,.045,.16+.2*t,'square',500),whoosh=()=>note(180,0,.6,.25,'sawtooth',900),pop=()=>note(700,0,.18,.4,'sine',90);
+function tada(){[523,659,784].forEach((f,i)=>note(f,i*.11,.2,.3));[523,659,784,1047].forEach(f=>note(f,.36,1.3,.22));[1568,2093,2637,3136].forEach((f,i)=>note(f,.5+i*.09,.35,.1,'sine'))}
+const setSpin=p=>save('board','spin',{...p,at:Date.now()});
 /* ---- recorded messages: made on a phone, kept beside the photos, played once on the TV ---- */
 const clips={},okClip=d=>typeof d==='string'&&/^data:audio\/wav;base64,[A-Za-z0-9+/=]+$/.test(d);
 const canRec=()=>canPic()&&!example&&!!navigator.mediaDevices?.getUserMedia&&!!window.MediaRecorder;
@@ -649,7 +690,7 @@ function drawPhone(){
   }else if(!loaded&&!example)h='<p class="empty">Opening the board…</p>';
   else if(tab==='today'){
     const e=evs(t),n=notes().filter(x=>x.pin);
-    h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}${sky.uvBy?'<p class="credit">UV observations courtesy of ARPANSA</p>':''}</div>`:''}${tides()?`<div class="fc">${tides()}<p class="credit">Tides within the lake, from <a href="https://tides.willyweather.com.au/nsw/hunter/lake-macquarie--within-the-lake.html" target="_blank" rel="noopener">WillyWeather</a></p></div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="${x.voice?'clip':'pelican'}" data-id="${E(x.id)}">${x.voice?'Play':'Edit'}</button></div>`).join('')||'<p class="empty">Write or record something and the pelican says it on the TV.</p>'}<div class="acts"><button class="btn" data-a="pelican">Make the pelican talk</button>${canRec()?'<button class="btn" data-a="record"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Record your voice</button>':''}</div>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
+    h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}${sky.uvBy?'<p class="credit">UV observations courtesy of ARPANSA</p>':''}</div>`:''}${tides()?`<div class="fc">${tides()}<p class="credit">Tides within the lake, from <a href="https://tides.willyweather.com.au/nsw/hunter/lake-macquarie--within-the-lake.html" target="_blank" rel="noopener">WillyWeather</a></p></div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button> <button class="btn" data-a="spin">Name spinner</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="${x.voice?'clip':'pelican'}" data-id="${E(x.id)}">${x.voice?'Play':'Edit'}</button></div>`).join('')||'<p class="empty">Write or record something and the pelican says it on the TV.</p>'}<div class="acts"><button class="btn" data-a="pelican">Make the pelican talk</button>${canRec()?'<button class="btn" data-a="record"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Record your voice</button>':''}</div>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
     <div class="more"><button class="btn alt" data-a="tv">Show TV board</button><button class="btn alt" data-a="setup">Setup</button>${example?'':'<button class="btn alt" data-a="example">See it with example data</button>'}</div>${sky?`<p class="empty" style="margin-top:20px">Fennell Bay weather from <a href="${sky.url}" style="color:inherit">${sky.by}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</p>`:''}`;
   }else if(tab==='calendar'||tab==='meals'){
     const all=days(),past=all.some(k=>k<t),show=all.filter(k=>earlier||k>=t),extra=tab==='calendar'?[...new Set(list('events').map(e=>e.date))].filter(k=>isDay(k)&&!all.includes(k)&&(earlier||k>=t)):[];
@@ -699,7 +740,7 @@ function draw(){
   stayAwake();
   document.documentElement.classList.toggle('tv',view==='tv');$('#tv').hidden=view!=='tv';$('#ph').hidden=view!=='phone';$$('.ex').forEach(x=>x.hidden=!example);
   const h=setup().house||'Fennell Bay';$$('.house').forEach(x=>x.textContent=h);
-  if(test&&view!=='tv')endTest();cam(1);if(view==='tv'){drawTV();drawQR();pelican();hear()}else drawPhone();
+  if(test&&view!=='tv')endTest();drawSpin();cam(1);if(view==='tv'){drawTV();drawQR();pelican();hear()}else drawPhone();
 }
 
 /* ---- forms ---- */
@@ -763,6 +804,9 @@ function show(v){view=v;if(v==='phone'&&!S.people[me]&&tab==='today'&&loaded)tab
 
 const ACT={
  tab:x=>go(x.id),who:()=>go('who'),iam:x=>keeper&&cull?cullName(x.id):iam(x.id),cull:()=>{cull=!cull;$('#nm')?.blur();draw()},tv:()=>show('tv'),phone:()=>show('phone'),
+ spin:()=>{soundOn();spinHere=view==='phone';spun=sp().n||'';setSpin({on:true,win:null}).then(ok=>{if(ok)drawSpin()});drawSpin()},
+ spingo:()=>{if(turning||!wheel.length)return;soundOn();$$('#picked .btn').forEach(b=>b.disabled=true);const R=crypto.getRandomValues(new Uint32Array(2)),w=wheel[Math.floor(R[0]/2**32*wheel.length)];setSpin({on:true,n:newId(),win:w.id,off:.15+.7*R[1]/2**32}).then(ok=>{if(!ok)$$('#picked .btn').forEach(b=>b.disabled=false)})},
+ spincut:()=>{const w=sp().win;if(!w||turning)return;soundOn().then(pop);setSpin({gone:{[w]:true},win:null})},spinall:()=>setSpin({gone:null,win:null}),spinoff:()=>{spinHere=false;drawSpin();setSpin({on:false})},
  test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},voice:()=>{muted=!muted;mem.set('fb-mute',muted?'1':'0');showVoice();if(muted){lineup.length=0;missed=null;$('#say em').hidden=true;window.speechSynthesis?.cancel()}},testvoice:()=>{lineup.push({id:'',text:"G'day, I'm the pelican. Can you hear me?"});speakUp()},testsea:x=>{test.sea=+x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  photo:()=>need(()=>$('#pick').click()),ask:()=>need(()=>open('ask')),poll:()=>need(()=>open('poll')),
  post:x=>need(()=>{if(S.posts[x.id])open(S.posts[x.id].type,x.id)}),reply:x=>need(()=>open('reply',x.id)),askin:()=>need(()=>open('in')),addin:x=>need(()=>openIn(x.k,x.id)),imin:x=>need(()=>save(x.k,x.id,{ins:{[me]:S[x.k][x.id].ins?.[me]!==true}})),older:()=>{older+=20;draw()},
@@ -862,9 +906,9 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='b3535903';
+const BUILD='6cae2fcb';
 async function freshen(){
-  if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
+  if(!BUILD||example||form||test||!$('#spin').hidden||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
     if(!/^[0-9a-f]{8}$/.test(v)||v===BUILD||sessionStorage.getItem('fb-tried')===v||form)return;
     sessionStorage.setItem('fb-tried',v);if(document.fullscreenElement)sessionStorage.setItem('fb-full','1'); // one try per version, so it can't loop
@@ -886,6 +930,7 @@ function start(d){
   if(d?.view){view=d.view;tab=d.tab;me=d.me??me}
   openKeeper();tick();draw();wake();connect().then(()=>{if(d?.example)showExample();if(d?.form){open(d.form.kind,d.form.id,merge(d.form.preset||{},d.vals||{}))}else if(d?.nm&&$('#nm'))$('#nm').value=d.nm});
   weather();setInterval(weather,60000);document.addEventListener('visibilitychange',weather);
+  setInterval(()=>{if(view==='tv'&&!turning)drawSpin()},10000);
   let seen=today();setInterval(()=>{tick();if(today()!==seen){seen=today();draw()}},5000);
   setInterval(()=>{if(view==='tv'){turn();pelican(true)}},14000);setInterval(()=>{if(view==='tv')drawLive(true)},7000);setTimeout(sweep,20000);setInterval(sweep,600000);
 }
