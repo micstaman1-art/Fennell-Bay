@@ -29,9 +29,9 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 .drift{animation:drift 60s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(70px)}}
 .drops ellipse{transform-box:fill-box;transform-origin:center;animation:drop 1.1s linear infinite}@keyframes drop{from{transform:scale(.1);opacity:.75}to{transform:scale(1.5);opacity:0}}
 .wx{position:absolute!important;inset:0;overflow:hidden;pointer-events:none}.wx .rain,.wx .gusts{display:none}.wet .wx .rain,.windy .wx .gusts{display:block}
-.rain{position:absolute;inset:0 -20%;transform:skewX(-7deg)}.windy .rain{transform:skewX(-24deg)}
+.rain{position:absolute;inset:0 -20%;transform:skewX(7deg)}.windy .rain{transform:skewX(24deg)}
 .rain i{position:absolute;inset:-240px 0 0;will-change:transform;animation:rain .85s linear infinite;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='240'%3E%3Cg stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 20v26M70 96v22M112 38v28M150 150v24M196 70v26M44 170v28M94 206v20M176 214v18M206 4v16M132 108v18'/%3E%3C/g%3E%3C/svg%3E")}
-.rain i+i{animation-duration:.6s;opacity:.4;background-position:90px 0;display:none}.rain i+i+i{animation-duration:.48s;background-position:35px 60px;background-size:170px 240px}.pouring .rain i+i{display:block}.pouring .rain i{opacity:.95}.pouring .rain i+i{opacity:.8}.pouring .rain{transform:skewX(-11deg)}.pouring.windy .rain{transform:skewX(-26deg)}.pouring .gloom{opacity:1!important}.pouring .wx:after{content:'';position:absolute;inset:0;background:linear-gradient(#26394a66,#5d7486 78%,#5d748600);opacity:.42}
+.rain i+i{animation-duration:.6s;opacity:.4;background-position:90px 0;display:none}.rain i+i+i{animation-duration:.48s;background-position:35px 60px;background-size:170px 240px}.pouring .rain i+i{display:block}.pouring .rain i{opacity:.95}.pouring .rain i+i{opacity:.8}.pouring .rain{transform:skewX(11deg)}.pouring.windy .rain{transform:skewX(26deg)}.pouring .gloom{opacity:1!important}.pouring .wx:after{content:'';position:absolute;inset:0;background:linear-gradient(#26394a66,#5d7486 78%,#5d748600);opacity:.42}
 @keyframes rain{to{transform:translate3d(0,240px,0)}}
 .gusts svg{position:absolute;left:0;width:20em;height:3.6em;overflow:visible;transform:translate3d(-24em,0,0);animation:gust 5s linear infinite;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.7}
 .gusts b{position:absolute;left:0;width:.95em;height:.5em;border-radius:100% 0;background:#6f9a3e;transform:translate3d(-3em,0,0);animation:leaf 4s linear infinite}.gusts b:nth-of-type(even){background:#b9822f}
@@ -46,6 +46,13 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 @keyframes bob{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
 @keyframes tow{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
 @keyframes ski{0%{transform:translate(12px,2px) rotate(-1.5deg)}35%{transform:translate(2px,-4px) rotate(2deg)}70%{transform:translate(-8px,2px) rotate(-1deg)}100%{transform:translate(-16px,-3px) rotate(2deg)}}
+/* the pelican nods gently all the time and has a flap about every 20 seconds */
+.neck{transform-origin:-2px 34px;animation:nod 4.6s ease-in-out infinite}@keyframes nod{0%,100%{transform:rotate(0)}30%{transform:translateY(2.5px) rotate(-3deg)}45%{transform:translateY(0) rotate(1deg)}60%{transform:translateY(2px) rotate(-2deg)}}
+.wing{transform-origin:12px 32px;animation:flap 19s linear infinite}.wing.far{transform-origin:20px 32px;animation-name:flapfar}.hop{animation:hop 19s ease-in-out infinite}
+@keyframes flap{0%,88%,100%{transform:rotate(0)}89.5%{transform:rotate(-98deg) scale(1.25,1.1)}91%{transform:rotate(12deg) scale(1.15,.8)}92.5%{transform:rotate(-98deg) scale(1.25,1.1)}94%{transform:rotate(12deg) scale(1.15,.8)}95.5%{transform:rotate(-80deg) scale(1.2,1.05)}98%{transform:rotate(0)}}
+@keyframes flapfar{0%,88%,100%{transform:scale(.8)}89.5%{transform:rotate(-80deg) scale(1.2,1)}91%{transform:scale(.8)}92.5%{transform:rotate(-80deg) scale(1.2,1)}94%{transform:scale(.8)}95.5%{transform:rotate(-64deg) scale(1.1,.95)}98%{transform:scale(.8)}}
+@keyframes hop{0%,88.5%,97.5%,100%{transform:translateY(0)}91%,94%{transform:translateY(-7px)}92.5%{transform:translateY(-4px)}}
+.speaking #tv .bill{animation:talk .17s ease-in-out infinite alternate}#say em{display:block;font-style:normal;font-weight:700;color:#b3260e;margin-top:.15em}#say em[hidden]{display:none}
 /* choppy water: body carries chop1 (ripples), chop2 (choppy) or chop3 (rough) from the wind speed */
 .sea{display:none}.chop1 .sea,.chop2 .sea,.chop3 .sea{display:inline}.chop1 .rip rect:nth-child(odd),.chop2 .rip,.chop3 .rip{display:none}
 .sea .amp{transform:scaleY(.42)}.chop2 .sea .amp{transform:scaleY(.85)}.chop3 .sea .amp{transform:scaleY(1.45)}.sea .cap{display:none}.chop2 .sea .cap,.chop3 .sea .cap{display:inline}.chop2 .sea .cap{opacity:.75}
@@ -82,7 +89,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 <g class="tow"><path d="M118 -15L246 9" stroke="#fff" stroke-width="2"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M246 9L268 8" stroke="#f6cfb2" stroke-width="6"/><path d="M241 4V14" stroke="#23323b" stroke-width="4"/><path d="M280 32L262 42L268 60M284 32L276 46L286 60" stroke="#f6cfb2" stroke-width="8"/><path d="M280 30L265 40M284 32L277 43" stroke="#1d3f8f" stroke-width="11"/><path d="M270 8L282 28" stroke="#ff8a3c" stroke-width="15"/></g><circle cx="272" cy="-9" r="9" fill="#f6cfb2"/><path d="M263 -9Q262 -20 273 -19Q284 -17 281 -7Z" fill="#12222b"/><path d="M246 58Q250 65 262 65L294 67Q304 67 306 60L300 60L254 60Z" fill="#7be0c3"/><path d="M290 70Q312 66 326 44Q332 60 348 56Q340 74 300 76Q268 78 250 70Q270 68 290 70Z" fill="#fff"/></g></g>
 <g transform="translate(492 362) scale(.85)"><g class="ski"><path d="M100 42Q122 38 134 16Q140 34 156 30Q146 54 104 54Z" fill="#fff"/><circle cx="54" cy="-22" r="9" fill="#f6cfb2"/><path d="M45 -23Q46 -34 56 -33Q66 -31 63 -20Z" fill="#6b3f1f"/><path d="M58 -8L66 14" stroke="#c2203c" stroke-width="16" stroke-linecap="round"/><path d="M56 -4L34 8" stroke="#f6cfb2" stroke-width="6" stroke-linecap="round"/><path d="M66 18L48 24L46 36" stroke="#f6cfb2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M36 16L28 4M22 5L36 3" stroke="#23323b" stroke-width="4" stroke-linecap="round"/><path d="M52 24Q54 17 64 18L102 20L104 28H52Z" fill="#23323b"/><path d="M0 34Q18 14 38 13L52 26L106 27L112 42Q60 52 22 46Q6 42 0 34Z" fill="#ffc93c"/><path d="M8 38Q50 42 109 35L112 42Q60 52 22 46Q12 43 8 38Z" fill="#23323b"/><path d="M-8 52Q8 40 30 46Q70 54 116 44Q126 52 118 56Q60 64 8 58Z" fill="#fff"/></g></g></g>
 <g class="drops" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="300" cy="330" rx="13" ry="3.5" style="animation-delay:-0.1s"/><ellipse cx="420" cy="316" rx="13" ry="3.5" style="animation-delay:-0.7s"/><ellipse cx="480" cy="400" rx="13" ry="3.5" style="animation-delay:-0.4s"/><ellipse cx="700" cy="372" rx="13" ry="3.5" style="animation-delay:-0.9s"/><ellipse cx="790" cy="392" rx="13" ry="3.5" style="animation-delay:-0.2s"/><ellipse cx="860" cy="356" rx="13" ry="3.5" style="animation-delay:-0.6s"/><ellipse cx="1010" cy="376" rx="13" ry="3.5" style="animation-delay:-0.35s"/><ellipse cx="1090" cy="322" rx="13" ry="3.5" style="animation-delay:-0.8s"/><ellipse cx="1180" cy="398" rx="13" ry="3.5" style="animation-delay:-0.5s"/><ellipse cx="240" cy="390" rx="13" ry="3.5" style="animation-delay:-0.65s"/><ellipse cx="620" cy="404" rx="13" ry="3.5" style="animation-delay:-0.05s"/><ellipse cx="960" cy="408" rx="13" ry="3.5" style="animation-delay:-0.75s"/></g><g transform="translate(925 262)"><rect x="8" y="62" width="17" height="100" fill="#6d4c33"/><rect x="8" y="62" width="6" height="100" fill="#94694a"/>
-<path d="M-14 30Q2 6 36 22Q58 34 52 52Q30 66 6 60Q-8 54 -14 30Z" fill="#fff"/><path d="M8 26Q40 22 56 48Q34 58 14 48Z" fill="#23323b"/><path d="M-8 40Q-24 14 -12 -8Q-4 -20 6 -10Q10 0 0 4Q-6 16 6 32Z" fill="#fff"/><path class="bill" d="M-6 -12L-62 12Q-44 30 -10 4Z" fill="#ff9f68"/><circle class="head" cx="-3" cy="-7" r="2.6" fill="#12222b"/><path d="M20 58v8M30 58v8" stroke="#ff9f68" stroke-width="4"/></g>
+<g class="hop"><path class="wing far" d="M8 26Q40 22 56 48Q34 58 14 48Z" fill="#3c4f59"/><path d="M-14 30Q2 6 36 22Q58 34 52 52Q30 66 6 60Q-8 54 -14 30Z" fill="#fff"/><g class="neck"><path d="M-8 40Q-24 14 -12 -8Q-4 -20 6 -10Q10 0 0 4Q-6 16 6 32Z" fill="#fff"/><path class="bill" d="M-6 -12L-62 12Q-44 30 -10 4Z" fill="#ff9f68"/><circle class="head" cx="-3" cy="-7" r="2.6" fill="#12222b"/></g><path class="wing" d="M8 26Q40 22 56 48Q34 58 14 48Z" fill="#23323b"/></g><path d="M20 58v8M30 58v8" stroke="#ff9f68" stroke-width="4"/></g>
 <g id="lamps"></g>
 </symbol></defs></svg>
 
@@ -139,10 +146,10 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 <main id="tv" hidden>
  <div class="sky"><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div>
   <div class="when"><h1 class="house">Fennell Bay</h1><div class="clock" id="clock"></div><p id="date"></p><div id="now" hidden></div></div>
-  <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="test">Test mode</button></div>
+  <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="voice">Pelican voice: on</button><button data-a="test">Test mode</button></div>
   <div id="test" role="group" aria-label="Test mode" hidden></div>
   <div id="plane" role="status"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 32Q14 20 40 22L104 26L116 8H120L116 36Q70 46 30 42Q12 42 8 32Z" fill="#ffc93c"/><path d="M34 26L48 6H64L58 26Z" fill="#fff"/><path d="M36 38L50 54H66L62 38Z" fill="#e0a913"/><rect x="3" y="16" width="4" height="32" rx="2" fill="#062a3a"/><path d="M22 23L30 14H42L44 23Z" fill="#8fd4ea"/></svg><u></u><span></span></div>
-  <div id="say" role="status" hidden><p></p><small></small></div>
+  <div id="say" role="status" hidden><p></p><small></small><em hidden>Press OK on the remote to hear me</em></div>
   <div id="nye" hidden></div>
   <div id="sign"><b>Scan<br>to join<small id="codeis" hidden></small></b><div id="qr"></div></div>
  </div>
@@ -441,7 +448,7 @@ const chat=()=>list('pelican').filter(x=>Date.now()-(x.at||0)<300000).sort((a,b)
 let said='',newest='',sayTurn=0;
 function pelican(next){ // the newest message pops up at once; if there are a few, take turns
   const l=chat(),box=$('#say');if(!l.length){box.hidden=true;said='';return}
-  const last=l.at(-1);if(last.id!==newest){newest=last.id;sayTurn=l.length-1}else if(next)sayTurn++;
+  const last=l.at(-1);if(last.id!==newest){newest=last.id;sayTurn=l.length-1}else if(next&&!talking)sayTurn++;
   const x=l[sayTurn%l.length],key=x.id+x.text;box.hidden=false;box.querySelector('p').textContent=x.text;box.querySelector('small').textContent=name(x.by);
   const sky=$('#tv .sky').getBoundingClientRect(),h=$('#tv .head').getBoundingClientRect();
   box.style.right=Math.max(8,sky.right-h.left-h.width)+'px';box.style.bottom=sky.bottom-h.top+h.height*2.6+'px';
@@ -449,6 +456,42 @@ function pelican(next){ // the newest message pops up at once; if there are a fe
   if(key!==said){said=key;const svg=$('#tv .lake');box.classList.remove('pop');svg.classList.remove('talk');void box.offsetWidth;box.classList.add('pop');svg.classList.add('talk')}
 }
 addEventListener('resize',()=>{if(view==='tv')pelican()});
+/* ---- the pelican's voice, on the TV only. It uses the device's own voice; if there isn't one, voice.js makes the sound ---- */
+const mem={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let talking=false,muted=mem.get('fb-mute')==='1',missed=null,own=true,audio,maker;const heard=new Set((mem.get('fb-heard')||'').split(' ')),lineup=[];
+const asleep=()=>{const h=new Date().getHours();return h>=22||h<7}; // no talking from 10 pm to 7 am
+function hear(){ // say each new message once, soon after it arrives
+  if(view!=='tv'||example||document.hidden)return;
+  for(const x of chat())if(!heard.has(x.id)&&Date.now()-x.at<90000){heard.add(x.id);mem.set('fb-heard',[...heard].slice(-30).join(' '));if(!muted&&!asleep())lineup.push(x)}
+  speakUp();
+}
+const plain=t=>String(t).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/https?:\S+/g,'a link').trim().slice(0,300);
+async function speakUp(){
+  if(talking||!lineup.length)return;const x=lineup.shift(),t=plain(x.text);if(!t)return speakUp();
+  talking=true;const at=chat().findIndex(m=>m.id===x.id);if(at>=0){sayTurn=at;pelican()}
+  const mouth=on=>document.body.classList.toggle('speaking',on);let ok=false;
+  try{ok=own&&await deviceVoice(t,mouth);if(!ok)ok=await madeVoice(t,mouth)}catch{}
+  mouth(false);talking=false;missed=ok===null?x:null;$('#say em').hidden=!missed;pelican();speakUp();
+}
+const deviceVoice=(t,mouth)=>new Promise(async done=>{ // true once said, false if this device can't
+  const S=window.speechSynthesis;if(!S)return done(own=false);
+  for(let i=0;i<8&&!S.getVoices().length;i++)await new Promise(f=>setTimeout(f,150));
+  const v=S.getVoices().filter(v=>/^en/i.test(v.lang));if(!v.length)return done(false);
+  const u=new SpeechSynthesisUtterance(t);u.voice=v.find(v=>/en.AU/i.test(v.lang)&&v.localService)||v.find(v=>/en.AU/i.test(v.lang))||v.find(v=>/en.GB/i.test(v.lang))||v[0];u.lang=u.voice.lang;u.pitch=.7;u.rate=.95;
+  let begun=false;const end=ok=>{clearTimeout(a);clearTimeout(b);u.onend=u.onerror=u.onstart=null;done(ok)},a=setTimeout(()=>{if(!begun){S.cancel();end(false)}},4000),b=setTimeout(()=>{S.cancel();end(begun)},45000);
+  u.onstart=()=>{begun=true;mouth(true)};u.onend=()=>end(begun);u.onerror=()=>end(begun);S.cancel();S.speak(u);
+});
+async function madeVoice(t,mouth){ // true once said, null if the browser wants a button press before it allows sound
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state!=='running'){audio.resume().catch(()=>{});await new Promise(f=>setTimeout(f,400));if(audio.state!=='running')return null}
+  maker=maker||new Worker('voice.js');
+  const wav=await new Promise((ok,no)=>{const s=setTimeout(no,40000);maker.onmessage=e=>{clearTimeout(s);ok(e.data)};maker.onerror=e=>{e.preventDefault();clearTimeout(s);maker=null;no(e)};maker.postMessage(t)});
+  const buf=await audio.decodeAudioData(wav),n=audio.createBufferSource();n.buffer=buf;n.connect(audio.destination);
+  await new Promise(f=>{n.onended=f;setTimeout(f,buf.duration*1000+1500);mouth(true);n.start()});return true;
+}
+function pressed(){audio?.resume?.().catch(()=>{});if(missed&&!muted){const x=missed;missed=null;$('#say em').hidden=true;if(chat().some(m=>m.id===x.id)){lineup.unshift(x);setTimeout(speakUp,150)}}}
+for(const e of['click','keydown'])addEventListener(e,pressed);
+function showVoice(){$('#tools [data-a=voice]').textContent='Pelican voice: '+(muted?'off':'on')}showVoice();
 let qrFor=null;
 function link(){const s=setup().link;if(/^https:\/\//.test(s||''))return s;if(location.protocol==='https:')return location.origin+location.pathname;return PAGE_URL}
 function drawQR(){
@@ -565,7 +608,7 @@ function draw(){
   stayAwake();
   document.documentElement.classList.toggle('tv',view==='tv');$('#tv').hidden=view!=='tv';$('#ph').hidden=view!=='phone';$$('.ex').forEach(x=>x.hidden=!example);
   const h=setup().house||'Fennell Bay';$$('.house').forEach(x=>x.textContent=h);
-  if(test&&view!=='tv')endTest();cam(1);if(view==='tv'){drawTV();drawQR();pelican()}else drawPhone();
+  if(test&&view!=='tv')endTest();cam(1);if(view==='tv'){drawTV();drawQR();pelican();hear()}else drawPhone();
 }
 
 /* ---- forms ---- */
@@ -625,7 +668,7 @@ function show(v){view=v;if(v==='phone'&&!S.people[me]&&tab==='today'&&loaded)tab
 
 const ACT={
  tab:x=>go(x.id),who:()=>go('who'),iam:x=>iam(x.id),tv:()=>show('tv'),phone:()=>show('phone'),
- test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},testsea:x=>{test.sea=+x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
+ test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},voice:()=>{muted=!muted;mem.set('fb-mute',muted?'1':'0');showVoice();if(muted){lineup.length=0;missed=null;$('#say em').hidden=true;window.speechSynthesis?.cancel()}},testvoice:()=>{lineup.push({id:'',text:"G'day, I'm the pelican. Can you hear me?"});speakUp()},testsea:x=>{test.sea=+x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  photo:()=>need(()=>$('#pick').click()),ask:()=>need(()=>open('ask')),poll:()=>need(()=>open('poll')),
  post:x=>need(()=>{if(S.posts[x.id])open(S.posts[x.id].type,x.id)}),reply:x=>need(()=>open('reply',x.id)),askin:()=>need(()=>open('in')),addin:x=>need(()=>openIn(x.k,x.id)),imin:x=>need(()=>save(x.k,x.id,{ins:{[me]:S[x.k][x.id].ins?.[me]!==true}})),older:()=>{older+=20;draw()},
  heart:x=>need(()=>save('posts',x.id,{hearts:{[me]:S.posts[x.id].hearts?.[me]!==true}})),
@@ -693,9 +736,9 @@ const pretend=k=>({temp:21,cloud:/grey|cloudy|rain|storm/.test(k)?100:/some/.tes
 const KINDS={clear:'Clear',some:'Some cloud',cloudy:'Cloudy',rain:'Rain','heavy-rain':'Heavy rain',storm:'Storm'},TIMES={Dawn:350,Day:720,Dusk:1170,Night:1320};let testEnd;
 function showTest(){
   const p=$('#test');p.hidden=!test;clearTimeout(testEnd);if(!test)return;testEnd=setTimeout(endTest,600000);
-  if(!p.firstChild)p.innerHTML=`<header><h3>Test mode</h3><button data-a="untest">Back to live</button></header><label>Time <input type="range" min="0" max="1439" step="1"><output></output></label><p>${Object.keys(TIMES).map(n=>`<button data-a="testt" data-id="${n}">${n}</button>`).join('')}</p><p>${Object.entries(KINDS).map(([k,n])=>`<button data-a="testw" data-id="${k}">${n}</button>`).join('')}<button data-a="testwind">Wind</button></p><p>${['Flat water','Ripples','Choppy','Rough'].map((n,i)=>`<button data-a="testsea" data-id="${i}">${n}</button>`).join('')}</p>`;
+  if(!p.firstChild)p.innerHTML=`<header><h3>Test mode</h3><button data-a="untest">Back to live</button></header><label>Time <input type="range" min="0" max="1439" step="1"><output></output></label><p>${Object.keys(TIMES).map(n=>`<button data-a="testt" data-id="${n}">${n}</button>`).join('')}</p><p>${Object.entries(KINDS).map(([k,n])=>`<button data-a="testw" data-id="${k}">${n}</button>`).join('')}<button data-a="testwind">Wind</button></p><p>${['Flat water','Ripples','Choppy','Rough'].map((n,i)=>`<button data-a="testsea" data-id="${i}">${n}</button>`).join('')}<button data-a="testvoice">Hear the pelican</button></p>`;
   tick();p.querySelector('input').value=test.m;p.querySelector('output').textContent=$('#clock').textContent;
-  for(const b of p.querySelectorAll('p button'))b.setAttribute('aria-pressed',b.dataset.a==='testw'?b.dataset.id===test.k:b.dataset.a==='testwind'?test.wind:b.dataset.a==='testsea'?+b.dataset.id===test.sea:document.body.dataset.phase===b.dataset.id.toLowerCase());
+  for(const b of p.querySelectorAll('p button'))b.setAttribute('aria-pressed',b.dataset.a==='testw'?b.dataset.id===test.k:b.dataset.a==='testwind'?test.wind:b.dataset.a==='testsea'?+b.dataset.id===test.sea:b.dataset.a==='testvoice'?false:document.body.dataset.phase===b.dataset.id.toLowerCase());
   const w=pretend(test.k);w.wind=test.wind?70:5;w.sea=test.sea;paintSky(w);
 }
 function startTest(){if(test)return endTest();const d=new Date(),c=document.body.classList;test={m:d.getHours()*60+d.getMinutes(),k:c.contains('storm')?'storm':c.contains('pouring')?'heavy-rain':c.contains('wet')?'rain':c.contains('sky-grey')?'cloudy':c.contains('sky-some')?'some':'clear',wind:c.contains('windy'),sea:c.contains('chop3')?3:c.contains('chop2')?2:c.contains('chop1')?1:0,was:sky};showTest()}
@@ -711,7 +754,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='10985169';
+const BUILD='2b5eb58d';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
