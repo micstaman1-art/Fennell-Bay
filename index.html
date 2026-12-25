@@ -208,7 +208,7 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 // On a TV, open inside tv/full.html: that page stays full screen while this one refreshes itself
-if(self===top&&(location.hash==='#tv'||(location.hash!=='#join'&&innerWidth>=900)))location.replace('tv/full.html'+location.search);
+if(self===top&&(location.hash==='#tv'||(!/^#(join|own=)/.test(location.hash)&&innerWidth>=900)))location.replace('tv/full.html'+location.search);
 </script>
 <script>
 // PASTE YOUR FIREBASE DATABASE ADDRESS BETWEEN THE QUOTES. It looks like https://something-default-rtdb.asia-southeast1.firebasedatabase.app
@@ -219,7 +219,7 @@ const DATABASE_URL='https://fennelbay-75e56-default-rtdb.asia-southeast1.firebas
 const PAGE_URL='';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const COLS=['people','events','meals','notices','board','shop','pelican','posts'];
+const COLS=['people','events','meals','notices','board','shop','pelican','posts','album'];
 const HUES=['#b3203a','#0b6078','#7a4a12','#5b3fa0','#1f6b3a','#b0447f','#2f56b0','#a3480c','#45606b','#6d2f63','#0a6b66','#7d5b00'];
 const blank=()=>Object.fromEntries(COLS.map(c=>[c,{}]));
 let S=blank(),me=null,tab='today',view='tv',example=false,sky=null,earlier=false,npos=0,nshown=0,loaded=false,db=null,offline='',page=0,form=null,undo=null;
@@ -228,6 +228,14 @@ const SAME={my1eqk9gx00hl:'my1glqgk9gjqu'};
 const whoAmI=()=>{try{const i=localStorage.getItem('fb-me');return SAME[i]||i}catch{return null}};
 const tidy=(col,docs)=>{for(const[a,b]of Object.entries(SAME)){if(col==='people'){if(docs[b]){docs={...docs};delete docs[a]}}else{const j=JSON.stringify(docs);if(j.includes(a))docs=JSON.parse(j.split(a).join(b))}}return docs};
 me=whoAmI();
+// Names can only be deleted on a phone that has opened the organiser's private link. This holds a fingerprint of the key, never the key
+const KEEPER='d3fec0dcfff4573d10237c7211c4011654e0f37ca517978aeac1bad2157ba693';let keeper=false,cull=false;
+async function openKeeper(){
+  const m=location.hash.match(/^#own=([\w-]{16,64})$/);let k=m?.[1]||null;
+  if(m)history.replaceState(null,'',location.pathname+location.search+'#join'); // keep the key out of the address bar
+  try{if(!k)k=localStorage.getItem('fb-own');if(k){const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fennell-bay-name:'+k)))].map(b=>b.toString(16).padStart(2,'0')).join('');keeper=h===KEEPER;if(keeper&&m)localStorage.setItem('fb-own',k)}}catch{}
+  if(keeper){if(m){tab='who';toast('This phone can delete names now.')}draw()}
+}
 
 /* ---- dates: always local, stored as YYYY-MM-DD ---- */
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -281,9 +289,10 @@ const bought=()=>list('shop').filter(x=>x.got).sort((a,b)=>(b.gotAt||0)-(a.gotAt
 /* ---- live: photos, questions and polls. Pictures are kept apart from the rest and fetched only when they are on screen ---- */
 const pics={},asked={},ABC=['a','b','c','d','e'];let lpos=0,lhtml='',shotNew='',older=20;
 const DAY=86400000; // Live posts last a day: hidden at 24 hours, then wiped from the database with their photo by whichever device is open
-async function sweep(){if(!db||example||!loaded||document.hidden)return;for(const p of list('posts'))if(p.at&&Date.now()-p.at>DAY+1800000)try{if(p.type==='photo')await db.photo?.del(p.id);await db.doc('posts/'+p.id).delete();delete pics[p.id]}catch{}
+async function sweep(){if(!db||example||!loaded||document.hidden)return;for(const p of list('posts'))if(p.at&&Date.now()-p.at>DAY+1800000)try{if(p.type==='photo'&&!S.album[p.id]){await db.photo?.del(p.id);delete pics[p.id]}await db.doc('posts/'+p.id).delete()}catch{}
   for(const p of list('pelican'))if(p.voice&&Date.now()-p.at>600000)try{await db.photo?.del(p.id);await db.doc('pelican/'+p.id).delete();delete clips[p.id]}catch{}} // recordings are wiped soon after their 5 minutes
-const posts=()=>list('posts').filter(p=>FORMS[p.type]&&p.at&&Date.now()-p.at<DAY).sort((a,b)=>b.at-a.at);
+let alb=false;const album=()=>list('album').filter(p=>p.saved).sort((a,b)=>b.at-a.at); // photos kept for good: moved out of Live, so the daily wipe never sees them
+const posts=()=>list('posts').filter(p=>FORMS[p.type]&&p.at&&!S.album[p.id]&&Date.now()-p.at<DAY).sort((a,b)=>b.at-a.at);
 const replies=p=>Object.entries(p.replies||{}).filter(e=>e[1]?.text).map(([id,x])=>({id,...x})).sort((a,b)=>a.at-b.at);
 const votes=p=>{const o=ABC.filter(k=>p[k]),v=Object.entries(p.votes||{}).filter(e=>o.includes(e[1])&&S.people[e[0]]);return{n:v.length,o:o.map(k=>{const w=v.filter(e=>e[1]===k).map(e=>e[0]);return{k,t:p[k],w,pc:v.length?Math.round(w.length/v.length*100):0}})}};
 const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<360?Math.floor(m/60)+(m<120?' hour ago':' hours ago'):rel(key(new Date(t)))};
@@ -315,9 +324,10 @@ function postCard(p){
   else if(p.type==='poll'){const v=votes(p);body=`<h3>${E(p.text)}</h3><div class="by">${v.n?v.n+(v.n===1?' vote':' votes'):'No votes yet. Tap one.'}</div>${v.o.map(o=>`<button class="opt" data-a="vote" data-id="${id}" data-k="${o.k}" aria-pressed="${o.w.includes(me)}"><i style="width:${o.pc}%"></i><span>${E(o.t)}${o.w.length?`<small>${E(o.w.map(name).join(', '))}</small>`:''}</span><b>${o.w.length}</b></button>`).join('')}`}
   else body=`<h3>${E(p.text)}</h3>${p.type==='in'?inBox(p,'posts'):''}`;
   return`<article class="post">${body}${a.map(x=>`<div class="re"><span><b>${E(name(x.by))}</b> ${E(x.text)} <small>${ago(x.at).replace(/^To/,'to')}</small></span>${x.by===me?`<button class="edit" data-a="unreply" data-id="${id}" data-k="${E(x.id)}">Delete</button>`:''}</div>`).join('')}
-  <div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${ago(p.at).replace(/^To/,'to')}</div><footer><button class="edit heart" data-a="heart" data-id="${id}" aria-pressed="${mine}" aria-label="Love this">${HEART}${h.length||''}</button><button class="edit" data-a="reply" data-id="${id}">${p.type==='ask'?'Answer':'Reply'}</button><button class="edit" data-a="post" data-id="${id}">Edit</button></footer></article>`;
+  <div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${ago(p.at).replace(/^To/,'to')}</div><footer><button class="edit heart" data-a="heart" data-id="${id}" aria-pressed="${mine}" aria-label="Love this">${HEART}${h.length||''}</button><button class="edit" data-a="reply" data-id="${id}">${p.type==='ask'?'Answer':'Reply'}</button><button class="edit" data-a="post" data-id="${id}">Edit</button>${p.type==='photo'?`<button class="edit" data-a="archive" data-id="${id}">Archive</button>`:''}</footer></article>`;
 }
-function livePage(){const l=posts();return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button><button class="btn" data-a="askin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-4 3-6 6.500-6 2 0 3.700.6 5 1.800M15 19l2.500 2.500L22 16.500"/></svg>Who's in?</button></div>${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask something, start a poll or see who\'s in. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">Posts disappear after 24 hours.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
+function albumPage(){const l=album();return`<h2>Photo archive</h2><button class="btn alt" data-a="album">Back to Live</button><p class="by">These stay here until someone deletes them. They don't show on the TV.</p>${l.slice(0,older).map(p=>`<article class="post"><button class="pola" data-a="zoom" data-id="${E(p.id)}" aria-label="Open photo">${img(p.id,p.text)}<p>${E(p.text||'')}</p></button><div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${E(new Date(p.at).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}))}</div><footer><button class="edit" data-a="unalbum" data-id="${E(p.id)}">Delete</button></footer></article>`).join('')||'<p class="empty">Nothing archived yet. Tap Archive under a photo on Live to keep it here.</p>'}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
+function livePage(){if(alb)return albumPage();const l=posts(),kept=album().length;return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button><button class="btn" data-a="askin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-4 3-6 6.500-6 2 0 3.700.6 5 1.800M15 19l2.500 2.500L22 16.500"/></svg>Who's in?</button></div>${canPic()?`<button class="btn alt" data-a="album" style="margin-top:10px">Photo archive${kept?` (${kept})`:''}</button>`:''}${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask something, start a poll or see who\'s in. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">Posts disappear after 24 hours. Archive a photo to keep it.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
 
 /* ---- storage: one small adapter, so moving to another host means replacing only this block ---- */
 const settled={};
@@ -632,7 +642,7 @@ function drawPhone(){
   if(tab==='who'){
     if(b.querySelector('#nm')===document.activeElement&&document.activeElement){const g=b.querySelector('.names');if(g)g.innerHTML=nameBtns();return}
     const keep=b.querySelector('#nm')?.value||'';
-    h=`<h2>Who are you?</h2><p>Tap your name so everyone knows who added what. This phone will remember you.</p><div class="names">${nameBtns()}</div><h3>Not on the list?</h3><form class="join" id="joinf"><input id="nm" aria-label="Your name" placeholder="Your name" maxlength="24" autocomplete="off" value="${E(keep)}"><button class="btn">Add me</button></form><div class="more"><button class="btn alt" data-a="tab" data-id="today">Just looking</button></div>`;
+    h=`<h2>Who are you?</h2><p>Tap your name so everyone knows who added what. This phone will remember you.</p>${keeper?`<button class="btn ${cull?'bad':'alt'}" data-a="cull" style="margin-bottom:12px">${cull?'Done deleting':'Delete names'}</button>${cull?'<p class="by">Tap a name to delete it.</p>':''}`:''}<div class="names">${nameBtns()}</div><h3>Not on the list?</h3><form class="join" id="joinf"><input id="nm" aria-label="Your name" placeholder="Your name" maxlength="24" autocomplete="off" value="${E(keep)}"><button class="btn">Add me</button></form><div class="more"><button class="btn alt" data-a="tab" data-id="today">Just looking</button></div>`;
   }else if(tab==='shop'&&(loaded||example)){
     if(b.querySelector('#shoplist')){b.querySelector('#shoplist').innerHTML=shopRows();return} // leave the box being typed in alone
     h=`<h2>Shopping list</h2><form class="join" id="shopf"><input id="buy" aria-label="What do we need?" placeholder="Milk, bread, ice" maxlength="200" autocomplete="off" enterkeyhint="done"><button class="btn">Add</button></form><p class="empty" style="padding:6px 0 10px;font-size:14px">Put commas between items to add a few at once.</p><div id="shoplist">${shopRows()}</div>`;
@@ -745,18 +755,24 @@ let tt;function toast(t,u){const x=$('#toast');undo=u||null;x.querySelector('spa
 let after=null; // what to do once the person has said who they are
 function need(fn){if(S.people[me])return fn();after=fn;go('who')}
 function iam(id){me=id;if(!example)try{localStorage.setItem('fb-me',id)}catch{}go('today');const f=after;after=null;f?.()}
-function go(t){tab=t;draw();scrollTo(0,0)}
+async function cullName(id){const p=S.people[id];if(!p)return;const old=JSON.parse(JSON.stringify(p));
+  for(const[a,b]of Object.entries(SAME))if(b===id&&!await drop('people',a))return; // or the old double-up would come back
+  if(await drop('people',id))toast(`Deleted ${old.name}`,()=>save('people',id,old))}
+function go(t){tab=t;alb=cull=false;draw();scrollTo(0,0)}
 function show(v){view=v;if(v==='phone'&&!S.people[me]&&tab==='today'&&loaded)tab='who';draw();scrollTo(0,0)}
 
 const ACT={
- tab:x=>go(x.id),who:()=>go('who'),iam:x=>iam(x.id),tv:()=>show('tv'),phone:()=>show('phone'),
+ tab:x=>go(x.id),who:()=>go('who'),iam:x=>keeper&&cull?cullName(x.id):iam(x.id),cull:()=>{cull=!cull;$('#nm')?.blur();draw()},tv:()=>show('tv'),phone:()=>show('phone'),
  test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},voice:()=>{muted=!muted;mem.set('fb-mute',muted?'1':'0');showVoice();if(muted){lineup.length=0;missed=null;$('#say em').hidden=true;window.speechSynthesis?.cancel()}},testvoice:()=>{lineup.push({id:'',text:"G'day, I'm the pelican. Can you hear me?"});speakUp()},testsea:x=>{test.sea=+x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  photo:()=>need(()=>$('#pick').click()),ask:()=>need(()=>open('ask')),poll:()=>need(()=>open('poll')),
  post:x=>need(()=>{if(S.posts[x.id])open(S.posts[x.id].type,x.id)}),reply:x=>need(()=>open('reply',x.id)),askin:()=>need(()=>open('in')),addin:x=>need(()=>openIn(x.k,x.id)),imin:x=>need(()=>save(x.k,x.id,{ins:{[me]:S[x.k][x.id].ins?.[me]!==true}})),older:()=>{older+=20;draw()},
  heart:x=>need(()=>save('posts',x.id,{hearts:{[me]:S.posts[x.id].hearts?.[me]!==true}})),
  vote:x=>need(()=>save('posts',x.id,{votes:{[me]:S.posts[x.id].votes?.[me]===x.k?'':x.k}})),
  unreply:x=>{const old=S.posts[x.id].replies[x.k];save('posts',x.id,{replies:{[x.k]:null}}).then(ok=>ok&&toast('Deleted',()=>save('posts',x.id,{replies:{[x.k]:old}})))},
- zoom:x=>{const d=$('#dlg');if(!pics[x.id])return;d.classList.add('big');d.innerHTML=`<img src="${pics[x.id]}" alt="${E(S.posts[x.id]?.text||'Photo')}"><button class="btn" data-a="close">Close</button>`;d.showModal()},
+ zoom:x=>{const d=$('#dlg');if(!pics[x.id])return;d.classList.add('big');d.innerHTML=`<img src="${pics[x.id]}" alt="${E((S.posts[x.id]||S.album[x.id])?.text||'Photo')}"><button class="btn" data-a="close">Close</button>`;d.showModal()},
+ album:()=>{alb=!alb;older=20;draw();scrollTo(0,0)},
+ archive:x=>need(async()=>{const p=S.posts[x.id];if(!p||p.type!=='photo')return;const old=JSON.parse(JSON.stringify(p));if(!await save('album',x.id,{...old,saved:Date.now(),savedBy:me}))return;await drop('posts',x.id);toast('Saved to the photo archive',async()=>{if(await save('posts',x.id,old))drop('album',x.id)})}), // saved first, taken down second
+ unalbum:x=>need(async()=>{const old=JSON.parse(JSON.stringify(S.album[x.id]||null)),shot=pics[x.id];if(!old||!await drop('album',x.id))return;if(!example)db?.photo?.del(x.id).catch(()=>{});toast('Deleted',shot&&(async()=>{if(await putPic(x.id,shot))save('album',x.id,old)}))}),
  full:()=>{let frame;try{frame=top!==self&&top.goFull}catch{}if(frame)return frame();const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('Full screen is blocked here. Use the TV or browser menu.'));navigator.wakeLock?.request('screen').catch(()=>{})},
  example:showExample,unexample:endExample,earlier:()=>{earlier=!earlier;draw()},
  event:x=>need(()=>open('event',x.id,x.date?{date:x.date}:x.id?{}:{date:days().find(k=>k>=today())||today()})),
@@ -846,7 +862,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='ee233b1d';
+const BUILD='b3535903';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
@@ -865,10 +881,10 @@ for(const g of $$('#scene .sea'))g.innerHTML=g.dataset.rows.split(' ').map((q,i)
   return`<g transform="translate(0 ${y})"><g class="heave" style="animation-delay:${-i*.7}s"><g class="amp"><g class="run" style="--t:${t}s;--p:${2*P}px"><path d="${d}V${A*1.6}H${-2*P}Z" fill="var(--deep)" opacity=".38"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" opacity=".42"/><path class="cap" d="${c}" fill="#fff" opacity=".92"/></g></g></g></g>`}).join('');
 $$('.lake').forEach(x=>{x.innerHTML=$('#scene').innerHTML;x.querySelector('#lamps').removeAttribute('id')});
 function start(d){
-  const h=location.hash.slice(1);view=h==='tv'?'tv':h==='join'?'phone':innerWidth<900?'phone':'tv';
+  const h=location.hash.slice(1);view=h==='tv'?'tv':h==='join'||h.startsWith('own=')?'phone':innerWidth<900?'phone':'tv';
   if(!me)tab='who';
   if(d?.view){view=d.view;tab=d.tab;me=d.me??me}
-  tick();draw();wake();connect().then(()=>{if(d?.example)showExample();if(d?.form){open(d.form.kind,d.form.id,merge(d.form.preset||{},d.vals||{}))}else if(d?.nm&&$('#nm'))$('#nm').value=d.nm});
+  openKeeper();tick();draw();wake();connect().then(()=>{if(d?.example)showExample();if(d?.form){open(d.form.kind,d.form.id,merge(d.form.preset||{},d.vals||{}))}else if(d?.nm&&$('#nm'))$('#nm').value=d.nm});
   weather();setInterval(weather,60000);document.addEventListener('visibilitychange',weather);
   let seen=today();setInterval(()=>{tick();if(today()!==seen){seen=today();draw()}},5000);
   setInterval(()=>{if(view==='tv'){turn();pelican(true)}},14000);setInterval(()=>{if(view==='tv')drawLive(true)},7000);setTimeout(sweep,20000);setInterval(sweep,600000);
