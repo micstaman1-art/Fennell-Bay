@@ -21,7 +21,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,.clock{font-family:"Pa
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .btn{min-height:44px;padding:9px 18px;border:0;border-radius:8px;background:var(--go);color:var(--goink);font-weight:800}
-.btn.alt{background:var(--fill);color:var(--ink)}.btn.bad{background:none;color:var(--red)}
+.rec{margin:4px 0 16px;font-size:17px}.rec i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);margin-right:9px;animation:reddot 1s ease-in-out infinite alternate}@keyframes reddot{to{opacity:.25}}#dlg audio{display:block;width:100%;margin:0 0 18px}.btn.alt{background:var(--fill);color:var(--ink)}.btn.bad{background:none;color:var(--red)}
 .tag{display:inline-block;padding:.05em .55em;border-radius:.35em;background:var(--c,#456);color:#fff;font-weight:800;margin:.1em .2em .1em 0;overflow-wrap:anywhere}
 .need{color:var(--red);font-weight:800}
 /* weather: body carries sky-some / sky-grey, wet, pouring, windy, storm */
@@ -255,7 +255,8 @@ const bought=()=>list('shop').filter(x=>x.got).sort((a,b)=>(b.gotAt||0)-(a.gotAt
 /* ---- live: photos, questions and polls. Pictures are kept apart from the rest and fetched only when they are on screen ---- */
 const pics={},asked={},ABC=['a','b','c','d','e'];let lpos=0,lhtml='',shotNew='',older=20;
 const DAY=86400000; // Live posts last a day: hidden at 24 hours, then wiped from the database with their photo by whichever device is open
-async function sweep(){if(!db||example||!loaded||document.hidden)return;for(const p of list('posts'))if(p.at&&Date.now()-p.at>DAY+1800000)try{if(p.type==='photo')await db.photo?.del(p.id);await db.doc('posts/'+p.id).delete();delete pics[p.id]}catch{}}
+async function sweep(){if(!db||example||!loaded||document.hidden)return;for(const p of list('posts'))if(p.at&&Date.now()-p.at>DAY+1800000)try{if(p.type==='photo')await db.photo?.del(p.id);await db.doc('posts/'+p.id).delete();delete pics[p.id]}catch{}
+  for(const p of list('pelican'))if(p.voice&&Date.now()-p.at>600000)try{await db.photo?.del(p.id);await db.doc('pelican/'+p.id).delete();delete clips[p.id]}catch{}} // recordings are wiped soon after their 5 minutes
 const posts=()=>list('posts').filter(p=>FORMS[p.type]&&p.at&&Date.now()-p.at<DAY).sort((a,b)=>b.at-a.at);
 const replies=p=>Object.entries(p.replies||{}).filter(e=>e[1]?.text).map(([id,x])=>({id,...x})).sort((a,b)=>a.at-b.at);
 const votes=p=>{const o=ABC.filter(k=>p[k]),v=Object.entries(p.votes||{}).filter(e=>o.includes(e[1])&&S.people[e[0]]);return{n:v.length,o:o.map(k=>{const w=v.filter(e=>e[1]===k).map(e=>e[0]);return{k,t:p[k],w,pc:v.length?Math.round(w.length/v.length*100):0}})}};
@@ -449,7 +450,7 @@ let said='',newest='',sayTurn=0;
 function pelican(next){ // the newest message pops up at once; if there are a few, take turns
   const l=chat(),box=$('#say');if(!l.length){box.hidden=true;said='';return}
   const last=l.at(-1);if(last.id!==newest){newest=last.id;sayTurn=l.length-1}else if(next&&!talking)sayTurn++;
-  const x=l[sayTurn%l.length],key=x.id+x.text;box.hidden=false;box.querySelector('p').textContent=x.text;box.querySelector('small').textContent=name(x.by);
+  const x=l[sayTurn%l.length],key=x.id+x.text;box.hidden=false;box.querySelector('p').textContent=x.voice?(muted?'Voice message (voice is off)':'Voice message'):x.text;box.querySelector('small').textContent=name(x.by);
   const sky=$('#tv .sky').getBoundingClientRect(),h=$('#tv .head').getBoundingClientRect();
   box.style.right=Math.max(8,sky.right-h.left-h.width)+'px';box.style.bottom=sky.bottom-h.top+h.height*2.6+'px';
   for(const f of[1.35,1.2,1.05,.95,.85]){box.querySelector('p').style.fontSize=f+'em';if(box.offsetTop>=4)break} // long messages shrink to stay on screen
@@ -470,7 +471,7 @@ async function speakUp(){
   if(talking||!lineup.length)return;const x=lineup.shift(),t=plain(x.text);if(!t)return speakUp();
   talking=true;const at=chat().findIndex(m=>m.id===x.id);if(at>=0){sayTurn=at;pelican()}
   const mouth=on=>document.body.classList.toggle('speaking',on);let ok=false;
-  try{ok=own&&await deviceVoice(t,mouth);if(!ok)ok=await madeVoice(t,mouth)}catch{}
+  try{if(x.voice)ok=await playClip(x.id,mouth);else{ok=own&&await deviceVoice(t,mouth);if(!ok)ok=await madeVoice(t,mouth)}}catch{}
   mouth(false);talking=false;missed=ok===null?x:null;$('#say em').hidden=!missed;pelican();speakUp();
 }
 const deviceVoice=(t,mouth)=>new Promise(async done=>{ // true once said, false if this device can't
@@ -481,14 +482,61 @@ const deviceVoice=(t,mouth)=>new Promise(async done=>{ // true once said, false 
   let begun=false;const end=ok=>{clearTimeout(a);clearTimeout(b);u.onend=u.onerror=u.onstart=null;done(ok)},a=setTimeout(()=>{if(!begun){S.cancel();end(false)}},4000),b=setTimeout(()=>{S.cancel();end(begun)},45000);
   u.onstart=()=>{begun=true;mouth(true)};u.onend=()=>end(begun);u.onerror=()=>end(begun);S.cancel();S.speak(u);
 });
-async function madeVoice(t,mouth){ // true once said, null if the browser wants a button press before it allows sound
-  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
-  if(audio.state!=='running'){audio.resume().catch(()=>{});await new Promise(f=>setTimeout(f,400));if(audio.state!=='running')return null}
-  maker=maker||new Worker('voice.js');
-  const wav=await new Promise((ok,no)=>{const s=setTimeout(no,40000);maker.onmessage=e=>{clearTimeout(s);ok(e.data)};maker.onerror=e=>{e.preventDefault();clearTimeout(s);maker=null;no(e)};maker.postMessage(t)});
+async function soundOn(){audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state!=='running'){audio.resume().catch(()=>{});await new Promise(f=>setTimeout(f,400))}return audio.state==='running'}
+async function playSound(wav,mouth){
   const buf=await audio.decodeAudioData(wav),n=audio.createBufferSource();n.buffer=buf;n.connect(audio.destination);
   await new Promise(f=>{n.onended=f;setTimeout(f,buf.duration*1000+1500);mouth(true);n.start()});return true;
 }
+async function madeVoice(t,mouth){ // true once said, null if the browser wants a button press before it allows sound
+  if(!await soundOn())return null;
+  maker=maker||new Worker('voice.js');
+  const wav=await new Promise((ok,no)=>{const s=setTimeout(no,40000);maker.onmessage=e=>{clearTimeout(s);ok(e.data)};maker.onerror=e=>{e.preventDefault();clearTimeout(s);maker=null;no(e)};maker.postMessage(t)});
+  return playSound(wav,mouth);
+}
+/* ---- recorded messages: made on a phone, kept beside the photos, played once on the TV ---- */
+const clips={},okClip=d=>typeof d==='string'&&/^data:audio\/wav;base64,[A-Za-z0-9+/=]+$/.test(d);
+const canRec=()=>canPic()&&!example&&!!navigator.mediaDevices?.getUserMedia&&!!window.MediaRecorder;
+async function clip(id){for(let i=0;!clips[id]&&i<3;i++)try{const d=await db.photo.get(id);if(!okClip(d))throw 0;clips[id]=d}catch{await new Promise(f=>setTimeout(f,1500))}return clips[id]}
+const bytes=d=>{const b=atob(d.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer};
+async function playClip(id,mouth){if(!await soundOn())return null;const d=await clip(id);return d?playSound(bytes(d),mouth):false}
+let rec=null,reel=null; // rec: the recording in progress; reel: the finished one, waiting to be sent
+const LONGEST=30;
+function openRec(){if(asleep())return toast('The pelican sleeps from 10 pm to 7 am. You can still type a message.');reel=null;form={kind:'voice',id:null,preset:{}};paintRec('ready');if(!$('#dlg').open)$('#dlg').showModal()}
+function paintRec(at){
+  const b=(a,t,c='')=>`<button type="button" class="btn${c}" data-a="${a}">${t}</button>`;
+  $('#dlg').innerHTML=`<form id="ff"><h2 id="dt">Record your voice</h2><p class="rec ${at}" role="status">${at==='ready'?`Up to ${LONGEST} seconds. It plays out loud on the TV.`:at==='on'?'<i></i>Recording <b>0:00</b>':at==='busy'?'One moment…':'Have a listen, then send it.'}</p>${at==='done'?`<audio controls src="${reel}"></audio>`:''}<div class="acts">${at==='ready'?b('recgo','Start recording'):at==='on'?b('recstop','Stop'):at==='done'?'<button class="btn">Send to the TV</button>'+b('recgo','Record again',' alt'):''}${b('close','Cancel',' alt')}</div></form>`;
+}
+function hush(){const r=rec;rec=null;if(!r)return;clearInterval(r.tick);r.mic.getTracks().forEach(t=>t.stop());if(r.m.state!=='inactive'){r.m.onstop=null;r.m.stop()}} // lets go of the microphone
+async function recGo(){
+  hush();reel=null;paintRec('busy');const f=form;let mic;
+  try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+  catch(e){if(form===f){paintRec('ready');toast(e?.name==='NotFoundError'?"This device doesn't have a microphone.":'The microphone is blocked. Allow it for this page in your browser settings, then try again.')}return}
+  if(form!==f)return mic.getTracks().forEach(t=>t.stop());
+  const m=new MediaRecorder(mic),bits=[],t0=Date.now();rec={m,mic};
+  m.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};
+  m.onstop=async()=>{hush();if(form!==f)return;paintRec('busy');try{const w=await toWav(new Blob(bits,{type:m.mimeType}));if(form!==f)return;reel=w;paintRec('done')}catch{if(form===f){paintRec('ready');toast("That didn't record. Try again.")}}};
+  m.start();paintRec('on');rec.tick=setInterval(()=>{const s=(Date.now()-t0)/1000;const x=$('#dlg .rec b');if(x)x.textContent='0:'+String(Math.min(LONGEST,Math.floor(s))).padStart(2,'0');if(s>=LONGEST)recStop()},200);
+}
+function recStop(){if(rec&&rec.m.state!=='inactive'){clearInterval(rec.tick);rec.m.stop()}}
+async function toWav(blob){ // phones record in different formats, so turn it into one that every TV can play, at a good loud level
+  const C=window.AudioContext||window.webkitAudioContext,c=new C(),raw=await blob.arrayBuffer();let a;try{a=await c.decodeAudioData(raw)}finally{c.close()}
+  if(a.duration<.4)throw 0;const rate=16000,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,o=new O(1,Math.ceil(Math.min(a.duration,LONGEST+1)*rate),rate),n=o.createBufferSource();n.buffer=a;n.connect(o.destination);n.start();
+  const d=(await o.startRendering()).getChannelData(0);let top=0;for(const v of d)top=Math.max(top,Math.abs(v));if(top<.004)throw 0;const g=Math.min(12,.95/top);
+  const b=new ArrayBuffer(44+d.length*2),v=new DataView(b),W=(p,t)=>[...t].forEach((x,i)=>v.setUint8(p+i,x.charCodeAt(0)));
+  W(0,'RIFF');v.setUint32(4,36+d.length*2,true);W(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,'data');v.setUint32(40,d.length*2,true);
+  for(let i=0;i<d.length;i++)v.setInt16(44+i*2,d[i]*g*32767,true);
+  const u=new Uint8Array(b);let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode(...u.subarray(i,i+32768));return'data:audio/wav;base64,'+btoa(t);
+}
+async function sendRec(){
+  if(!reel)return;const f=form,id=newId(),d=reel,q=$('#ff .btn');q.disabled=true;q.textContent='Sending…';
+  const sent=await db.photo.set(id,d).then(()=>true,fail)&&await save('pelican',id,{text:'Voice message',voice:true,by:me,at:Date.now()});
+  if(sent)clips[id]=d;if(form!==f)return;if(sent){$('#dlg').close();toast('Sent. The TV is playing it now')}else{q.disabled=false;q.textContent='Send to the TV'}
+}
+async function openClip(id){
+  const f=form={kind:'pelican',id,preset:{}},d=$('#dlg'),show=h=>{d.innerHTML=`<form id="ff"><h2 id="dt">Voice message from ${E(name(S.pelican[id]?.by))}</h2>${h}<div class="acts"><button type="button" class="btn alt" data-a="close">Close</button><button type="button" class="btn bad" data-a="del">Delete</button></div></form>`};
+  show('<p class="rec">One moment…</p>');if(!d.open)d.showModal();const c=await clip(id);if(form===f)show(c?`<audio controls autoplay src="${c}"></audio>`:'<p class="rec">That recording is gone.</p>');
+}
+$('#dlg').addEventListener('close',hush);
 function pressed(){audio?.resume?.().catch(()=>{});if(missed&&!muted){const x=missed;missed=null;$('#say em').hidden=true;if(chat().some(m=>m.id===x.id)){lineup.unshift(x);setTimeout(speakUp,150)}}}
 for(const e of['click','keydown'])addEventListener(e,pressed);
 function showVoice(){$('#tools [data-a=voice]').textContent='Pelican voice: '+(muted?'off':'on')}showVoice();
@@ -558,7 +606,7 @@ function drawPhone(){
   }else if(!loaded&&!example)h='<p class="empty">Opening the board…</p>';
   else if(tab==='today'){
     const e=evs(t),n=notes().filter(x=>x.pin);
-    h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}</div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="pelican" data-id="${E(x.id)}">Edit</button></div>`).join('')||'<p class="empty">Write something and the pelican says it on the TV for 5 minutes.</p>'}<button class="btn" data-a="pelican">Make the pelican talk</button>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
+    h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}</div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="${x.voice?'clip':'pelican'}" data-id="${E(x.id)}">${x.voice?'Play':'Edit'}</button></div>`).join('')||'<p class="empty">Write or record something and the pelican says it on the TV.</p>'}<div class="acts"><button class="btn" data-a="pelican">Make the pelican talk</button>${canRec()?'<button class="btn" data-a="record"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Record your voice</button>':''}</div>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
     <div class="more"><button class="btn alt" data-a="tv">Show TV board</button><button class="btn alt" data-a="setup">Setup</button>${example?'':'<button class="btn alt" data-a="example">See it with example data</button>'}</div>${sky?`<p class="empty" style="margin-top:20px">Fennell Bay weather from <a href="${sky.url}" style="color:inherit">${sky.by}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</p>`:''}`;
   }else if(tab==='calendar'||tab==='meals'){
     const all=days(),past=all.some(k=>k<t),show=all.filter(k=>earlier||k>=t),extra=tab==='calendar'?[...new Set(list('events').map(e=>e.date))].filter(k=>isDay(k)&&!all.includes(k)&&(earlier||k>=t)):[];
@@ -621,7 +669,7 @@ const FORMS={
  ask:{col:'posts',add:'Ask a question',edit:'Change the question',f:[['text','What do you want to ask?','text',1]]},
  poll:{col:'posts',add:'Start a poll',edit:'Change the poll',f:[['text','Your question','text',1],['a','First choice','text',1],['b','Second choice','text',1],['c','Third choice, if you want one','text'],['d','Fourth','text'],['e','Fifth','text']]},
  in:{col:'posts',add:"Ask who's in",edit:'Change this',f:[['text',"What's happening?",'text',1]]},
- joiners:{col:'posts',f:[]},
+ joiners:{col:'posts',f:[]},voice:{col:'pelican',f:[]},
  reply:{col:'posts',f:[['say','What do you want to say?','text',1]]},
  setup:{col:'board',f:[['house','Name of the house','text'],['start','First day','date'],['end','Last day','date'],['link','Address for the QR code','url']]},
  person:{col:'people',f:[['name','Your name','text',1]]}};
@@ -638,11 +686,12 @@ function open(kind,id,preset={}){
 }
 const vals=()=>Object.fromEntries(FORMS[form.kind].f.map(([n,,t])=>[n,t==='who'?Object.fromEntries($$(`#ff [name=${n}]`).map(c=>[c.value,c.checked])):t==='tick'?$('#f-'+n).checked:$('#f-'+n).value.trim()]));
 async function submit(){
+  if(form.kind==='voice')return sendRec();if(S.pelican[form.id]?.voice)return;
   if(form.kind==='joiners')return saveIn();
   const v=vals(),{kind}=form,F=FORMS[kind],isNew=!S[F.col][form.id],id=form.id||newId();
   if(kind==='setup'&&v.end<v.start){$('#f-end').setCustomValidity('The last day needs to be after the first day.');$('#f-end').reportValidity();$('#f-end').oninput=e=>e.target.setCustomValidity('');return}
   if(kind==='setup'&&v.link===location.origin+location.pathname)v.link='';
-  if(isNew&&F.add){v.by=me;v.at=Date.now()}if(isNew&&kind==='pelican')for(const x of list('pelican'))if(Date.now()-x.at>86400000)drop('pelican',x.id);if(isNew&&(kind==='in'||v.whosin))v.ins={[me]:true};
+  if(isNew&&F.add){v.by=me;v.at=Date.now()}if(isNew&&kind==='pelican')for(const x of list('pelican'))if(!x.voice&&Date.now()-x.at>86400000)drop('pelican',x.id);if(isNew&&(kind==='in'||v.whosin))v.ins={[me]:true};
   $('#ff .btn').disabled=true;
   if(kind==='reply'){if(await save('posts',id,{replies:{[newId()]:{text:v.say,by:me,at:Date.now()}}}))$('#dlg').close();else $('#ff .btn').disabled=false;return}
   if(isNew&&F.col==='posts')v.type=kind;
@@ -679,12 +728,12 @@ const ACT={
  example:showExample,unexample:endExample,earlier:()=>{earlier=!earlier;draw()},
  event:x=>need(()=>open('event',x.id,x.date?{date:x.date}:x.id?{}:{date:days().find(k=>k>=today())||today()})),
  meal:x=>need(()=>open('meal',x.id,on(S.meals[x.id]?.cooks).length?{}:{cooks:{[me]:true}})),
- notice:x=>need(()=>open('notice',x.id)),pelican:x=>need(()=>open('pelican',x.id)),
+ notice:x=>need(()=>open('notice',x.id)),pelican:x=>need(()=>open('pelican',x.id)),record:()=>need(openRec),recgo:recGo,recstop:recStop,clip:x=>openClip(x.id),
  setup:()=>open('setup','setup'),
  got:x=>need(()=>save('shop',x.id,S.shop[x.id].got?{got:false}:{got:true,gotBy:me,gotAt:Date.now()})),
  clearshop:async()=>{const old=bought().map(({id,...d})=>[id,d]);for(const[id]of old)if(!await drop('shop',id))return;toast(`Cleared ${old.length} ${old.length===1?'item':'items'}`,()=>old.forEach(([id,d])=>save('shop',id,d)))},
  close:()=>$('#dlg').close(),
- del:async()=>{const c=FORMS[form.kind].col,id=form.id,old=S[c][id];if(await drop(c,id)){const shot=old.type==='photo'&&pics[id];if(old.type==='photo'&&!example)db?.photo?.del(id).catch(()=>{});$('#dlg').close();toast('Deleted',async()=>{if(shot&&!await putPic(id,shot))return;save(c,id,JSON.parse(JSON.stringify(old)))})}},
+ del:async()=>{const c=FORMS[form.kind].col,id=form.id,old=S[c][id];if(await drop(c,id)){const shot=old.type==='photo'?pics[id]:old.voice&&clips[id];if((old.type==='photo'||old.voice)&&!example)db?.photo?.del(id).catch(()=>{});$('#dlg').close();toast('Deleted',async()=>{if(old.voice){if(!shot||!await db.photo.set(id,shot).then(()=>true,fail))return}else if(shot&&!await putPic(id,shot))return;save(c,id,JSON.parse(JSON.stringify(old)))})}},
  undo:()=>{undo?.();$('#toast').hidden=true}
 };
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a]?.(b.dataset)});
@@ -754,7 +803,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='e5374ec3';
+const BUILD='1a911429';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
