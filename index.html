@@ -372,7 +372,7 @@ function showExample(){
   const y=(...n)=>Object.fromEntries(n.map(i=>['x'+i,true]));
   for(const c of COLS)settled[c]=false;
   S={board:{setup:{...(real.board.setup||{}),start:t,end:d(13)}},people:Object.fromEntries(P.map((name,i)=>['x'+i,{name,hue:i}])),
-  events:{a:{title:'Kayaks out from the jetty',date:t,time:'10:00',place:'Meet at the shed',by:'x3',going:y(3,4,5)},b:{title:'Backyard cricket',date:t,time:'16:00',by:'x1',going:y(1,3,5)},c:{title:'Beach day at Caves',date:d(1),time:'09:30',by:'x0',going:y(0,2,4)},g:{title:'Fish and chips',date:d(1),time:'18:00',place:'Lakeside park',by:'x1'},d:{title:'Board game night',date:d(2),time:'19:00',by:'x4'},e:{title:'Fishing off the bridge',date:d(4),time:'06:00',by:'x1'},f:{title:'Family photo',date:d(5),time:'17:30',place:'Front lawn',by:'x2'}},
+  events:{a:{title:'Kayaks out from the jetty',date:t,time:'10:00',place:'Meet at the shed',by:'x3'},b:{title:'Backyard cricket',date:t,time:'16:00',by:'x1'},c:{title:'Beach day at Caves',date:d(1),time:'09:30',by:'x0'},g:{title:'Fish and chips',date:d(1),time:'18:00',place:'Lakeside park',by:'x1'},d:{title:'Board game night',date:d(2),time:'19:00',by:'x4'},e:{title:'Fishing off the bridge',date:d(4),time:'06:00',by:'x1'},f:{title:'Family photo',date:d(5),time:'17:30',place:'Front lawn',by:'x2'}},
   meals:{[t+'-lunch']:{cooks:y(2),dish:'Ham rolls and salad',wash:y(5)},[t+'-dinner']:{cooks:y(1,3),dish:'Barbecue'},[d(1)+'-dinner']:{cooks:y(0),dish:'Tacos'},[d(2)+'-lunch']:{cooks:y(4)},[d(3)+'-dinner']:{cooks:y(6),dish:'Lasagne'}},
   notices:{a:{text:'Bins go out Tuesday night. Yellow lid this week.',pin:true,by:'x0',at:3},b:{text:'Whoever has the blue esky, can it come back to the shed please?',by:'x1',at:2},c:{text:'Spare towels are in the hall cupboard.',by:'x2',at:1}},
   pelican:{a:{text:'Whose turn is it to feed me?',by:'x2',at:Date.now()}},
@@ -466,7 +466,7 @@ function tick(){
 /* ---- phone ---- */
 const TABS={today:['Today','M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],live:['Live','M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7'],calendar:['Calendar','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],meals:['Meals','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4'],notices:['Notices','M5 4h14v12l-4 4H5zM15 20v-4h4M8 8h8M8 12h5'],shop:['Shopping','M3 4h2l2.5 11h10L20 7H6.2M9 19.5a.7.7 0 1 0 0 .1M16.500 19.5a.7.7 0 1 0 0 .1']};
 const slot=(k,m)=>{const x=meal(k,m);return`<button class="slot" data-a="meal" data-id="${k}-${m}"><small>${m==='lunch'?'Lunch':'Dinner'}</small>${who(x)}${x.dish?`<em>${E(x.dish)}</em>`:''}${on(x.wash).length?`<small>Washing up: ${E(words(x.wash))}</small>`:''}</button>`};
-const evRow=v=>`<div class="row"><span><b>${E(v.title)}</b><small>${[time(v.time),E(v.place),on(v.going).length?E(words(v.going))+(on(v.going).length>1?' are in':' is in'):''].filter(Boolean).join('. ')}</small></span><button class="edit" data-a="event" data-id="${E(v.id)}" aria-label="Edit ${E(v.title)}">Edit</button><button class="vote" data-a="going" data-id="${E(v.id)}" aria-pressed="${v.going?.[me]===true}">${v.going?.[me]===true?"I'm in":'Join'}</button></div>`;
+const evRow=v=>`<div class="row"><span><b>${E(v.title)}</b><small>${[time(v.time),E(v.place)].filter(Boolean).join('. ')}</small></span><button class="edit" data-a="event" data-id="${E(v.id)}" aria-label="Edit ${E(v.title)}">Edit</button></div>`;
 // Who's in: people from the list, plus names typed in for kids and friends who aren't on it.
 const guests=x=>Object.entries(x.guests||{}).filter(e=>e[1]?.n);
 const inNames=x=>[...on(x.ins).map(name),...guests(x).map(e=>e[1].n)];
@@ -587,7 +587,7 @@ async function submit(){
   const v=vals(),{kind}=form,F=FORMS[kind],isNew=!S[F.col][form.id],id=form.id||newId();
   if(kind==='setup'&&v.end<v.start){$('#f-end').setCustomValidity('The last day needs to be after the first day.');$('#f-end').reportValidity();$('#f-end').oninput=e=>e.target.setCustomValidity('');return}
   if(kind==='setup'&&v.link===location.origin+location.pathname)v.link='';
-  if(isNew&&F.add){v.by=me;v.at=Date.now()}if(isNew&&kind==='pelican')for(const x of list('pelican'))if(Date.now()-x.at>86400000)drop('pelican',x.id);if(isNew&&kind==='event')v.going={[me]:true};if(isNew&&(kind==='in'||v.whosin))v.ins={[me]:true};
+  if(isNew&&F.add){v.by=me;v.at=Date.now()}if(isNew&&kind==='pelican')for(const x of list('pelican'))if(Date.now()-x.at>86400000)drop('pelican',x.id);if(isNew&&(kind==='in'||v.whosin))v.ins={[me]:true};
   $('#ff .btn').disabled=true;
   if(kind==='reply'){if(await save('posts',id,{replies:{[newId()]:{text:v.say,by:me,at:Date.now()}}}))$('#dlg').close();else $('#ff .btn').disabled=false;return}
   if(isNew&&F.col==='posts')v.type=kind;
@@ -628,7 +628,6 @@ const ACT={
  setup:()=>open('setup','setup'),
  got:x=>need(()=>save('shop',x.id,S.shop[x.id].got?{got:false}:{got:true,gotBy:me,gotAt:Date.now()})),
  clearshop:async()=>{const old=bought().map(({id,...d})=>[id,d]);for(const[id]of old)if(!await drop('shop',id))return;toast(`Cleared ${old.length} ${old.length===1?'item':'items'}`,()=>old.forEach(([id,d])=>save('shop',id,d)))},
- going:x=>need(()=>save('events',x.id,{going:{[me]:S.events[x.id].going?.[me]!==true}})),
  close:()=>$('#dlg').close(),
  del:async()=>{const c=FORMS[form.kind].col,id=form.id,old=S[c][id];if(await drop(c,id)){const shot=old.type==='photo'&&pics[id];if(old.type==='photo'&&!example)db?.photo?.del(id).catch(()=>{});$('#dlg').close();toast('Deleted',async()=>{if(shot&&!await putPic(id,shot))return;save(c,id,JSON.parse(JSON.stringify(old)))})}},
  undo:()=>{undo?.();$('#toast').hidden=true}
@@ -699,7 +698,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='836e6fa7';
+const BUILD='8385d556';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
