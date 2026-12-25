@@ -21,6 +21,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,.clock{font-family:"Pa
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #spin{position:fixed;top:0;right:0;bottom:0;left:0;z-index:25;background:#0b3b4c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:14px;overflow:hidden;transition:background-color .5s;--w:min(94vw,58vh)}#spin[hidden]{display:none}#spin.won{background:var(--c)}
+#cast{display:none}#spin.cast>#disc,#spin.cast>#picked{display:none}#spin.cast>#cast{display:flex;flex-direction:column;width:100%;max-width:720px;height:100%;gap:12px}#cast h2{font-size:28px;color:#fff;margin:6px 0 0}#cast p{font-size:16px;margin:0}#cast .names{flex:1;min-height:0;overflow-y:auto;align-content:start;margin:0;padding:2px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}#cast .names button{min-height:50px;font-size:16px;line-height:1.1;padding:4px;border:2px solid transparent}#cast .names button[aria-pressed=false]{background:none;border-color:#ffffff4d;color:#ffffffa6;text-decoration:line-through}#cast .acts{display:flex;gap:10px;padding-bottom:env(safe-area-inset-bottom)}#cast .acts .btn{flex:1;background:#ffffff26;color:#fff}#cast .acts .btn.big1{flex:2;background:#ffc93c;color:#0c2a36}#cast .btn:disabled{opacity:.45}
 #disc{position:relative;width:var(--w);height:var(--w);flex:none}#disc>svg{display:block;width:100%;height:100%;will-change:transform;border-radius:50%;box-shadow:0 0 0 .8vmin #fff,0 1.5vmin 5vmin #0006}#disc text{font-weight:800;fill:#fff;font-family:Figtree,sans-serif}#disc::before{content:"";position:absolute;z-index:1;left:50%;top:-2.5vmin;margin-left:-3.2vmin;border:3.2vmin solid transparent;border-top:6.4vmin solid #ffc93c;border-bottom:0;filter:drop-shadow(0 .4vmin .4vmin #0007)}#disc::after{content:"";position:absolute;left:44%;top:44%;width:12%;height:12%;border-radius:50%;background:#fff}
 #picked{text-align:center;width:min(94vw,900px)}#picked p{font:400 clamp(34px,9vmin,120px)/1.05 "Paytone One",Figtree,sans-serif;min-height:1.05em;overflow-wrap:anywhere}#picked small{display:block;font-size:max(15px,2.2vmin);margin-top:.5em;min-height:1.3em}#picked .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2vh}#picked .btn{font-size:max(17px,2.4vmin);padding:.6em 1.2em;background:#ffffff26;color:#fff}#picked .btn.big1{background:#ffc93c;color:#0c2a36}#picked .btn:disabled{opacity:.45}#picked .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
 #spin.won #picked p{animation:landed .5s cubic-bezier(.2,1.6,.4,1)}@keyframes landed{from{transform:scale(.4)}}
@@ -207,7 +208,7 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 </div>
 <form id="gate" hidden><div><h2>Fennell Bay</h2><label for="gatecode">Enter the code to open the family board</label><input id="gatecode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60"><p id="gatesay" role="status">The code is on the TV, next to the QR code. You only need it once on this device.</p><button class="btn">Open the board</button></div></form>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
-<div id="spin" role="dialog" aria-label="Name spinner" hidden><div id="disc"></div><div id="picked"><p aria-live="polite"></p><small></small><div class="acts"></div></div></div>
+<div id="spin" role="dialog" aria-label="Name spinner" hidden><div id="cast"></div><div id="disc"></div><div id="picked"><p aria-live="polite"></p><small></small><div class="acts"></div></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 <div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
 
@@ -536,7 +537,7 @@ async function madeVoice(t,mouth){ // true once said, null if the browser wants 
   return playSound(wav,mouth);
 }
 /* ---- name spinner: fills the screen on the phone that opened it and on the TV, and both turn together ---- */
-const SPIN=7000,sp=()=>S.board.spin||{};let spinHere=false,wheel=[],wkey='',ang=0,spun=null,turning=false;
+const SPIN=7000,sp=()=>S.board.spin||{};let shown=false,cut=null,spinHere=false,wheel=[],wkey='',ang=0,spun=null,turning=false;
 const inIt=()=>list('people').filter(p=>sp().gone?.[p.id]!==true).sort((a,b)=>String(a.name).localeCompare(b.name)||(a.id<b.id?-1:1));
 const spinOn=()=>view==='tv'?sp().on===true&&Date.now()-(sp().at||0)<300000:spinHere; // the TV goes back to the board after 5 quiet minutes
 const face=a=>{$('#disc>svg').style.transform=`rotate(${ang=a}deg)`};
@@ -547,14 +548,19 @@ function drawWheel(){
 const wedge=(i,n)=>HUES[i===n-1&&i%HUES.length===0?5:i%HUES.length]; // the last one never matches the first
 function drawSpin(){
   const on=spinOn(),x=sp(),box=$('#spin');if(on&&box.hidden)spun=x.n||'';box.hidden=!on;if(!on){turning=drawSpin.was=false;return}
+  box.classList.toggle('cast',!!cut);if(cut){turning=false;box.classList.remove('won');return drawCast()}
   if(turning)return;
   if((x.n||'')!==spun){spun=x.n||'';const i=wheel.findIndex(p=>p.id===x.win);if(i>=0)return void turnTo(i,x)}
   drawWheel();const w=S.people[x.win],i=wheel.findIndex(p=>p.id===x.win),won=!!w&&i>=0,out=list('people').length-wheel.length;
   box.classList.toggle('won',won);if(won){box.style.setProperty('--c',wheel.length>1?wedge(i,wheel.length):HUES[1]);face(-(i+(x.off||.5))*360/wheel.length)}
   const fresh=drawSpin.was!==true;say1(won?w.name:wheel.length?'Who will it be?':"That's everyone",`${wheel.length} on the wheel${out?`, ${out} removed`:''}`,
-    (wheel.length?`<button class="btn big1" data-a="spingo">${won?'Spin again':'Spin'}</button>`:'')+(won?`<button class="btn" data-a="spincut">Remove ${E(w.name)}</button>`:'')+(out?'<button class="btn" data-a="spinall">Put everyone back</button>':'')+'<button class="btn" data-a="spinoff">Close</button>');
+    (wheel.length?`<button class="btn big1" data-a="spingo">${won?'Spin again':'Spin'}</button>`:'')+(won?`<button class="btn" data-a="spincut">Remove ${E(w.name)}</button>`:'')+(out?'<button class="btn" data-a="spinall">Put everyone back</button>':'')+(view==='phone'?'<button class="btn" data-a="cast">Change names</button>':'')+'<button class="btn" data-a="spinoff">Close</button>');
   if(fresh)$('#picked .btn')?.focus({preventScroll:true});drawSpin.was=true;
 }
+function drawCast(){
+  const l=list('people').sort((a,b)=>String(a.name).localeCompare(b.name)),n=l.filter(p=>!cut[p.id]).length,c=$('#cast'),y=c.querySelector('.names')?.scrollTop||0,k=c.contains(document.activeElement)?document.activeElement.dataset.id:'';
+  const h=`<h2>Who's on the wheel?</h2><p>Tap a name to take them off or put them back. ${n} on the wheel.</p><div class="names">${l.map(p=>`<button data-a="castone" data-id="${E(p.id)}" aria-pressed="${!cut[p.id]}" style="--c:${hue(p.id)}">${E(p.name)}</button>`).join('')}</div><div class="acts"><button class="btn" data-a="castall">${n?'Clear all':'Add all'}</button><button class="btn" data-a="spinoff">Close</button><button class="btn big1" data-a="castgo"${n?'':' disabled'}>Show on the TV</button></div>`;
+  if(drawCast.was===h&&c.firstChild)return;drawCast.was=h;c.innerHTML=h;c.querySelector('.names').scrollTop=y;if(k)c.querySelector(`[data-id="${CSS.escape(k)}"]`)?.focus({preventScroll:true})}
 function say1(t,sub,acts){const p=$('#picked p'),a=$('#picked .acts'),k=document.activeElement?.dataset?.a,had=a.contains(document.activeElement);if(p.textContent!==t)p.textContent=t;$('#picked small').textContent=sub;if(a.innerHTML!==acts){a.innerHTML=acts;if(had||view==='tv')(a.querySelector(`[data-a="${k}"]`)||a.querySelector('.btn'))?.focus({preventScroll:true})}}
 function turnTo(i,x){
   turning=true;const box=$('#spin'),n=wheel.length,g=360/n,from=ang%360,to=-(i+(x.off||.5))*g;let end=to;while(end<from+360*6)end+=360;
@@ -804,9 +810,12 @@ function show(v){view=v;if(v==='phone'&&!S.people[me]&&tab==='today'&&loaded)tab
 
 const ACT={
  tab:x=>go(x.id),who:()=>go('who'),iam:x=>keeper&&cull?cullName(x.id):iam(x.id),cull:()=>{cull=!cull;$('#nm')?.blur();draw()},tv:()=>show('tv'),phone:()=>show('phone'),
- spin:()=>{soundOn();spinHere=view==='phone';spun=sp().n||'';setSpin({on:true,win:null}).then(ok=>{if(ok)drawSpin()});drawSpin()},
+ cast:()=>{if(!turning){cut={};for(const p of list('people'))if(sp().gone?.[p.id]===true)cut[p.id]=true;drawSpin()}},castone:x=>{if(cut[x.id])delete cut[x.id];else cut[x.id]=true;drawSpin()},
+ castall:()=>{const l=list('people'),any=l.some(p=>!cut[p.id]);cut=any?Object.fromEntries(l.map(p=>[p.id,true])):{};drawSpin()},
+ castgo:async()=>{soundOn();const g=Object.fromEntries(list('people').map(p=>[p.id,cut[p.id]===true]));if(await setSpin({on:true,win:null,gone:g})){spun=sp().n||'';cut=null;shown=true;drawSpin()}},
+ spin:()=>{if(view==='phone'){spinHere=true;return ACT.cast()}soundOn();spun=sp().n||'';setSpin({on:true,win:null}).then(ok=>{if(ok)drawSpin()});drawSpin()},
  spingo:()=>{if(turning||!wheel.length)return;soundOn();$$('#picked .btn').forEach(b=>b.disabled=true);const R=crypto.getRandomValues(new Uint32Array(2)),w=wheel[Math.floor(R[0]/2**32*wheel.length)];setSpin({on:true,n:newId(),win:w.id,off:.15+.7*R[1]/2**32}).then(ok=>{if(!ok)$$('#picked .btn').forEach(b=>b.disabled=false)})},
- spincut:()=>{const w=sp().win;if(!w||turning)return;soundOn().then(pop);setSpin({gone:{[w]:true},win:null})},spinall:()=>setSpin({gone:null,win:null}),spinoff:()=>{spinHere=false;drawSpin();setSpin({on:false})},
+ spincut:()=>{const w=sp().win;if(!w||turning)return;soundOn().then(pop);setSpin({gone:{[w]:true},win:null})},spinall:()=>setSpin({gone:null,win:null}),spinoff:()=>{const prep=!!cut&&!shown;cut=null;spinHere=false;drawSpin();if(!prep)setSpin({on:false});shown=false},
  test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},voice:()=>{muted=!muted;mem.set('fb-mute',muted?'1':'0');showVoice();if(muted){lineup.length=0;missed=null;$('#say em').hidden=true;window.speechSynthesis?.cancel()}},testvoice:()=>{lineup.push({id:'',text:"G'day, I'm the pelican. Can you hear me?"});speakUp()},testsea:x=>{test.sea=+x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  photo:()=>need(()=>$('#pick').click()),ask:()=>need(()=>open('ask')),poll:()=>need(()=>open('poll')),
  post:x=>need(()=>{if(S.posts[x.id])open(S.posts[x.id].type,x.id)}),reply:x=>need(()=>open('reply',x.id)),askin:()=>need(()=>open('in')),addin:x=>need(()=>openIn(x.k,x.id)),imin:x=>need(()=>save(x.k,x.id,{ins:{[me]:S[x.k][x.id].ins?.[me]!==true}})),older:()=>{older+=20;draw()},
@@ -906,7 +915,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='6cae2fcb';
+const BUILD='145284fe';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
