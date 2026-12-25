@@ -106,7 +106,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #codeis{display:block;font:600 .84em/1.3 Figtree,sans-serif;margin-top:.35em}#codeis[hidden]{display:none}#codeis span{display:block;font-weight:800;font-size:1.15em}
 #tv .low{font-size:.8em;display:grid;grid-template-columns:27fr 41fr 32fr;min-height:0}
 #tv h2{font-size:2em;margin-bottom:.45em}
-#left{margin:1.6em 0 1.8em 3.75em;display:flex;flex-direction:column;gap:.9em;min-height:0;min-width:0}#tday{flex:1;min-height:0;background:#fff;color:#0c2a36;border-radius:.6em;padding:1.3em 1.6em;overflow:hidden;--red:#c2203c}
+#left{margin:2.4em 0 1.8em 3.75em;display:flex;flex-direction:column;gap:.9em;min-height:0;min-width:0}#tday{flex:1;min-height:0;background:#fff;color:#0c2a36;border-radius:.6em;padding:1.3em 1.6em;overflow:hidden;--red:#c2203c}
 #tday .meals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em;border-bottom:.12em solid #cfe0e4;padding-bottom:.8em}
 #tday small,#tday .dish{display:block;font-size:1.25em}#tday .meals small,#tday .dish{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tday small{color:#4b6671;font-weight:600}#tday .who{font-size:1.5em;line-height:1.3}
 #tday ul{margin-top:.9em}#tday li{font-size:1.4em;line-height:1.25;padding:.5em .75em;margin-top:.45em;overflow-wrap:anywhere;background:#e3f2f4;border-radius:.4em}#tday li.plain{background:none;padding-inline:0}#tday .cook{font-weight:800}
@@ -562,6 +562,11 @@ $('#dlg').addEventListener('close',hush);
 function pressed(){audio?.resume?.().catch(()=>{});if(missed&&!muted){const x=missed;missed=null;$('#say em').hidden=true;if(chat().some(m=>m.id===x.id)){lineup.unshift(x);setTimeout(speakUp,150)}}}
 for(const e of['click','keydown'])addEventListener(e,pressed);
 function showVoice(){$('#tools [data-a=voice]').textContent='Pelican voice: '+(muted?'off':'on')}showVoice();
+function clearTides(){ // screens draw text at slightly different sizes, so measure: the Today card always starts below the tide boxes
+  const l=$('#left');if(view!=='tv'||!matchMedia('(min-width:900px) and (orientation:landscape)').matches){l.style.marginTop='';return}
+  l.style.marginTop='';const gap=innerHeight*.018,over=$('#tv .when').getBoundingClientRect().bottom+gap-l.getBoundingClientRect().top;if(over>0)l.style.marginTop=parseFloat(getComputedStyle(l).marginTop)+over+'px';
+}
+addEventListener('resize',clearTides);document.fonts?.ready.then(clearTides);document.fonts?.addEventListener?.('loadingdone',clearTides);
 let qrFor=null;
 function link(){const s=setup().link;if(/^https:\/\//.test(s||''))return s;if(location.protocol==='https:')return location.origin+location.pathname;return PAGE_URL}
 function drawQR(){
@@ -585,7 +590,7 @@ nye();setInterval(nye,1000);
 function tick(){
   const d=new Date();if(test)d.setHours(0,test.m);const m=d.getHours()*60+d.getMinutes();
   $('#clock').textContent=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}).toLowerCase();$('#date').textContent=nice(today());
-  const w=tides();if(w!==tideWas){tideWas=w;$('#tide').innerHTML=w}
+  const w=tides();if(w!==tideWas){tideWas=w;$('#tide').innerHTML=w}clearTides();
   document.body.dataset.phase=m<300||m>=1245?'night':m<400?'dawn':m<1130?'day':'dusk';
 }
 
@@ -629,7 +634,7 @@ function drawPhone(){
   }else if(!loaded&&!example)h='<p class="empty">Opening the board…</p>';
   else if(tab==='today'){
     const e=evs(t),n=notes().filter(x=>x.pin);
-    h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}</div>`:''}${tides()?`<div class="fc">${tides()}<p class="credit">Tides within the lake, from <a href="https://tides.willyweather.com.au/nsw/hunter/lake-macquarie--within-the-lake.html" target="_blank" rel="noopener">WillyWeather</a></p></div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="${x.voice?'clip':'pelican'}" data-id="${E(x.id)}">${x.voice?'Play':'Edit'}</button></div>`).join('')||'<p class="empty">Write or record something and the pelican says it on the TV.</p>'}<div class="acts"><button class="btn" data-a="pelican">Make the pelican talk</button>${canRec()?'<button class="btn" data-a="record"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Record your voice</button>':''}</div>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
+    h=`<h2>${nice(t,{weekday:'long',day:'numeric',month:'short'})}</h2>${sky?`<div class="fc">${sky.html}${sky.uvBy?'<p class="credit">UV observations courtesy of ARPANSA</p>':''}</div>`:''}${tides()?`<div class="fc">${tides()}<p class="credit">Tides within the lake, from <a href="https://tides.willyweather.com.au/nsw/hunter/lake-macquarie--within-the-lake.html" target="_blank" rel="noopener">WillyWeather</a></p></div>`:''}<div class="two">${slot(t,'lunch')}${slot(t,'dinner')}</div><h2 class="hdp">Plans</h2>${e.map(evRow).join('')||'<p class="empty">Nothing planned for today yet.</p>'}<button class="btn" data-a="event" data-date="${t}">Add a plan</button><h2>Pelican</h2>${chat().map(x=>`<div class="row"><span><b>${E(x.text)}</b><small>${E(name(x.by))}</small></span><button class="edit" data-a="${x.voice?'clip':'pelican'}" data-id="${E(x.id)}">${x.voice?'Play':'Edit'}</button></div>`).join('')||'<p class="empty">Write or record something and the pelican says it on the TV.</p>'}<div class="acts"><button class="btn" data-a="pelican">Make the pelican talk</button>${canRec()?'<button class="btn" data-a="record"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:7px"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Record your voice</button>':''}</div>${n.length?'<h2>Pinned notices</h2>'+n.map(paper).join(''):''}
     <div class="more"><button class="btn alt" data-a="tv">Show TV board</button><button class="btn alt" data-a="setup">Setup</button>${example?'':'<button class="btn alt" data-a="example">See it with example data</button>'}</div>${sky?`<p class="empty" style="margin-top:20px">Fennell Bay weather from <a href="${sky.url}" style="color:inherit">${sky.by}</a>, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>.</p>`:''}`;
   }else if(tab==='calendar'||tab==='meals'){
     const all=days(),past=all.some(k=>k<t),show=all.filter(k=>earlier||k>=t),extra=tab==='calendar'?[...new Set(list('events').map(e=>e.date))].filter(k=>isDay(k)&&!all.includes(k)&&(earlier||k>=t)):[];
@@ -784,24 +789,24 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='tv')sh
 const LAT=-32.992,LON=151.6;let skyAt=0;
 const get=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const q=await fetch(u,{signal:c.signal});if(!q.ok)throw q.status;return await q.json()}finally{clearTimeout(t)}};
 async function openMeteo(){
-  const j=await get(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m&hourly=uv_index,precipitation_probability&daily=temperature_2m_max,precipitation_probability_max&forecast_days=2&timezone=Australia%2FSydney`),c=j.current,w=c.weather_code,D=j.daily||{},hr=(j.hourly?.time||[]).indexOf(String(c.time).slice(0,13)+':00'),left=hr<0?[]:(j.hourly.precipitation_probability||[]).slice(hr,24).filter(Number.isFinite); // chance of rain for what is left of today // precipitation covers 15 minutes
-  return{temp:c.temperature_2m,cloud:w===45||w===48?100:c.cloud_cover,rain:(w>50&&w<68)||(w>79&&w<83)||w>94||c.precipitation>=.1,heavy:[63,65,81,82,96,99].includes(w)||c.precipitation>=.4,storm:w>94,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,uv:j.hourly?.uv_index?.[hr],days:[{rain:left.length?Math.max(...left)+'% rain':''},{max:D.temperature_2m_max?.[1],rain:D.precipitation_probability_max?.[1]==null?'':D.precipitation_probability_max[1]+'% rain'}],by:'Open-Meteo',url:'https://open-meteo.com/'};
+  const j=await get(`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,uv_index&hourly=uv_index,precipitation_probability&daily=temperature_2m_max,precipitation_probability_max&forecast_days=2&timezone=Australia%2FSydney`),c=j.current,w=c.weather_code,D=j.daily||{},hr=(j.hourly?.time||[]).indexOf(String(c.time).slice(0,13)+':00'),left=hr<0?[]:(j.hourly.precipitation_probability||[]).slice(hr,24).filter(Number.isFinite); // chance of rain for what is left of today // precipitation covers 15 minutes
+  return{temp:c.temperature_2m,cloud:w===45||w===48?100:c.cloud_cover,rain:(w>50&&w<68)||(w>79&&w<83)||w>94||c.precipitation>=.1,heavy:[63,65,81,82,96,99].includes(w)||c.precipitation>=.4,storm:w>94,wind:c.wind_speed_10m,gust:c.wind_gusts_10m,uv:c.uv_index??j.hourly?.uv_index?.[hr],days:[{rain:left.length?Math.max(...left)+'% rain':''},{max:D.temperature_2m_max?.[1],rain:D.precipitation_probability_max?.[1]==null?'':D.precipitation_probability_max[1]+'% rain'}],by:'Open-Meteo',url:'https://open-meteo.com/'};
 }
 async function metNo(){
   const t=(await get(`https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=${LAT}&lon=${LON}`)).properties.timeseries,x=t.filter(e=>new Date(e.time)<=new Date()).at(-1)||t[0],i=x.data.instant.details,n=x.data.next_1_hours||{},k=n.summary?.symbol_code||'',mm=n.details?.precipitation_amount||0;
   const days=[0,1].map(d=>{const k=add(today(),d),l=t.filter(e=>key(new Date(e.time))===k);if(!l.length)return{};const mmDay=l.reduce((a,e)=>a+(e.data.next_1_hours?.details?.precipitation_amount||0),0),top=f=>Math.max(...l.map(e=>e.data.instant.details[f]??-1));
     return{max:top('air_temperature'),rain:mmDay>=10?'heavy rain':mmDay>=1?'rain':mmDay>=.2?'light rain':'dry'}});
-  return{temp:i.air_temperature,cloud:/fog/.test(k)?100:i.cloud_area_fraction,rain:/rain|sleet|thunder/.test(k),heavy:/heavy/.test(k)||mm>=1.5,storm:/thunder/.test(k),wind:i.wind_speed*3.6,gust:0,uv:i.ultraviolet_index_clear_sky,days,by:'MET Norway',url:'https://www.met.no/en'};
+  return{temp:i.air_temperature,cloud:/fog/.test(k)?100:i.cloud_area_fraction,rain:/rain|sleet|thunder/.test(k),heavy:/heavy/.test(k)||mm>=1.5,storm:/thunder/.test(k),wind:i.wind_speed*3.6,gust:0,uv:i.ultraviolet_index_clear_sky,uvTop:true,days,by:'MET Norway',url:'https://www.met.no/en'};
 }
 function outlook(w){ // big temperature now, rest of today's rain and the UV beside it, tomorrow beneath
   const num=Number.isFinite,[a={},b={}]=w.days||[],deg=x=>Math.round(x)+'°';
-  return`<div class="wxs"><div class="wxb"><div class="nowrow">${num(w.temp)?`<b>${deg(w.temp)}</b>`:''}<div>${a.rain?`<span>${E(a.rain)}</span>`:''}${num(w.uv)?`<span>UV ${Math.round(w.uv)}</span>`:''}</div></div></div>${num(b.max)?`<div class="wxb"><p>Tomorrow</p><div class="small"><b>${deg(b.max)}</b>${b.rain?`<span>${E(b.rain)}</span>`:''}</div></div>`:''}</div>`;
+  return`<div class="wxs"><div class="wxb"><div class="nowrow">${num(w.temp)?`<b>${deg(w.temp)}</b>`:''}<div>${a.rain?`<span>${E(a.rain)}</span>`:''}${num(w.uv)?`<span>UV ${w.uvTop&&w.uv>=1?'up to ':''}${Math.round(w.uv)}</span>`:''}</div></div></div>${num(b.max)?`<div class="wxb"><p>Tomorrow</p><div class="small"><b>${deg(b.max)}</b>${b.rain?`<span>${E(b.rain)}</span>`:''}</div></div>`:''}</div>`;
 }
 function paintSky(w){
   const sea=w.sea??(w.storm||w.wind>=40||w.gust>=55?3:w.wind>=25?2:w.wind>=12?1:0); // km/h
   const windy=w.wind>=40||w.gust>=55,grey=w.rain||w.cloud>=70,some=!grey&&w.cloud>=25;
   for(const[c,on]of Object.entries({'sky-grey':grey,'sky-some':some,wet:w.rain,pouring:w.rain&&w.heavy,windy,storm:w.storm,chop1:sea===1,chop2:sea===2,chop3:sea===3}))document.body.classList.toggle(c,!!on);
-  sky={...w,html:outlook(w)};$('#now').innerHTML=sky.html;$('#now').hidden=false;if(view==='phone'&&tab==='today')draw();
+  sky={...w,html:outlook(w)};$('#now').innerHTML=sky.html;$('#now').hidden=false;clearTides();if(view==='phone'&&tab==='today')draw();
 }
 const pretend=k=>({temp:21,cloud:/grey|cloudy|rain|storm/.test(k)?100:/some/.test(k)?45:0,rain:/rain|storm/.test(k),heavy:/heavy|storm/.test(k),storm:/storm/.test(k),wind:/wind|storm/.test(k)?70:5,gust:0,uv:6.2,days:[{max:27,rain:'40% rain'},{max:22,rain:'80% rain'}],by:'a preview',url:'https://open-meteo.com/'});
 /* ---- test mode: try any time and weather on this screen only. It ends by itself after 10 minutes ---- */
@@ -816,17 +821,25 @@ function showTest(){
 function startTest(){if(test)return endTest();const d=new Date(),c=document.body.classList;test={m:d.getHours()*60+d.getMinutes(),k:c.contains('storm')?'storm':c.contains('pouring')?'heavy-rain':c.contains('wet')?'rain':c.contains('sky-grey')?'cloudy':c.contains('sky-some')?'some':'clear',wind:c.contains('windy'),sea:c.contains('chop3')?3:c.contains('chop2')?2:c.contains('chop1')?1:0,was:sky};showTest()}
 function endTest(){if(!test)return;const was=test.was;test=null;showTest();tick();if(was){const g=was.got;paintSky(was);sky.got=g}else{for(const c of['sky-grey','sky-some','wet','pouring','windy','storm','chop1','chop2','chop3'])document.body.classList.remove(c);$('#now').hidden=true;sky=null}skyAt=0;weather()}
 $('#test').addEventListener('input',e=>{if(test){test.m=+e.target.value;showTest()}});
+let uvWas=null; // the last cloud-aware UV, reused for an hour if only the clear-sky figure is on offer
+async function liveUV(){ // measured at Newcastle every minute by ARPANSA, the national radiation agency. Null if it can't be read, or is old
+  const a=new AbortController(),t=setTimeout(()=>a.abort(),12000);
+  try{const x=await(await fetch('https://uvdata.arpansa.gov.au/xml/uvvalues.xml',{signal:a.signal,cache:'no-store'})).text(),p=(x.match(/<location id="Newcastle">([\s\S]*?)<\/location>/i)||[])[1]||'',g=n=>(p.match(new RegExp('<'+n+'>([^<]*)<'))||[])[1]?.trim(),v=parseFloat(g('index')),d=(g('utcdatetime')||'').match(/(\d{4})\D(\d\d)\D(\d\d)\D+(\d\d):(\d\d)/);
+    if(!(v>=0&&v<25)||!/^ok$/i.test(g('status')||'')||!d||Math.abs(Date.now()-Date.UTC(+d[1],d[2]-1,+d[3],+d[4],+d[5]))>1800000)return null;return v}catch{return null}finally{clearTimeout(t)}
+}
 async function weather(){
   if(test)return;
   if(document.hidden||Date.now()-skyAt<540000)return;skyAt=Date.now();
   const demo=new URLSearchParams(location.search).get('weather');if(demo)return paintSky(pretend(demo)); // ?weather=rain-wind shows any mix
   let w;try{w=await openMeteo();if(!w.heavy&&(w.rain||w.cloud>=70)){const m=await metNo().catch(()=>0);if(m.heavy)w.rain=w.heavy=true}}catch{try{w=await metNo()}catch{if(test){skyAt=0;return}if(sky&&Date.now()-sky.got>7200000){document.body.className='';$('#now').hidden=true;sky=null}return}}
   if(test){skyAt=0;return}
-  paintSky(w);sky.got=Date.now();
+  const now=Date.now();if(w.uvTop){skyAt=now-360000;if(uvWas&&now-uvWas.at<3600000){w.uv=uvWas.v;w.uvTop=false}}else if(Number.isFinite(w.uv))uvWas={v:w.uv,at:now}
+  paintSky(w);sky.got=now;
+  const v=await liveUV();if(v!==null){uvWas={v,at:Date.now()};if(!test){w.uv=v;w.uvTop=false;w.uvBy=true;paintSky(w);sky.got=now}}
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='b8bc0c12';
+const BUILD='2953b685';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
