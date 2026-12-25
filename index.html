@@ -22,7 +22,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #spin{position:fixed;top:0;right:0;bottom:0;left:0;z-index:25;background:#0b3b4c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:14px;overflow:hidden;transition:background-color .5s;--w:min(94vw,58vh)}#spin[hidden]{display:none}#spin.won{background:var(--c)}
 #onair,#air{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;color:#fff}#onair{z-index:20}#air{z-index:26;display:flex;flex-direction:column}#onair[hidden],#air[hidden]{display:none}#onair video{width:100%;height:100%;object-fit:contain;display:block}#onair p{position:absolute;left:2vw;top:2vw;margin:0;padding:.35em .7em;border-radius:8px;background:#b3261e;font-weight:700;font-size:max(18px,1.6vw)}
-#air video{flex:1;min-height:0;width:100%;object-fit:contain}#air p{margin:0;padding:12px 16px;font-size:18px;font-weight:700;text-align:center;background:#0c2a36}#air p.on{background:#b3261e}#air .acts{display:flex;gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#0c2a36;margin:0}#air .acts .btn{flex:1;background:#ffffff26;color:#fff;padding:10px 6px}#air .acts .btn.big1{background:#fff;color:#b3261e}
+#onair{overflow:hidden}#onair video{transition:transform .25s ease-out}#air .lens{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}#air video{width:100%;height:100%;object-fit:contain;display:block}#air .zoom{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}#air .zoom>*{pointer-events:auto;min-width:52px;min-height:52px;border-radius:26px;background:#000a;color:#fff;font-size:26px;font-weight:700;border:0}#air .zoom output{pointer-events:none;font-size:18px;display:grid;place-items:center;padding:0 10px}#air p{margin:0;padding:12px 16px;font-size:18px;font-weight:700;text-align:center;background:#0c2a36}#air p.on{background:#b3261e}#air .acts{display:flex;gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#0c2a36;margin:0}#air .acts .btn{flex:1;background:#ffffff26;color:#fff;padding:10px 6px}#air .acts .btn.big1{background:#fff;color:#b3261e}
 #cast{display:none}#spin.cast>#disc,#spin.cast>#picked{display:none}#spin.cast>#cast{display:flex;flex-direction:column;width:100%;max-width:720px;height:100%;gap:12px}#cast h2{font-size:28px;color:#fff;margin:6px 0 0}#cast p{font-size:16px;margin:0}#cast .names{flex:1;min-height:0;overflow-y:auto;align-content:start;margin:0;padding:2px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}#cast .names button{min-height:50px;font-size:16px;line-height:1.1;padding:4px;border:2px solid transparent}#cast .names button[aria-pressed=false]{background:none;border-color:#ffffff4d;color:#ffffffa6;text-decoration:line-through}#cast .acts{display:flex;gap:10px;padding-bottom:env(safe-area-inset-bottom)}#cast .acts .btn{flex:1;background:#ffffff26;color:#fff}#cast .acts .btn.big1{flex:2;background:#ffc93c;color:#0c2a36}#cast .btn:disabled{opacity:.45}
 #disc{position:relative;width:var(--w);height:var(--w);flex:none}#disc>svg{display:block;width:100%;height:100%;will-change:transform;border-radius:50%;box-shadow:0 0 0 .8vmin #fff,0 1.5vmin 5vmin #0006}#disc text{font-weight:800;fill:#fff;font-family:Figtree,sans-serif}#disc::before{content:"";position:absolute;z-index:1;left:50%;top:-2.5vmin;margin-left:-3.2vmin;border:3.2vmin solid transparent;border-top:6.4vmin solid #ffc93c;border-bottom:0;filter:drop-shadow(0 .4vmin .4vmin #0007)}#disc::after{content:"";position:absolute;left:44%;top:44%;width:12%;height:12%;border-radius:50%;background:#fff}
 #picked{text-align:center;width:min(94vw,900px)}#picked p{font:400 clamp(34px,9vmin,120px)/1.05 "Paytone One",Figtree,sans-serif;min-height:1.05em;overflow-wrap:anywhere}#picked small{display:block;font-size:max(15px,2.2vmin);margin-top:.5em;min-height:1.3em}#picked .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2vh}#picked .btn{font-size:max(17px,2.4vmin);padding:.6em 1.2em;background:#ffffff26;color:#fff}#picked .btn.big1{background:#ffc93c;color:#0c2a36}#picked .btn:disabled{opacity:.45}#picked .btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
@@ -214,7 +214,7 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 </div>
 <form id="gate" hidden><div><h2>Fennell Bay</h2><label for="gatecode">Enter the code to open the family board</label><input id="gatecode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60"><p id="gatesay" role="status">The code is on the TV, next to the QR code. You only need it once on this device.</p><button class="btn">Open the board</button></div></form>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
-<div id="onair" hidden><video playsinline autoplay></video><p></p></div><div id="air" role="dialog" aria-label="Your live stream" hidden><video playsinline autoplay muted></video><p role="status"></p><div class="acts"></div></div>
+<div id="onair" hidden><video playsinline autoplay></video><p></p></div><div id="air" role="dialog" aria-label="Your live stream" hidden><div class="lens"><video playsinline autoplay muted></video><div class="zoom"><button data-a="zoomout" aria-label="Zoom out">−</button><output>1×</output><button data-a="zoomin" aria-label="Zoom in">+</button></div></div><p role="status"></p><div class="acts"></div></div>
 <div id="spin" role="dialog" aria-label="Name spinner" hidden><div id="cast"></div><div id="disc"></div><div id="picked"><p aria-live="polite"></p><small></small><div class="acts"></div></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 <input type="file" id="tune" accept="audio/*,.mp3,.m4a,.wav,.aac" hidden>
@@ -566,13 +566,13 @@ function relay(){if(!loaded||example)return;if(air)serve();if(view==='tv')watch(
 const lens=(face,mic)=>navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}},audio:mic});
 async function goLive(kind){
   if(air||halted())return;const s=stream();if(s.on&&s.by!==me&&fresh90())return toast(`${name(s.by)} is live right now`);
-  const a=air={id:newId(),kind,face:'environment',sound:kind==='screen',peers:{},t0:Date.now()};
+  const a=air={id:newId(),kind,face:'environment',sound:kind==='screen',peers:{},t0:Date.now(),z:1,x:.5,y:.5};
   try{a.media=kind==='screen'?await navigator.mediaDevices.getDisplayMedia({video:{width:{max:1920},height:{max:1080},frameRate:{ideal:30}},audio:true}):await lens(a.face,true).catch(e=>{if(e.name==='NotAllowedError')throw e;return lens(a.face,false)})}
   catch(e){air=null;return toast(kind==='screen'?'Nothing was shared.':'Allow the camera for this site, then try again.')}
   a.media.getAudioTracks().forEach(t=>t.enabled=a.sound); // the microphone starts off: a phone near the TV would howl
-  const v=a.media.getVideoTracks()[0];v.onended=()=>{if(air===a&&!a.flipping)stopLive()};$('#air video').srcObject=a.media;$('#air').hidden=false;camBar();
+  const v=a.media.getVideoTracks()[0];v.onended=()=>{if(air===a&&!a.flipping)stopLive()};$('#air video').srcObject=a.media;$('#air').hidden=false;camBar();fitLens(a);
   try{a.lock=await navigator.wakeLock?.request('screen')}catch{}
-  if(!await save('board','stream',{id:a.id,by:me,kind,on:true,boss:keeper,at:Date.now()}))return endAir();
+  if(!await save('board','stream',{id:a.id,by:me,kind,on:true,boss:keeper,at:Date.now(),z:1,x:.5,y:.5}))return endAir();
   if(air!==a)return;a.sent=true;a.beat=setInterval(()=>save('board','stream',{at:Date.now()}),25000);a.look=setInterval(camBar,3000);
 }
 function camBar(){
@@ -593,14 +593,28 @@ async function answer(a,k,v){
 }
 async function flip(){const a=air;if(!a||a.flipping)return;a.flipping=true;const old=a.media.getVideoTracks()[0],to=a.face==='user'?'environment':'user';old.stop(); // iPhones only open one camera at a time
   try{const m=await navigator.mediaDevices.getUserMedia({video:{facingMode:to,width:{ideal:1280},height:{ideal:720}}}).catch(()=>{toast("That camera wouldn't open.");return lens(a.face,false)}),t=m.getVideoTracks()[0];if(air!==a)return t.stop();
-    if(t.getSettings().facingMode!==a.face)a.face=to;a.media.removeTrack(old);a.media.addTrack(t);t.onended=old.onended;$('#air video').srcObject=a.media;for(const p of Object.values(a.peers))p.getSenders().find(x=>x.track?.kind==='video')?.replaceTrack(t).catch(()=>{})}
+    if(t.getSettings().facingMode!==a.face)a.face=to;a.media.removeTrack(old);a.media.addTrack(t);t.onended=old.onended;$('#air video').srcObject=a.media;a.z=1;a.x=a.y=.5;fitLens(a);tellZoom(a);for(const p of Object.values(a.peers))p.getSenders().find(x=>x.track?.kind==='video')?.replaceTrack(t).catch(()=>{})}
   catch{if(air===a)stopLive()}finally{a.flipping=false}}
+/* zoom: the camera's own zoom where the phone allows it, which stays sharp. Otherwise the phone and the TV both enlarge the picture, and it can be dragged around */
+function fitLens(a){const c=a.kind==='camera'&&a.media.getVideoTracks()[0]?.getCapabilities?.().zoom;a.lens=c&&c.max>c.min?{min:c.min,max:Math.min(c.max,10)}:null;frameUp($('#air video'),a.lens?{}:a);$('#air output').textContent='1×'}
+function frameUp(v,o){ // enlarge about a point of the picture itself, so it matches on screens of any shape
+  const z=o.z||1,W=v.clientWidth,H=v.clientHeight,k=Math.min(W/(v.videoWidth||W),H/(v.videoHeight||H)),w=(v.videoWidth||W)*k,h=(v.videoHeight||H)*k,lim=(c,s,box)=>{const m=Math.max(0,.5-box/(2*s*z));return Math.min(.5+m,Math.max(.5-m,c??.5))},x=lim(o.x,w,W),y=lim(o.y,h,H);
+  v.style.transform=z===1?'':`translate(${((.5-x)*w*z).toFixed(1)}px,${((.5-y)*h*z).toFixed(1)}px) scale(${z})`;return{x,y,w,h}}
+function setZoom(z,dx=0,dy=0){
+  const a=air;if(!a?.media)return;const L=a.lens;a.z=Math.round(Math.min(L?L.max:6,Math.max(L?Math.min(1,L.min):1,z))*100)/100;$('#air output').textContent=(Math.round(a.z*10)/10)+'×';
+  if(L){if(!a.zooming){a.zooming=true;const go=()=>{const t=a.media.getVideoTracks()[0],w=a.z;t.applyConstraints({advanced:[{zoom:w}]}).then(()=>{if(air===a&&a.z!==w)go();else a.zooming=false},()=>{a.zooming=false;a.lens=null;setZoom(a.z)})};go()}return}
+  const v=$('#air video'),g=frameUp(v,a);a.x=g.x-dx/(g.w*a.z);a.y=g.y-dy/(g.h*a.z);const f=frameUp(v,a);a.x=f.x;a.y=f.y;tellZoom(a)}
+function tellZoom(a){if(a.telling)return;a.telling=setTimeout(()=>{a.telling=0;if(air===a&&a.sent)save('board','stream',{z:a.z,x:+a.x.toFixed(3),y:+a.y.toFixed(3)})},200)}
+{const L=$('#air .lens'),P=new Map;let gap=0;const far=()=>{const[a,b]=[...P.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+L.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;L.setPointerCapture?.(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2)gap=far()});
+L.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p||!air)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(P.size===2){const g=far();if(gap>0)setZoom(air.z*g/gap);gap=g}else if(P.size===1&&!air.lens&&air.z>1)setZoom(air.z,dx,dy)});
+for(const n of['pointerup','pointercancel'])L.addEventListener(n,e=>{P.delete(e.pointerId);gap=P.size===2?far():0})}
 function endAir(){const a=air;if(!a)return;air=null;clearInterval(a.beat);clearInterval(a.look);Object.values(a.peers).forEach(p=>p.close());a.media?.getTracks().forEach(t=>{t.onended=null;t.stop()});a.lock?.release?.().catch(()=>{});$('#air video').srcObject=null;$('#air').hidden=true}
 function stopLive(){const a=air;endAir();if(a&&stream().id===a.id)save('board','stream',{on:false});for(const[k,v]of Object.entries(S.board))if(/^[va]_/.test(k)&&(v.s===a?.id||stream().id!==v.s))drop('board',k)}
 /* the TV */
 function watch(){
   const s=stream(),a=adm(),want=s.on===true&&!!s.id&&!a.tv&&!(a.phones&&!s.boss)&&(rx?.up||fresh90());
-  if(rx&&(!want||rx.s!==s.id))closeRx();if(rx){$('#onair video').muted=!!(a.quiet&&!s.boss)||rx.hush;const n=S.board['a_'+rx.id];if(n&&n.s===rx.s&&!rx.got){rx.got=true;rx.pc.setRemoteDescription({type:'answer',sdp:n.answer}).catch(()=>again(rx))}}
+  if(rx&&(!want||rx.s!==s.id))closeRx();if(rx){if(rx.up)frameUp($('#onair video'),s);$('#onair video').muted=!!(a.quiet&&!s.boss)||rx.hush;const n=S.board['a_'+rx.id];if(n&&n.s===rx.s&&!rx.got){rx.got=true;rx.pc.setRemoteDescription({type:'answer',sdp:n.answer}).catch(()=>again(rx))}}
   else if(want&&canLive()&&!document.hidden&&(tries[s.id]||0)<4)openRx(s);
 }
 async function openRx(s){
@@ -610,7 +624,7 @@ async function openRx(s){
   try{const c=RTCRtpReceiver.getCapabilities('video').codecs;cam.setCodecPreferences([...c.filter(x=>/h264/i.test(x.mimeType)),...c.filter(x=>!/h264/i.test(x.mimeType))])}catch{} // the kind a Fire Stick has a chip for goes first
   pc.ontrack=e=>{if(rx!==w)return;w.media=w.media||new MediaStream;w.media.addTrack(e.track);v.srcObject=w.media};
   pc.onconnectionstatechange=()=>{if(rx!==w)return;const c=pc.connectionState;clearTimeout(w.lost);
-    if(c==='connected'){clearTimeout(w.timer);w.up=true;$('#onair p').textContent=`${name(stream().by)} is live`;$('#onair').hidden=false;v.play().catch(()=>{if(rx!==w)return;w.hush=v.muted=true;v.play().catch(()=>{});$('#onair p').textContent+='. Press any button for sound'})}
+    if(c==='connected'){clearTimeout(w.timer);w.up=true;$('#onair p').textContent=`${name(stream().by)} is live`;$('#onair').hidden=false;frameUp(v,stream());v.play().catch(()=>{if(rx!==w)return;w.hush=v.muted=true;v.play().catch(()=>{});$('#onair p').textContent+='. Press any button for sound'})}
     else if(c==='failed')again(w);else if(c==='disconnected')w.lost=setTimeout(()=>again(w),8000)};
   try{await pc.setLocalDescription(await pc.createOffer());await iced(pc);if(rx===w)await save('board','v_'+w.id,{s:w.s,offer:pc.localDescription.sdp})}catch{again(w)}
 }
@@ -923,7 +937,7 @@ const ACT={
  admin:askCode,admphones:()=>{const on=!adm().phones;order({phones:on},on?'Phones are paused':'Phones are back on')},
  admtv:()=>{const on=!adm().tv,t=$('#tvmsg').value.trim();$('#tvmsg').blur();order(on?{tv:true,tvmsg:t}:{tv:false},on?'The TV is paused':'The TV is back on')},admmsg:()=>{const t=$('#tvmsg').value.trim();$('#tvmsg').blur();order({tvmsg:t},'Message updated')},
  admtune:()=>$('#tune').click(),admhush:()=>order({hush:Date.now()},'Stopped'),admquiet:()=>order({quiet:!adm().quiet}),live:()=>need(()=>{if(!canShare())return goLive('camera');form={kind:'live',id:null,preset:{}};$('#dlg').innerHTML='<form id="ff"><h2 id="dt">Stream live to the TV</h2><div class="acts"><button type="button" class="btn" data-a="airscreen">Share my screen</button><button type="button" class="btn" data-a="aircam">Use my camera</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>';$('#dlg').showModal()}),
- airscreen:()=>{$('#dlg').close();goLive('screen')},aircam:()=>{$('#dlg').close();goLive('camera')},airstop:stopLive,airflip:flip,airmic:()=>{if(!air)return;air.sound=!air.sound;air.media.getAudioTracks().forEach(t=>t.enabled=air.sound);camBar()},
+ airscreen:()=>{$('#dlg').close();goLive('screen')},aircam:()=>{$('#dlg').close();goLive('camera')},airstop:stopLive,zoomin:()=>air&&setZoom(air.z*1.3),zoomout:()=>air&&setZoom(air.z/1.3),airflip:flip,airmic:()=>{if(!air)return;air.sound=!air.sound;air.media.getAudioTracks().forEach(t=>t.enabled=air.sound);camBar()},
  admair:()=>save('board','stream',{on:false}).then(ok=>ok&&toast('The live stream is off')),
  admwheel:()=>setSpin({on:false}).then(ok=>ok&&toast('The spinner is off the TV')),admload:()=>order({reload:Date.now()},'The TV is refreshing'),
  admnames:()=>{go('who');cull=true;draw()},admout:()=>{keeper=cull=false;try{localStorage.removeItem('fb-own')}catch{}go('today');toast('Logged out of admin')},
@@ -1038,7 +1052,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='52fa03a8';
+const BUILD='e5d09816';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
