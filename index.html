@@ -271,7 +271,8 @@ const hue=id=>HUES[(S.people[id]?.hue|0)%HUES.length];
 const tags=m=>on(m).map(id=>`<span class="tag" style="--c:${hue(id)}">${E(name(id))}</span>`).join('');
 const words=m=>{const n=on(m).map(name);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n.at(-1)};
 const evs=k=>list('events').filter(e=>e.date===k).sort((a,b)=>(a.time||'').localeCompare(b.time||'')||(a.at||0)-(b.at||0));
-const meal=(k,m)=>S.meals[k+'-'+m]||{};
+const DISHES='my1er9440k003'; // Zander does the dishes at every meal, whatever anyone taps
+const meal=(k,m)=>{const x=S.meals[k+'-'+m]||{};return S.people[DISHES]?{...x,wash:{...x.wash,[DISHES]:true}}:x};
 // Bin nights: the evening they go out and the lid colour that swaps each week. The green garden bin goes every time.
 // tide times for Lake Macquarie, within the lake, from https://tides.willyweather.com.au/nsw/hunter/lake-macquarie--within-the-lake.html (time, metres). After the last day the charts disappear
 const TIDES={'2026-12-24':'5:16 .15 11:49 1.32 18:56 .04','2026-12-25':'0:32 .78 6:10 .14 12:41 1.35 19:49 .03','2026-12-26':'1:28 .8 7:03 .15 13:32 1.33 20:42 .03','2026-12-27':'2:21 .81 7:58 .17 14:23 1.27 21:30 .05','2026-12-28':'3:13 .82 8:55 .2 15:13 1.17 22:17 .09','2026-12-29':'4:06 .83 9:55 .25 16:04 1.05 23:01 .12','2026-12-30':'5:00 .85 11:00 .29 16:57 .91 23:44 .16','2026-12-31':'5:58 .86 12:12 .33 17:53 .79',
@@ -317,6 +318,7 @@ function loadPics(){for(const i of $$('img[data-pic]:not([src])')){const id=i.da
 async function putPic(id,d){if(halted()){toast(PAUSED);return false}pics[id]=d;if(!db||example)return true;return db.photo.set(id,d).then(()=>true,fail)}
 function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image;i.onerror=()=>{URL.revokeObjectURL(u);no()};i.onload=()=>{ // a smaller copy, which also leaves behind the location a phone hides in its photos
   const k=Math.min(1,960/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.74);okPic(d)?ok(d):no()};i.src=u})}
+$('#dlg').addEventListener('change',e=>{if(e.target.id==='f-wash-'+DISHES&&!e.target.checked){e.target.checked=true;toast('Nice try buddy')}});
 $('#pick').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{shotNew=await shrink(f);open('photo')}catch{toast("That photo wouldn't open. Try another one.")}});
 function drawLive(deal){ // TV: one question or poll, or two photos, at a time
   const pages=[],l=posts().slice(0,16);let half=null;
@@ -801,7 +803,7 @@ const FORMS={
  person:{col:'people',f:[['name','Your name','text',1]]}};
 function open(kind,id,preset={}){
   if(kind==='joiners')return openIn(preset.col,id);
-  const F=FORMS[kind],cur=S[F.col][id]||{},v={...(kind==='setup'?{house:'Fennell Bay',start:days()[0],end:days().at(-1),link:link()}:{}),...cur,...preset},isNew=!S[F.col][id];
+  const F=FORMS[kind],cur=S[F.col][id]||{},v={...(kind==='setup'?{house:'Fennell Bay',start:days()[0],end:days().at(-1),link:link()}:{}),...cur,...preset},isNew=!S[F.col][id];if(kind==='meal')v.wash={...v.wash,[DISHES]:true};
   form={kind,id,preset};const d=$('#dlg');
   const title=kind==='meal'?`${id.endsWith('lunch')?'Lunch':'Dinner'}, ${rel(id.slice(0,10)).replace(/^To/,'to')}`:kind==='setup'?'Setup':kind==='reply'?(cur.type==='ask'?'Answer':'Reply'):kind==='person'?'Change your name':isNew?F.add:F.edit;
   d.innerHTML=`<form id="ff"><h2 id="dt">${title}</h2>${kind==='photo'?`<img class="pre" src="${isNew?shotNew:pics[id]||''}" alt="Your photo">`:''}${F.f.map(([n,l,t,q])=>t==='who'?`<fieldset><legend>${l}</legend><div class="chips">${list('people').map(p=>`<label><input type="checkbox" id="f-${n}-${E(p.id)}" name="${n}" value="${E(p.id)}"${v[n]?.[p.id]===true?' checked':''}><span style="--c:${hue(p.id)}">${E(p.name)}</span></label>`).join('')}</div></fieldset>`
@@ -967,7 +969,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='e7884d77';
+const BUILD='1b0fd676';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
