@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Fennell Bay family board</title>
+<style>html,body{margin:0;height:100%;background:#0b4458;overflow:hidden}iframe{position:fixed;inset:0;top:0;left:0;width:100%;height:100%;border:0;display:block}</style></head>
+<body><iframe id="f" title="Fennell Bay family board" allow="fullscreen; autoplay; microphone; screen-wake-lock"></iframe>
+<script>
+// The outer page for the TV. It holds full screen and never reloads; the board inside it refreshes itself when there is an update.
+const f=document.getElementById('f'),src='../index.html'+location.search+'#tv',root=document.documentElement;
+const keep={get:()=>{try{return localStorage.getItem('fb-full')==='1'}catch{return false}},set:v=>{try{localStorage.setItem('fb-full',v?'1':'0')}catch{}}};
+const full=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const enter=()=>Promise.resolve((root.requestFullscreen||root.webkitRequestFullscreen||(()=>Promise.reject())).call(root));
+window.alive=Date.now();
+window.goFull=()=>{if(full()){keep.set(false);(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else enter().then(()=>keep.set(true)).catch(()=>{})}; // the board's Full screen button
+let tried=false;
+function press(e){ // after the TV or browser restarts, the first press of any button brings full screen back
+  if(tried||full()||!keep.get()||/^(Escape|GoBack|BrowserBack)$/.test(e.key||'')||e.target?.closest?.('[data-a=full]'))return;
+  tried=true;enter().catch(()=>{tried=false});
+}
+const listen=w=>{for(const t of['click','keydown'])w.addEventListener(t,press,true)};
+f.addEventListener('load',()=>{alive=Date.now();try{listen(f.contentWindow);f.contentWindow.focus()}catch{}});
+listen(window);f.src=src;
+setInterval(()=>{if(Date.now()-alive>240000&&navigator.onLine){alive=Date.now();f.src='about:blank';setTimeout(()=>f.src=src,300)}},60000); // start the board again if it ever stops
+</script></body></html>

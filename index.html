@@ -207,6 +207,10 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
+// On a TV, open inside tv/full.html: that page stays full screen while this one refreshes itself
+if(self===top&&(location.hash==='#tv'||(location.hash!=='#join'&&innerWidth>=900)))location.replace('tv/full.html'+location.search);
+</script>
+<script>
 // PASTE YOUR FIREBASE DATABASE ADDRESS BETWEEN THE QUOTES. It looks like https://something-default-rtdb.asia-southeast1.firebasedatabase.app
 const DATABASE_URL='https://fennelbay-75e56-default-rtdb.asia-southeast1.firebasedatabase.app';
 </script>
@@ -568,7 +572,7 @@ function clearTides(){ // screens draw text at slightly different sizes, so meas
 }
 addEventListener('resize',clearTides);document.fonts?.ready.then(clearTides);document.fonts?.addEventListener?.('loadingdone',clearTides);
 let qrFor=null;
-function link(){const s=setup().link;if(/^https:\/\//.test(s||''))return s;if(location.protocol==='https:')return location.origin+location.pathname;return PAGE_URL}
+function link(){const s=setup().link;if(/^https:\/\//.test(s||''))return s;if(location.protocol==='https:')return location.origin+location.pathname.replace(/index\.html$/,'');return PAGE_URL}
 function drawQR(){
   const u=link();if(u===qrFor)return;qrFor=u;const box=$('#qr');
   if(!u||!window.qrcode){box.innerHTML='<div class="noqr">'+(u?E(u):'Add the board address in Setup to show the code.')+'</div>';return}
@@ -588,6 +592,7 @@ function nye(){ // from 20 December until the end of New Year's Day
 }
 nye();setInterval(nye,1000);
 function tick(){
+  try{top.alive=Date.now()}catch{} // tells the outer TV page that the board is still running
   const d=new Date();if(test)d.setHours(0,test.m);const m=d.getHours()*60+d.getMinutes();
   $('#clock').textContent=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}).toLowerCase();$('#date').textContent=nice(today());
   const w=tides();if(w!==tideWas){tideWas=w;$('#tide').innerHTML=w}clearTides();
@@ -752,7 +757,7 @@ const ACT={
  vote:x=>need(()=>save('posts',x.id,{votes:{[me]:S.posts[x.id].votes?.[me]===x.k?'':x.k}})),
  unreply:x=>{const old=S.posts[x.id].replies[x.k];save('posts',x.id,{replies:{[x.k]:null}}).then(ok=>ok&&toast('Deleted',()=>save('posts',x.id,{replies:{[x.k]:old}})))},
  zoom:x=>{const d=$('#dlg');if(!pics[x.id])return;d.classList.add('big');d.innerHTML=`<img src="${pics[x.id]}" alt="${E(S.posts[x.id]?.text||'Photo')}"><button class="btn" data-a="close">Close</button>`;d.showModal()},
- full:()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('Full screen is blocked here. Use the TV or browser menu.'));navigator.wakeLock?.request('screen').catch(()=>{})},
+ full:()=>{let frame;try{frame=top!==self&&top.goFull}catch{}if(frame)return frame();const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('Full screen is blocked here. Use the TV or browser menu.'));navigator.wakeLock?.request('screen').catch(()=>{})},
  example:showExample,unexample:endExample,earlier:()=>{earlier=!earlier;draw()},
  event:x=>need(()=>open('event',x.id,x.date?{date:x.date}:x.id?{}:{date:days().find(k=>k>=today())||today()})),
  meal:x=>need(()=>open('meal',x.id,on(S.meals[x.id]?.cooks).length?{}:{cooks:{[me]:true}})),
@@ -841,7 +846,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='f83b6b77';
+const BUILD='9184d983';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
