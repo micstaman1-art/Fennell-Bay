@@ -211,13 +211,6 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 if(self===top&&(location.hash==='#tv'||(location.hash!=='#join'&&innerWidth>=900)))location.replace('tv/full.html'+location.search);
 </script>
 <script>
-// The board is frozen: everyone can look, nothing can be changed
-window.CLOSED=true;
-{const real=fetch;window.fetch=(u,o)=>/firebasedatabase|localhost:8123/.test(String(u?.url||u))&&!/^get$/i.test(o?.method||'GET')?Promise.reject(new Error('frozen')):real(u,o);
-document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('p');b.id='frozen';b.textContent='The board is paused on phones right now.';b.style.cssText='position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:99999;margin:0;padding:24px;background:#0c2a36;color:#fff;font:700 24px/1.3 Figtree,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center';document.getElementById('ph').prepend(b);
-const t=document.createElement('div');t.id='closed';t.setAttribute('role','alert');t.innerHTML='<div><b>Banned</b><span>This board is closed due to inappropriate behaviour.</span></div><img src="closed.jpg" alt=""><img src="closed-wide.jpg" alt="">';t.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:#8f1d10;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4vw;font-family:Figtree,sans-serif';const[w,p,p2]=t.children;w.style.cssText='flex:1;padding-right:2vw';for(const[x,r,wd]of[[p,-2,27],[p2,2.5,25.9]])x.style.cssText='width:'+wd+'vw;height:34vw;object-fit:cover;border:.8vw solid #fff;margin-left:1.6vw;flex:none;box-sizing:border-box;transform:rotate('+r+'deg)';w.firstChild.style.cssText='display:block;font:400 8vw/1 "Paytone One",Figtree,sans-serif';w.lastChild.style.cssText='display:block;font-size:2.4vw;font-weight:700;line-height:1.3;margin-top:3vw';document.getElementById('tv').prepend(t)})}
-</script>
-<script>
 // PASTE YOUR FIREBASE DATABASE ADDRESS BETWEEN THE QUOTES. It looks like https://something-default-rtdb.asia-southeast1.firebasedatabase.app
 const DATABASE_URL='https://fennelbay-75e56-default-rtdb.asia-southeast1.firebasedatabase.app';
 </script>
@@ -853,7 +846,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='ec5b9b20';
+const BUILD='ee233b1d';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
