@@ -46,6 +46,17 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 @keyframes bob{from{transform:rotate(-.9deg)}to{transform:rotate(1.1deg)}}
 @keyframes tow{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
 @keyframes ski{0%{transform:translate(12px,2px) rotate(-1.5deg)}35%{transform:translate(2px,-4px) rotate(2deg)}70%{transform:translate(-8px,2px) rotate(-1deg)}100%{transform:translate(-16px,-3px) rotate(2deg)}}
+/* choppy water: body carries chop1 (ripples), chop2 (choppy) or chop3 (rough) from the wind speed */
+.sea{display:none}.chop1 .sea,.chop2 .sea,.chop3 .sea{display:inline}.chop1 .rip rect:nth-child(odd),.chop2 .rip,.chop3 .rip{display:none}
+.sea .amp{transform:scaleY(.42)}.chop2 .sea .amp{transform:scaleY(.85)}.chop3 .sea .amp{transform:scaleY(1.45)}.sea .cap{display:none}.chop2 .sea .cap,.chop3 .sea .cap{display:inline}.chop2 .sea .cap{opacity:.75}
+.sea .run{animation:run var(--t) linear infinite}.chop2 .sea .run{animation-duration:calc(var(--t)*.7)}.chop3 .sea .run{animation-duration:calc(var(--t)*.48)}@keyframes run{to{transform:translateX(var(--p))}}
+.sea .heave{animation:heave 2.6s ease-in-out infinite alternate}.chop3 .sea .heave{animation-duration:1.5s}@keyframes heave{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+[data-phase=night] .sea{opacity:.55}
+.chop2 .bob,.chop2 .tow{animation-name:bob2;animation-duration:2.3s}.chop3 .bob,.chop3 .tow{animation-name:bob3;animation-duration:1.5s}.chop2 .tow{animation-duration:2.9s}.chop3 .tow{animation-duration:1.9s}.chop2 .ski{animation-duration:3.4s}.chop3 .ski{animation-name:ski3;animation-duration:2.3s}
+.chop2 .sway{animation-name:sway2;animation-duration:2.6s}.chop3 .sway{animation-name:sway3;animation-duration:1.8s}
+@keyframes bob2{from{transform:rotate(-2deg)}to{transform:rotate(2.2deg)}}@keyframes bob3{from{transform:rotate(-3.6deg)}to{transform:rotate(3.8deg)}}
+@keyframes ski3{0%{transform:translate(14px,5px) rotate(-6deg)}35%{transform:translate(2px,-12px) rotate(7deg)}70%{transform:translate(-8px,5px) rotate(-5deg)}100%{transform:translate(-18px,-9px) rotate(6deg)}}
+@keyframes sway2{from{transform:translateY(-3px) rotate(-2.2deg)}to{transform:translateY(3px) rotate(2.4deg)}}@keyframes sway3{from{transform:translateY(-6px) rotate(-4.5deg)}to{transform:translateY(5px) rotate(4.8deg)}}
 @keyframes rip{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -64,6 +75,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 <g class="rip" fill="#fff" opacity=".28"><rect x="860" y="300" width="92" height="4" rx="2"/><rect x="838" y="318" width="140" height="4" rx="2"/><rect x="874" y="338" width="70" height="4" rx="2"/><rect x="800" y="360" width="190" height="4" rx="2"/><rect x="160" y="350" width="130" height="4" rx="2"/><rect x="520" y="386" width="170" height="4" rx="2"/><rect x="1120" y="342" width="110" height="4" rx="2"/></g>
 <g><path d="M470 262Q800 236 1130 262Q1190 267 1260 268H1600V278H1260Q1190 277 1130 272Q800 246 470 272Z" fill="#f1ece2"/><path d="M470 272Q800 246 1130 272Q1190 277 1260 278H1600V283H1260Q1190 282 1130 277Q800 251 470 277Z" fill="#8d8a84"/>
 <g fill="#b9b4aa"><rect x="540" y="268" width="9" height="30"/><rect x="620" y="262" width="9" height="36"/><rect x="700" y="258" width="9" height="40"/><rect x="780" y="257" width="9" height="41"/><rect x="860" y="258" width="9" height="40"/><rect x="940" y="261" width="9" height="37"/><rect x="1020" y="266" width="9" height="32"/><rect x="1100" y="273" width="9" height="25"/><rect x="1180" y="279" width="9" height="19"/><rect x="1260" y="281" width="9" height="17"/><rect x="1340" y="281" width="9" height="17"/><rect x="1420" y="281" width="9" height="17"/><rect x="1500" y="281" width="9" height="17"/><rect x="1580" y="281" width="9" height="17"/></g></g>
+<g class="sea" data-rows="306,46,6,9 326,64,8,8.5 350,88,11,8 386,120,14,7.5 416,160,18,7"></g>
 <g class="moored"><g transform="translate(560 282)"><ellipse cx="80" cy="50" rx="92" ry="7" fill="#06131f" opacity=".55"/><path d="M4 18Q-14 40 -34 60" stroke="#7f95a3" stroke-width="2" fill="none"/><g fill="none" stroke="#7f95a3" stroke-width="1.5" opacity=".7"><ellipse cx="-34" cy="60" rx="9" ry="2.6"/><ellipse cx="-34" cy="60" rx="18" ry="5" opacity=".5"/></g><g class="sway"><path d="M96 -16V14M118 -16V14M92 -16H122" stroke="#0a151d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 12L58 -6H64L56 13Z" fill="#28485a"/><path d="M0 14Q34 8 60 12L160 10L155 40Q100 52 48 44Q16 34 0 14Z" fill="#4a1a28"/><path d="M12 24Q60 26 158 20L156 30Q80 38 24 33Z" fill="#5d6d79"/><path d="M24 35Q80 50 154 41L155 40Q100 52 48 46Q34 42 24 35Z" fill="#240c15"/><path d="M14 34Q80 56 158 42L155 50Q90 58 34 48Z" fill="#174862"/></g></g>
 <g transform="translate(492 362) scale(.85)"><ellipse cx="56" cy="50" rx="70" ry="6" fill="#06131f" opacity=".55"/><path d="M4 32Q-10 46 -26 58" stroke="#7f95a3" stroke-width="2" fill="none"/><ellipse cx="-26" cy="58" rx="9" ry="2.6" fill="none" stroke="#7f95a3" stroke-width="1.5" opacity=".7"/><g class="sway late"><path d="M36 16L28 4M22 5L36 3" stroke="#0a151d" stroke-width="4" stroke-linecap="round"/><path d="M52 24Q54 17 64 18L102 20L104 28H52Z" fill="#0a151d"/><path d="M0 34Q18 14 38 13L52 26L106 27L112 42Q60 52 22 46Q6 42 0 34Z" fill="#6b5a24"/><path d="M8 38Q50 42 109 35L112 42Q60 52 22 46Q12 43 8 38Z" fill="#0a151d"/></g></g></g>
 <g id="boats" class="riding"><g transform="translate(520 278)"><g class="bob"><path d="M150 44Q230 36 330 58Q240 58 160 56Z" fill="#fff" opacity=".55"/><path d="M96 -16V14M118 -16V14M92 -16H122" stroke="#23323b" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="76" cy="-6" r="8" fill="#f6cfb2"/><path d="M68 -8Q76 -20 85 -8Z" fill="#12222b"/><path d="M66 16Q66 3 77 3Q88 3 88 16Z" fill="#ffc93c"/><path d="M42 12L58 -6H64L56 13Z" fill="#8fd4ea"/><path d="M0 14Q34 8 60 12L160 10L155 40Q100 52 48 44Q16 34 0 14Z" fill="#d81f3a"/><path d="M12 24Q60 26 158 20L156 30Q80 38 24 33Z" fill="#fff"/><path d="M24 35Q80 50 154 41L155 40Q100 52 48 46Q34 42 24 35Z" fill="#8f1026"/><path d="M-6 50Q10 36 34 42Q80 54 158 44Q176 34 190 48Q120 62 40 58Q8 58 -6 50Z" fill="#fff"/></g>
@@ -613,7 +625,7 @@ function show(v){view=v;if(v==='phone'&&!S.people[me]&&tab==='today'&&loaded)tab
 
 const ACT={
  tab:x=>go(x.id),who:()=>go('who'),iam:x=>iam(x.id),tv:()=>show('tv'),phone:()=>show('phone'),
- test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
+ test:startTest,untest:endTest,testt:x=>{test.m=TIMES[x.id];showTest()},testw:x=>{test.k=x.id;showTest()},testsea:x=>{test.sea=+x.id;showTest()},testwind:()=>{test.wind=!test.wind;showTest()},
  photo:()=>need(()=>$('#pick').click()),ask:()=>need(()=>open('ask')),poll:()=>need(()=>open('poll')),
  post:x=>need(()=>{if(S.posts[x.id])open(S.posts[x.id].type,x.id)}),reply:x=>need(()=>open('reply',x.id)),askin:()=>need(()=>open('in')),addin:x=>need(()=>openIn(x.k,x.id)),imin:x=>need(()=>save(x.k,x.id,{ins:{[me]:S[x.k][x.id].ins?.[me]!==true}})),older:()=>{older+=20;draw()},
  heart:x=>need(()=>save('posts',x.id,{hearts:{[me]:S.posts[x.id].hearts?.[me]!==true}})),
@@ -671,8 +683,9 @@ function outlook(w){ // big temperature now, rest of today's rain and the UV bes
   return`<div class="wxs"><div class="wxb"><div class="nowrow">${num(w.temp)?`<b>${deg(w.temp)}</b>`:''}<div>${a.rain?`<span>${E(a.rain)}</span>`:''}${num(w.uv)?`<span>UV ${Math.round(w.uv)}</span>`:''}</div></div></div>${num(b.max)?`<div class="wxb"><p>Tomorrow</p><div class="small"><b>${deg(b.max)}</b>${b.rain?`<span>${E(b.rain)}</span>`:''}</div></div>`:''}</div>`;
 }
 function paintSky(w){
-  const windy=w.wind>=60||w.gust>=85,grey=w.rain||w.cloud>=70,some=!grey&&w.cloud>=25;
-  for(const[c,on]of Object.entries({'sky-grey':grey,'sky-some':some,wet:w.rain,pouring:w.rain&&w.heavy,windy,storm:w.storm}))document.body.classList.toggle(c,!!on);
+  const sea=w.sea??(w.storm||w.wind>=40||w.gust>=65?3:w.wind>=25?2:w.wind>=12?1:0); // km/h
+  const windy=w.wind>=40||w.gust>=65,grey=w.rain||w.cloud>=70,some=!grey&&w.cloud>=25;
+  for(const[c,on]of Object.entries({'sky-grey':grey,'sky-some':some,wet:w.rain,pouring:w.rain&&w.heavy,windy,storm:w.storm,chop1:sea===1,chop2:sea===2,chop3:sea===3}))document.body.classList.toggle(c,!!on);
   sky={...w,html:outlook(w)};$('#now').innerHTML=sky.html;$('#now').hidden=false;if(view==='phone'&&tab==='today')draw();
 }
 const pretend=k=>({temp:21,cloud:/grey|cloudy|rain|storm/.test(k)?100:/some/.test(k)?45:0,rain:/rain|storm/.test(k),heavy:/heavy|storm/.test(k),storm:/storm/.test(k),wind:/wind|storm/.test(k)?70:5,gust:0,uv:6.2,days:[{max:27,rain:'40% rain'},{max:22,rain:'80% rain'}],by:'a preview',url:'https://open-meteo.com/'});
@@ -680,13 +693,13 @@ const pretend=k=>({temp:21,cloud:/grey|cloudy|rain|storm/.test(k)?100:/some/.tes
 const KINDS={clear:'Clear',some:'Some cloud',cloudy:'Cloudy',rain:'Rain','heavy-rain':'Heavy rain',storm:'Storm'},TIMES={Dawn:350,Day:720,Dusk:1170,Night:1320};let testEnd;
 function showTest(){
   const p=$('#test');p.hidden=!test;clearTimeout(testEnd);if(!test)return;testEnd=setTimeout(endTest,600000);
-  if(!p.firstChild)p.innerHTML=`<header><h3>Test mode</h3><button data-a="untest">Back to live</button></header><label>Time <input type="range" min="0" max="1439" step="1"><output></output></label><p>${Object.keys(TIMES).map(n=>`<button data-a="testt" data-id="${n}">${n}</button>`).join('')}</p><p>${Object.entries(KINDS).map(([k,n])=>`<button data-a="testw" data-id="${k}">${n}</button>`).join('')}<button data-a="testwind">Wind</button></p>`;
+  if(!p.firstChild)p.innerHTML=`<header><h3>Test mode</h3><button data-a="untest">Back to live</button></header><label>Time <input type="range" min="0" max="1439" step="1"><output></output></label><p>${Object.keys(TIMES).map(n=>`<button data-a="testt" data-id="${n}">${n}</button>`).join('')}</p><p>${Object.entries(KINDS).map(([k,n])=>`<button data-a="testw" data-id="${k}">${n}</button>`).join('')}<button data-a="testwind">Wind</button></p><p>${['Flat water','Ripples','Choppy','Rough'].map((n,i)=>`<button data-a="testsea" data-id="${i}">${n}</button>`).join('')}</p>`;
   tick();p.querySelector('input').value=test.m;p.querySelector('output').textContent=$('#clock').textContent;
-  for(const b of p.querySelectorAll('p button'))b.setAttribute('aria-pressed',b.dataset.a==='testw'?b.dataset.id===test.k:b.dataset.a==='testwind'?test.wind:document.body.dataset.phase===b.dataset.id.toLowerCase());
-  const w=pretend(test.k);w.wind=test.wind?70:5;paintSky(w);
+  for(const b of p.querySelectorAll('p button'))b.setAttribute('aria-pressed',b.dataset.a==='testw'?b.dataset.id===test.k:b.dataset.a==='testwind'?test.wind:b.dataset.a==='testsea'?+b.dataset.id===test.sea:document.body.dataset.phase===b.dataset.id.toLowerCase());
+  const w=pretend(test.k);w.wind=test.wind?70:5;w.sea=test.sea;paintSky(w);
 }
-function startTest(){if(test)return endTest();const d=new Date(),c=document.body.classList;test={m:d.getHours()*60+d.getMinutes(),k:c.contains('storm')?'storm':c.contains('pouring')?'heavy-rain':c.contains('wet')?'rain':c.contains('sky-grey')?'cloudy':c.contains('sky-some')?'some':'clear',wind:c.contains('windy'),was:sky};showTest()}
-function endTest(){if(!test)return;const was=test.was;test=null;showTest();tick();if(was){const g=was.got;paintSky(was);sky.got=g}else{for(const c of['sky-grey','sky-some','wet','pouring','windy','storm'])document.body.classList.remove(c);$('#now').hidden=true;sky=null}skyAt=0;weather()}
+function startTest(){if(test)return endTest();const d=new Date(),c=document.body.classList;test={m:d.getHours()*60+d.getMinutes(),k:c.contains('storm')?'storm':c.contains('pouring')?'heavy-rain':c.contains('wet')?'rain':c.contains('sky-grey')?'cloudy':c.contains('sky-some')?'some':'clear',wind:c.contains('windy'),sea:c.contains('chop3')?3:c.contains('chop2')?2:c.contains('chop1')?1:0,was:sky};showTest()}
+function endTest(){if(!test)return;const was=test.was;test=null;showTest();tick();if(was){const g=was.got;paintSky(was);sky.got=g}else{for(const c of['sky-grey','sky-some','wet','pouring','windy','storm','chop1','chop2','chop3'])document.body.classList.remove(c);$('#now').hidden=true;sky=null}skyAt=0;weather()}
 $('#test').addEventListener('input',e=>{if(test){test.m=+e.target.value;showTest()}});
 async function weather(){
   if(test)return;
@@ -698,7 +711,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='3d46e8f5';
+const BUILD='10985169';
 async function freshen(){
   if(!BUILD||example||form||test||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
@@ -711,6 +724,10 @@ if(BUILD){setInterval(()=>{if(view==='tv')freshen()},60000);document.addEventLis
 /* ---- start ---- */
 $('#lamps').innerHTML=Array.from({length:15},(_,i)=>{const x=496+i*76,u=(x-470)/660,y=u<1?263-52*u*(1-u):Math.min(269,263+(x-1130)*.06),h=y-34; // street lamps along the bridge
   return`<path d="M${x} ${y}V${h+5}Q${x} ${h} ${x-6} ${h}H${x-11}" fill="none" stroke="#3d4a50" stroke-width="3" stroke-linecap="round"/><path d="M${x-20} ${h+4}Q${x-19} ${h-3} ${x-9} ${h-2}V${h+4}Z" fill="#3d4a50"/><g style="opacity:var(--lamp)" fill="#ffd98a"><path d="M${x-19} ${h+5}H${x-10}L${x+5} ${y}H${x-34}Z" opacity=".28"/><circle cx="${x-14.5}" cy="${h+5}" r="13" opacity=".35"/><ellipse cx="${x-14.5}" cy="${h+5}" rx="6" ry="3.5" fill="#fff3cf"/></g>`}).join('');
+// rows of waves, small and close together far away, bigger near the front. Each slides along by two waves and repeats, so there is no visible join
+for(const g of $$('#scene .sea'))g.innerHTML=g.dataset.rows.split(' ').map((q,i)=>{const[y,P,A,t]=q.split(',').map(Number),n=Math.ceil(1600/P)+3;let d=`M${-2*P} 0`,c='';
+  for(let k=0;k<n+1;k++){d+=`q${.42*P} 0 ${.6*P} ${-A}q${.06*P} ${A} ${.4*P} ${A}`;if((k+i)%2===0){const x=(k-2+.6)*P;c+=`M${x-.24*P} ${-.42*A}Q${x-.06*P} ${-.62*A} ${x} ${-A*1.08}Q${x+.05*P} ${-.5*A} ${x+.17*P} ${-.12*A}Q${x} ${-.3*A} ${x-.24*P} ${-.42*A}Z`}}
+  return`<g transform="translate(0 ${y})"><g class="heave" style="animation-delay:${-i*.7}s"><g class="amp"><g class="run" style="--t:${t}s;--p:${2*P}px"><path d="${d}V${A*1.6}H${-2*P}Z" fill="var(--deep)" opacity=".38"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" opacity=".42"/><path class="cap" d="${c}" fill="#fff" opacity=".92"/></g></g></g></g>`}).join('');
 $$('.lake').forEach(x=>{x.innerHTML=$('#scene').innerHTML;x.querySelector('#lamps').removeAttribute('id')});
 function start(d){
   const h=location.hash.slice(1);view=h==='tv'?'tv':h==='join'?'phone':innerWidth<900?'phone':'tv';
