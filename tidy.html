@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>One-time tidy</title><button>Remove beer and height boosters</button><pre></pre><script>
+const D='https://fennelbay-75e56-default-rtdb.asia-southeast1.firebasedatabase.app/board/shop',o=document.querySelector('pre');
+document.querySelector('button').onclick=async()=>{try{const s=await(await fetch(D+'.json')).json()||{};o.textContent='Before: '+JSON.stringify(s);
+for(const[k,v]of Object.entries(s))if(Object.values(v).some(x=>typeof x=='string'&&/^(beers?|height boosters?)$/i.test(x.trim()))){const r=await fetch(D+'/'+k+'.json',{method:'DELETE'});o.textContent+='\nRemoved '+k+' '+r.status}
+o.textContent+='\nAfter: '+JSON.stringify(await(await fetch(D+'.json')).json())+'\nDONE'}catch(e){o.textContent+='\nFAILED '+e}}
+</script>
