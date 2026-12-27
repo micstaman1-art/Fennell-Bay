@@ -1084,7 +1084,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='b982dd65';
+const BUILD='107fa07e';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
@@ -1095,7 +1095,8 @@ async function freshen(){
 if(BUILD){setInterval(()=>{if(!document.hidden)freshen()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)freshen()});
   try{if(sessionStorage.getItem('fb-full')){sessionStorage.removeItem('fb-full');const f=()=>{removeEventListener('click',f);removeEventListener('keydown',f);document.documentElement.requestFullscreen?.()?.catch?.(()=>{})};addEventListener('click',f);addEventListener('keydown',f)}}catch{}} // browsers need one press to go full screen again
 /* ---- start ---- */
-$('#lamps').innerHTML=[[443,187],[594,182],[734,181],[876,181],[1022,185],[1168,188]].map(([x,y])=>`<g style="opacity:var(--lamp)" fill="#ffd98a"><path d="M${x-5} ${y+3}H${x+5}L${x+30} 247H${x-30}Z" opacity=".2"/><circle cx="${x}" cy="${y+1}" r="15" opacity=".3"/><circle cx="${x}" cy="${y+1}" r="8" opacity=".4"/><ellipse cx="${x}" cy="${y+1}" rx="5" ry="3" fill="#fff3cf"/>${[312,320,329,339,350,362].map((q,i)=>`<ellipse cx="${x+(i%2?2:-2)}" cy="${q}" rx="${9-i}" ry="1.8" opacity="${(.6-i*.08).toFixed(2)}"/>`).join('')}</g>`).join(''); // light from the street lamps in the picture
+$('#lamps').innerHTML=[[434.6,250.5],[587.8,247.5],[727.8,246],[874.3,246],[1023.1,247.5],[1168.2,250.5]].map(([p,b])=>{const x=p-15.4,y=b-75,im=(c,n)=>`<image class="${c}" data-src="${n}" x="${(p-21.3).toFixed(1)}" y="${b-78.8}" width="26.3" height="79.4" preserveAspectRatio="none"/>`; // street lamps on the bridge, arms to the left
+  return im('byday','lamp')+im('bynight','lamp-n')+`<g style="opacity:var(--lamp)" fill="#ffd98a"><path d="M${x-5} ${y+2}H${x+5}L${x+28} ${b}H${x-28}Z" opacity=".2"/><circle cx="${x}" cy="${y}" r="15" opacity=".3"/><circle cx="${x}" cy="${y}" r="8" opacity=".4"/><ellipse cx="${x}" cy="${y}" rx="4.5" ry="1.8" fill="#fff3cf"/>${[312,320,329,339,350,362].map((q,i)=>`<ellipse cx="${p+(i%2?2:-2)}" cy="${q}" rx="${9-i}" ry="1.8" opacity="${(.6-i*.08).toFixed(2)}"/>`).join('')}</g>`}).join('');
 // rows of waves, small and close together far away, bigger near the front. Each slides along by two waves and repeats, so there is no visible join
 for(const g of $$('#scene .sea'))g.innerHTML=g.dataset.rows.split(' ').map((q,i)=>{const[y,P,A,t]=q.split(',').map(Number),n=Math.ceil(1600/P)+3;let d=`M${-2*P} 0`,c='';
   for(let k=0;k<n+1;k++){d+=`q${.42*P} 0 ${.6*P} ${-A}q${.06*P} ${A} ${.4*P} ${A}`;if((k+i)%2===0){const x=(k-2+.6)*P;c+=`M${x-.24*P} ${-.42*A}Q${x-.06*P} ${-.62*A} ${x} ${-A*1.08}Q${x+.05*P} ${-.5*A} ${x+.17*P} ${-.12*A}Q${x} ${-.3*A} ${x-.24*P} ${-.42*A}Z`}}
