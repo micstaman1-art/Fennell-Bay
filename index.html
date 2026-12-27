@@ -51,7 +51,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 .windy .bob{animation-duration:1.5s}.windy .tow{animation-duration:2s}.windy .ski{animation-duration:2.6s}.windy .drift{animation-timing-function:linear}
 .wx .flash{position:absolute;inset:0;background:#eaf2ff;opacity:0}.storm .wx .flash{animation:flash 19s ease-out infinite}@keyframes flash{0%,96.4%{opacity:0}97%{opacity:.5}100%{opacity:0}}
 /* after dark: nobody aboard, boats at anchor */
-.moored{display:none}[data-phase=night] .moored{display:inline}[data-phase=night] .riding{display:none}.sway{animation:sway 5s ease-in-out infinite alternate;transform-origin:70px 44px}.late{animation-delay:-2.3s;animation-duration:6s}.windy .sway{animation-duration:2.4s}@keyframes sway{from{transform:translateY(-1.5px) rotate(-.8deg)}to{transform:translateY(1.5px) rotate(.9deg)}}
+.moored{display:none}[data-phase=night] .moored{display:inline}[data-phase=night] .riding{display:none}.moon,[data-phase=night] .sun{display:none}[data-phase=night] .moon{display:inline}.sway{animation:sway 5s ease-in-out infinite alternate;transform-origin:70px 44px}.late{animation-delay:-2.3s;animation-duration:6s}.windy .sway{animation-duration:2.4s}@keyframes sway{from{transform:translateY(-1.5px) rotate(-.8deg)}to{transform:translateY(1.5px) rotate(.9deg)}}
 /* lake motion: small, slow, and the rope stays hitched because the rider swings from the tow bar */
 .bob{animation:bob 3.4s ease-in-out infinite alternate;transform-origin:118px -15px}.tow{animation:tow 4.6s ease-in-out infinite alternate;transform-origin:118px -15px}
 .ski{animation:ski 5.5s ease-in-out infinite alternate;transform-origin:60px 50px}.rip rect{animation:rip 7s ease-in-out infinite alternate}.rip rect:nth-child(even){animation-duration:9s;animation-direction:alternate-reverse}
@@ -87,7 +87,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--w1)"/><stop offset="1" style="stop-color:var(--deep)"/></linearGradient>
 <symbol id="scene" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
 <rect width="1600" height="300" fill="url(#gs)"/>
-<circle cx="790" cy="152" r="40" fill="var(--orb)"/>
+<circle class="sun" cx="790" cy="152" r="40" fill="var(--orb)"/><g class="moon" transform="translate(790 165)"><clipPath id="lit"><path d=""/></clipPath><circle r="40" fill="#1b3d5b"/><g clip-path="url(#lit)"><circle r="40" fill="var(--orb)"/><g fill="#8f927f" opacity=".42"><ellipse cx="13" cy="16" rx="12" ry="10"/><ellipse cx="-8" cy="13" rx="7.5" ry="7"/><ellipse cx="-15" cy="3" rx="9" ry="7"/><ellipse cx="-29" cy="10" rx="4" ry="5"/><path d="M27 20Q36 4 27 -10Q18 -14 17 -3Q24 6 20 14Z"/><ellipse cx="11" cy="-14" rx="8" ry="6"/><ellipse cx="-24" cy="-6" rx="5" ry="6"/><circle cx="4" cy="-29" r="2" opacity=".7"/></g></g></g>
 <rect class="gloom" width="1600" height="300" fill="var(--gloom)"/><g class="clouds"><g transform="translate(560 120) scale(0.9)"><g class="drift " style="animation-duration:46s"><path d="M10 60Q-16 58 -12 38Q-8 20 14 24Q22 -4 52 2Q72 -18 96 4Q126 0 130 26Q154 26 152 44Q150 60 130 60Z" fill="var(--cloud)"/><path d="M10 60Q-16 58 -12 38Q40 54 152 44Q150 60 130 60Z" fill="var(--cshade)"/></g></g><g transform="translate(1010 108) scale(0.8)"><g class="drift " style="animation-duration:58s"><path d="M10 60Q-16 58 -12 38Q-8 20 14 24Q22 -4 52 2Q72 -18 96 4Q126 0 130 26Q154 26 152 44Q150 60 130 60Z" fill="var(--cloud)"/><path d="M10 60Q-16 58 -12 38Q40 54 152 44Q150 60 130 60Z" fill="var(--cshade)"/></g></g><g transform="translate(330 140) scale(0.7)"><g class="drift " style="animation-duration:64s"><path d="M10 60Q-16 58 -12 38Q-8 20 14 24Q22 -4 52 2Q72 -18 96 4Q126 0 130 26Q154 26 152 44Q150 60 130 60Z" fill="var(--cloud)"/><path d="M10 60Q-16 58 -12 38Q40 54 152 44Q150 60 130 60Z" fill="var(--cshade)"/></g></g><g transform="translate(760 112) scale(1.5)"><g class="drift more" style="animation-duration:70s"><path d="M10 60Q-16 58 -12 38Q-8 20 14 24Q22 -4 52 2Q72 -18 96 4Q126 0 130 26Q154 26 152 44Q150 60 130 60Z" fill="var(--cloud)"/><path d="M10 60Q-16 58 -12 38Q40 54 152 44Q150 60 130 60Z" fill="var(--cshade)"/></g></g><g transform="translate(120 104) scale(1.6)"><g class="drift more" style="animation-duration:76s"><path d="M10 60Q-16 58 -12 38Q-8 20 14 24Q22 -4 52 2Q72 -18 96 4Q126 0 130 26Q154 26 152 44Q150 60 130 60Z" fill="var(--cloud)"/><path d="M10 60Q-16 58 -12 38Q40 54 152 44Q150 60 130 60Z" fill="var(--cshade)"/></g></g><g transform="translate(1240 106) scale(1.7)"><g class="drift more" style="animation-duration:66s"><path d="M10 60Q-16 58 -12 38Q-8 20 14 24Q22 -4 52 2Q72 -18 96 4Q126 0 130 26Q154 26 152 44Q150 60 130 60Z" fill="var(--cloud)"/><path d="M10 60Q-16 58 -12 38Q40 54 152 44Q150 60 130 60Z" fill="var(--cshade)"/></g></g><g transform="translate(440 96) scale(1.3)"><g class="drift more" style="animation-duration:82s"><path d="M10 60Q-16 58 -12 38Q-8 20 14 24Q22 -4 52 2Q72 -18 96 4Q126 0 130 26Q154 26 152 44Q150 60 130 60Z" fill="var(--cloud)"/><path d="M10 60Q-16 58 -12 38Q40 54 152 44Q150 60 130 60Z" fill="var(--cshade)"/></g></g><g transform="translate(960 92) scale(1.4)"><g class="drift more" style="animation-duration:74s"><path d="M10 60Q-16 58 -12 38Q-8 20 14 24Q22 -4 52 2Q72 -18 96 4Q126 0 130 26Q154 26 152 44Q150 60 130 60Z" fill="var(--cloud)"/><path d="M10 60Q-16 58 -12 38Q40 54 152 44Q150 60 130 60Z" fill="var(--cshade)"/></g></g></g><path d="M0 262Q120 196 260 222T520 190T800 226T1080 184T1330 214T1600 180V300H0Z" fill="var(--h1)"/>
 <path d="M0 278Q60 240 130 252Q170 226 230 250Q300 232 350 258Q430 240 480 262Q560 262 620 274L980 274Q1050 246 1120 256Q1180 226 1250 250Q1330 224 1400 246Q1500 226 1600 240V300H0Z" fill="var(--h2)"/>
 <rect y="286" width="1600" height="134" fill="url(#gw)"/>
@@ -298,6 +298,13 @@ function tideBox(k,label,now){ // high tide times sit above the curve, low tide 
   return`<div class="wxb tide"><p>${label}${dir}</p><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}: ${l.map((p,i)=>`${hi[i]?'high':'low'} ${t(p[0])}, ${p[1].toFixed(2)} metres`).join('; ')}"><path d="${d}V52H0Z" fill="#8fd3e8" opacity=".32"/><path d="${d}" fill="none" stroke="#a9e2f2" stroke-width="2.5"/>${now===undefined?'':`<circle cx="${X(now).toFixed(1)}" cy="${Y(f(now)).toFixed(1)}" r="5.5" fill="#ffd45e" stroke="#0c2a36" stroke-width="1.5"/>`}${text}</svg></div>`;
 }
 const minuteNow=()=>{if(test)return+test.m;const d=new Date();return d.getHours()*60+d.getMinutes()};
+/* the moon as it really is tonight. moonAge is how far it is round from the sun: 0 new, 90 first quarter, 180 full, 270 last quarter (from Meeus, Astronomical Algorithms) */
+function moonAge(at=Date.now()){
+  const T=(at/86400000+2440587.5-2451545)/36525,R=Math.PI/180,sin=x=>Math.sin(x*R),D=297.8502+445267.1115*T,M=357.5291+35999.0503*T,m=134.9634+477198.8676*T,F=93.2721+483202.0175*T;
+  return((D+6.289*sin(m)+1.274*sin(2*D-m)+.658*sin(2*D)+.214*sin(2*m)-.185*sin(M)-.114*sin(2*F)-1.915*sin(M)-.02*sin(2*M))%360+360)%360}
+function drawMoon(){ // seen from Australia, a growing moon is lit on the left and a shrinking one on the right
+  const a=moonAge(),c=Math.cos(a*Math.PI/180),d=`M0 -40A40 40 0 0 0 0 40A${Math.abs(40*c).toFixed(1)} 40 0 0 ${c>0?1:0} 0 -40Z`,p=$('#lit path');
+  if(p.getAttribute('d')!==d)p.setAttribute('d',d);const t=a<180?'':'scale(-1 1)';if((p.getAttribute('transform')||'')!==t)p.setAttribute('transform',t)}
 const tides=()=>{const a=tideBox(today(),'Tide today',minuteNow()),b=tideBox(add(today(),1),'Tomorrow');return a||b?`<div class="wxs tides">${a}${b}</div>`:''};
 const BINS=[['2026-12-29','recycling'],['2027-01-05','general'],['2027-01-12','recycling']];
 const binSvg=c=>`<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M6 17H34L31 50H9Z" fill="#33414a"/><path d="M12 22L13.500 45M20 22V45M28 22L26.500 45" stroke="#55656f" stroke-width="1.500"/><circle cx="11" cy="51" r="3.500" fill="#12222b"/><circle cx="29" cy="51" r="3.500" fill="#12222b"/><path d="M16 4h8v4h-8z" fill="${c}"/><rect x="3" y="7" width="34" height="10" rx="2" fill="${c}" stroke="#0c2a36" stroke-opacity=".25"/></svg>`;
@@ -805,7 +812,7 @@ function tick(){
   const d=new Date();if(test)d.setHours(0,test.m);const m=d.getHours()*60+d.getMinutes();
   $('#clock').textContent=d.toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}).toLowerCase();$('#date').textContent=nice(today());
   const w=tides();if(w!==tideWas){tideWas=w;$('#tide').innerHTML=w}clearTides();
-  document.body.dataset.phase=m<300||m>=1245?'night':m<400?'dawn':m<1130?'day':'dusk';
+  drawMoon();document.body.dataset.phase=m<300||m>=1245?'night':m<400?'dawn':m<1130?'day':'dusk';
 }
 
 /* ---- phone ---- */
@@ -1080,7 +1087,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='6aaa3451';
+const BUILD='586128cf';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
