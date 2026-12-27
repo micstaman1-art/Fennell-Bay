@@ -21,6 +21,8 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,.clock{font-family:"Pa
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #spin{position:fixed;top:0;right:0;bottom:0;left:0;z-index:25;background:#0b3b4c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:14px;overflow:hidden;transition:background-color .5s;--w:min(94vw,58vh)}#spin[hidden]{display:none}#spin.won{background:var(--c)}
+#wall{position:fixed;top:0;right:0;bottom:0;left:0;z-index:19;display:flex;flex-direction:column;padding:1.4vh 1.6vw;font-size:16px;background:repeating-linear-gradient(180deg,#d3a878 0 46px,#a87c50 46px 48px);color:#2b1a0d}#wall[hidden]{display:none}#wall .bar{display:flex;align-items:center;gap:12px;flex:none}#wall h2{margin:0 auto 0 0;background:#6d4c33;color:#fff;padding:.15em .6em .22em;font-size:max(24px,3.6vh)}#wall .btn{background:#0b3b4c;color:#fff;font-size:max(17px,2.2vh);padding:.5em 1.1em}#wall .btn[hidden]{display:none}#wall .btn:focus-visible,#wall .pola:focus-visible{outline:5px solid #0b3b4c;outline-offset:3px}
+#wall .all{flex:1;min-height:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--g)}#wall .pola{width:var(--s);height:calc(var(--s)*1.18);margin:0;padding:calc(var(--s)*.035) calc(var(--s)*.035) 0;border:0;cursor:pointer;display:flex;flex-direction:column;overflow:hidden}#wall .pola img{flex:1;height:0;min-height:0;width:100%;aspect-ratio:auto;object-fit:cover}#wall .pola p{flex:none;font-size:calc(var(--s)*.085);line-height:1.15;min-height:0;margin:.2em 0 0;padding:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#wall .pola small{flex:none;text-align:center;font-size:max(12px,calc(var(--s)*.05));font-weight:600;color:#4b6671;margin:.1em 0 .45em}#wall .all>img{width:100%;height:100%;object-fit:contain}#wall .none{font-size:max(22px,3.4vh);font-weight:700;background:#fff;padding:.8em 1.2em}
 #onair,#air{position:fixed;top:0;right:0;bottom:0;left:0;background:#000;color:#fff}#onair{z-index:20}#air{z-index:26;display:flex;flex-direction:column}#onair[hidden],#air[hidden]{display:none}#onair video{width:100%;height:100%;object-fit:contain;display:block}#onair p{position:absolute;left:2vw;top:2vw;margin:0;padding:.35em .7em;border-radius:8px;background:#b3261e;font-weight:700;font-size:max(18px,1.6vw)}
 #onair{overflow:hidden}#onair video{transition:transform .25s ease-out}#air .lens{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}#air video{width:100%;height:100%;object-fit:contain;display:block}#air .zoom{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:8px;pointer-events:none}#air .zoom>*{pointer-events:auto;min-width:52px;min-height:52px;border-radius:26px;background:#000a;color:#fff;font-size:26px;font-weight:700;border:0}#air .zoom output{pointer-events:none;font-size:18px;display:grid;place-items:center;padding:0 10px}#air p{margin:0;padding:12px 16px;font-size:18px;font-weight:700;text-align:center;background:#0c2a36}#air p.on{background:#b3261e}#air .acts{display:flex;gap:10px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#0c2a36;margin:0}#air .acts .btn{flex:1;background:#ffffff26;color:#fff;padding:10px 6px}#air .acts .btn.big1{background:#fff;color:#b3261e}
 #cast{display:none}#spin.cast>#disc,#spin.cast>#picked{display:none}#spin.cast>#cast{display:flex;flex-direction:column;width:100%;max-width:720px;height:100%;gap:12px}#cast h2{font-size:28px;color:#fff;margin:6px 0 0}#cast p{font-size:16px;margin:0}#cast .names{flex:1;min-height:0;overflow-y:auto;align-content:start;margin:0;padding:2px;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}#cast .names button{min-height:50px;font-size:16px;line-height:1.1;padding:4px;border:2px solid transparent}#cast .names button[aria-pressed=false]{background:none;border-color:#ffffff4d;color:#ffffffa6;text-decoration:line-through}#cast .acts{display:flex;gap:10px;padding-bottom:env(safe-area-inset-bottom)}#cast .acts .btn{flex:1;background:#ffffff26;color:#fff}#cast .acts .btn.big1{flex:2;background:#ffc93c;color:#0c2a36}#cast .btn:disabled{opacity:.45}
@@ -161,7 +163,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
  <div id="shut" role="alert" hidden><p></p></div>
  <div class="sky"><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div>
   <div class="when"><h1 class="house">Fennell Bay</h1><div class="clock" id="clock"></div><p id="date"></p><div id="now" hidden></div><div id="tide"></div></div>
-  <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="voice">Pelican voice: on</button><button data-a="spin">Name spinner</button><button data-a="test">Test mode</button></div>
+  <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="voice">Pelican voice: on</button><button data-a="wall">All photos</button><button data-a="spin">Name spinner</button><button data-a="test">Test mode</button></div>
   <div id="test" role="group" aria-label="Test mode" hidden></div>
   <div id="plane" role="status"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 32Q14 20 40 22L104 26L116 8H120L116 36Q70 46 30 42Q12 42 8 32Z" fill="#ffc93c"/><path d="M34 26L48 6H64L58 26Z" fill="#fff"/><path d="M36 38L50 54H66L62 38Z" fill="#e0a913"/><rect x="3" y="16" width="4" height="32" rx="2" fill="#062a3a"/><path d="M22 23L30 14H42L44 23Z" fill="#8fd4ea"/></svg><u></u><span></span></div>
   <div id="say" role="status" hidden><p></p><small></small><em hidden>Press OK on the remote to hear me</em></div>
@@ -214,6 +216,7 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 </div>
 <form id="gate" hidden><div><h2>Fennell Bay</h2><label for="gatecode">Enter the code to open the family board</label><input id="gatecode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60"><p id="gatesay" role="status">The code is on the TV, next to the QR code. You only need it once on this device.</p><button class="btn">Open the board</button></div></form>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="wall" role="dialog" aria-label="All Live photos" hidden><div class="bar"><h2>Live photos</h2><button class="btn" data-a="wallbig" hidden>Back to all</button><button class="btn" data-a="wall">Close</button></div><div class="all"></div></div>
 <div id="onair" hidden><video playsinline autoplay></video><p></p></div><div id="air" role="dialog" aria-label="Your live stream" hidden><div class="lens"><video playsinline autoplay muted></video><div class="zoom"><button data-a="zoomout" aria-label="Zoom out">−</button><output>1×</output><button data-a="zoomin" aria-label="Zoom in">+</button></div></div><p role="status"></p><div class="acts"></div></div>
 <div id="spin" role="dialog" aria-label="Name spinner" hidden><div id="cast"></div><div id="disc"></div><div id="picked"><p aria-live="polite"></p><small></small><div class="acts"></div></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
@@ -552,6 +555,17 @@ async function madeVoice(t,mouth){ // true once said, null if the browser wants 
   const wav=await new Promise((ok,no)=>{const s=setTimeout(no,40000);maker.onmessage=e=>{clearTimeout(s);ok(e.data)};maker.onerror=e=>{e.preventDefault();clearTimeout(s);maker=null;no(e)};maker.postMessage(t)});
   return playSound(wav,mouth);
 }
+/* ---- every Live photo at once, filling the TV ---- */
+let wallOpen=false,wallOne=null,wallAt=0,wallHtml='';
+function drawWall(){
+  const box=$('#wall'),open=view==='tv'&&wallOpen;if(open&&Date.now()-wallAt>600000)wallOpen=false;box.hidden=!(open&&wallOpen);if(box.hidden){wallOne=null;wallHtml='';return}
+  const l=posts().filter(p=>p.type==='photo'),one=l.find(p=>p.id===wallOne),n=l.length,el=box.querySelector('.all'),W=el.clientWidth,H=el.clientHeight,g=Math.round(W*.012);if(!one)wallOne=null;
+  let s=0;for(let c=1;c<=n;c++){const rows=Math.ceil(n/c);s=Math.max(s,Math.min((W-g*(c-1)-8)/c,(H-g*(rows-1)-22)/rows/1.18))} // the biggest size that fits them all
+  box.style.setProperty('--s',Math.floor(s)+'px');box.style.setProperty('--g',g+'px');box.querySelector('[data-a=wallbig]').hidden=!one;box.querySelector('h2').textContent=one?(one.text||name(one.by)):'Live photos';
+  const h=one?img(one.id,one.text):l.map(p=>`<button class="pola" data-a="wallbig" data-id="${E(p.id)}">${img(p.id,p.text)}${p.text?`<p>${E(p.text)}</p>`:''}<small>${E(name(p.by))}</small></button>`).join('')||'<p class="none">No photos on Live yet. Scan the code to add one.</p>';
+  if(h.replace(/ src="[^"]*"/g,'')!==wallHtml){wallHtml=h.replace(/ src="[^"]*"/g,'');el.innerHTML=h;loadPics()}
+}
+addEventListener('resize',()=>{if(wallOpen)drawWall()});addEventListener('keydown',e=>{if(e.key==='Escape'&&wallOpen){if(wallOne)wallOne=null;else wallOpen=false;drawWall()}});
 /* ---- live streaming: the picture goes straight from the phone or laptop to the TV. The board only carries the short notes the two need to find each other:
    board/stream says who is live, each TV leaves board/v_<id> asking to watch, and the streamer answers in board/a_<id>. All are removed afterwards ---- */
 let air=null,rx=null;const tries={},ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}]};
@@ -856,7 +870,7 @@ function draw(){
   const h=setup().house||'Fennell Bay';$$('.house').forEach(x=>x.textContent=h);
   const h1=halted();$('#halt').hidden=!h1;if(h1&&form&&form.kind!=='login'&&$('#dlg').open)$('#dlg').close();
   const c1=view==='tv'&&!example&&adm().tv===true;$('#shut').hidden=!c1;if(c1)$('#shut p').textContent=adm().tvmsg||'The board is paused right now.';if(view==='tv')orders();
-  if(test&&view!=='tv')endTest();drawSpin();relay();cam(1);if(view==='tv'){drawTV();drawQR();pelican();hear()}else drawPhone();
+  if(test&&view!=='tv')endTest();drawSpin();relay();drawWall();cam(1);if(view==='tv'){drawTV();drawQR();pelican();hear()}else drawPhone();
 }
 
 /* ---- forms ---- */
@@ -919,7 +933,8 @@ const ACT={
  spincut:()=>{const w=sp().win;if(!w||turning)return;soundOn().then(pop);setSpin({gone:{[w]:true},win:null})},spinall:()=>setSpin({gone:null,win:null}),spinoff:()=>{const prep=!!cut&&!shown;cut=null;spinHere=false;drawSpin();if(!prep)setSpin({on:false});shown=false},
  admin:askCode,admphones:()=>{const on=!adm().phones;order({phones:on},on?'Phones are paused':'Phones are back on')},
  admtv:()=>{const on=!adm().tv,t=$('#tvmsg').value.trim();$('#tvmsg').blur();order(on?{tv:true,tvmsg:t}:{tv:false},on?'The TV is paused':'The TV is back on')},admmsg:()=>{const t=$('#tvmsg').value.trim();$('#tvmsg').blur();order({tvmsg:t},'Message updated')},
- admtune:()=>$('#tune').click(),admhush:()=>order({hush:Date.now()},'Stopped'),admquiet:()=>order({quiet:!adm().quiet}),live:()=>need(()=>{if(!canShare())return goLive('camera');form={kind:'live',id:null,preset:{}};$('#dlg').innerHTML='<form id="ff"><h2 id="dt">Stream live to the TV</h2><div class="acts"><button type="button" class="btn" data-a="airscreen">Share my screen</button><button type="button" class="btn" data-a="aircam">Use my camera</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>';$('#dlg').showModal()}),
+ admtune:()=>$('#tune').click(),admhush:()=>order({hush:Date.now()},'Stopped'),admquiet:()=>order({quiet:!adm().quiet}),wall:()=>{wallOpen=!wallOpen;wallAt=Date.now();drawWall();if(wallOpen)$('#wall [data-a=wall]').focus()},wallbig:x=>{wallAt=Date.now();wallOne=x?.id||null;drawWall()},
+ live:()=>need(()=>{if(!canShare())return goLive('camera');form={kind:'live',id:null,preset:{}};$('#dlg').innerHTML='<form id="ff"><h2 id="dt">Stream live to the TV</h2><div class="acts"><button type="button" class="btn" data-a="airscreen">Share my screen</button><button type="button" class="btn" data-a="aircam">Use my camera</button><button type="button" class="btn alt" data-a="close">Cancel</button></div></form>';$('#dlg').showModal()}),
  airscreen:()=>{$('#dlg').close();goLive('screen')},aircam:()=>{$('#dlg').close();goLive('camera')},airstop:stopLive,zoomin:()=>air&&setZoom(air.z*1.3),zoomout:()=>air&&setZoom(air.z/1.3),airflip:flip,airmic:()=>{if(!air)return;air.sound=!air.sound;air.media.getAudioTracks().forEach(t=>t.enabled=air.sound);camBar()},
  admair:()=>save('board','stream',{on:false}).then(ok=>ok&&toast('The live stream is off')),
  admwheel:()=>setSpin({on:false}).then(ok=>ok&&toast('The spinner is off the TV')),admload:()=>order({reload:Date.now()},'The TV is refreshing'),
@@ -1038,9 +1053,9 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='8e3195be';
+const BUILD='a13f9f1d';
 async function freshen(){
-  if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
+  if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
     if(!/^[0-9a-f]{8}$/.test(v)||v===BUILD||sessionStorage.getItem('fb-tried')===v||form)return;
     sessionStorage.setItem('fb-tried',v);if(document.fullscreenElement)sessionStorage.setItem('fb-full','1'); // one try per version, so it can't loop
@@ -1062,7 +1077,7 @@ function start(d){
   if(d?.view){view=d.view;tab=d.tab;me=d.me??me}
   openKeeper();tick();draw();wake();connect().then(()=>{if(d?.example)showExample();if(d?.form){open(d.form.kind,d.form.id,merge(d.form.preset||{},d.vals||{}))}else if(d?.nm&&$('#nm'))$('#nm').value=d.nm});
   weather();setInterval(weather,60000);document.addEventListener('visibilitychange',weather);
-  setInterval(()=>{if(view==='tv'&&!turning)drawSpin()},10000);
+  setInterval(()=>{if(view==='tv'){if(!turning)drawSpin();if(wallOpen)drawWall()}},10000);
   let seen=today();setInterval(()=>{tick();if(today()!==seen){seen=today();draw()}},5000);
   setInterval(()=>{if(view==='tv'){turn();pelican(true)}},14000);setInterval(()=>{if(view==='tv')drawLive(true)},7000);setTimeout(sweep,20000);setInterval(sweep,60000);
 }
