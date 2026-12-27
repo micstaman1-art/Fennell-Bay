@@ -130,11 +130,11 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #ahead table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.2em;line-height:1.3}#ahead th{text-align:left;font-weight:600;color:#cfe8ee;padding:0 .5em .4em 0}#ahead th:first-child{width:6em}
 #ahead td{vertical-align:top;padding:.5em .5em .5em 0;border-top:.1em solid #ffffff40}#ahead td:first-child{font-weight:800}#ahead td:first-child,#ahead .need{white-space:nowrap}#ahead .tag{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:top}#ahead .need{font-weight:600;font-size:.92em}#ahead th:nth-child(2){width:33%}#ahead td{font-size:1.08em}#ahead .tag{background:#fff;color:#0c2a36}
 #ahead td>div:not(.ev){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-#jetty{position:relative;z-index:2;margin:calc(9em - 33vh) 4em 0 0;padding:1.1em 1.7em calc(.8em + var(--badge,0px));overflow:hidden;display:grid;grid-template-rows:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,2.2fr);gap:.7em;color:#2b1a0d;background:repeating-linear-gradient(180deg,#d3a878 0 3.1em,#a87c50 3.1em 3.25em);border-inline:.8em solid #6d4c33}
-#jetty h2{background:#6d4c33;color:#fff;display:table;padding:.15em .6em .22em;font-size:1.75em;margin-bottom:.5em}#notes,#shop{overflow:hidden;min-height:0}#shop{display:flex;flex-direction:column}#jetty #shop h2{align-self:start;font-size:1.35em;margin-bottom:.3em;padding:.1em .6em .16em}#shop .pad{flex:1;min-height:0;overflow:hidden;background:#fff;color:#0c2a36;box-shadow:.2em .25em 0 #6d4c3380;padding:.3em .8em;margin:0 .25em .3em 0;font-size:1.15em;line-height:1.35}#shop .pad ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1em}#jetty #shop li{font-size:1em;line-height:1.3;padding:.04em 0;gap:.5em;align-items:center}#shop li::before{content:"";flex:none;width:.72em;height:.72em;border:.12em solid #0b6078;border-radius:.18em}#shop li.plus::before{display:none}
+#jetty{position:relative;z-index:2;margin:calc(9em - 33vh) 4em 0 0;padding:1.1em 1.7em calc(.8em + var(--badge,0px));overflow:hidden;display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,3.3fr);gap:.7em;color:#2b1a0d;background:repeating-linear-gradient(180deg,#d3a878 0 3.1em,#a87c50 3.1em 3.25em);border-inline:.8em solid #6d4c33}
+#jetty h2{background:#6d4c33;color:#fff;display:table;padding:.15em .6em .22em;font-size:1.75em;margin-bottom:.5em}#notes{overflow:hidden;min-height:0}
 #jetty #live h2{align-self:start}#live{min-height:0;display:flex;flex-direction:column}.stage{flex:1;min-height:0;display:flex;gap:1em;justify-content:center;align-items:center;padding:.3em 0 .6em}.stage.in{animation:deal .5s ease-out}@keyframes deal{from{transform:translateY(1.5em);opacity:0}}
 .pola{background:#fdfcf7;color:#22313a;padding:.6em .6em 0;box-shadow:0 .2em .7em #2b1a0d73;display:flex;flex-direction:column;border-radius:.15em}.pola img{display:block;width:100%;background:#24505f;color:transparent;object-fit:cover;min-height:0}.pola p{font:700 1.7em/1.15 Caveat,cursive;text-align:center;padding:.25em .1em .3em;min-height:1.6em;flex:none;overflow-wrap:anywhere}
-#live .pola{max-height:97%;width:47.5%}#live .pola.one{width:74%;height:96%}#live .pola img{aspect-ratio:1/1.08;flex:0 1 auto}#live .pola.one img{flex:1;height:0;aspect-ratio:auto}#live .pola p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:.2em;padding-bottom:0;min-height:1.2em}#live .pola small{display:block;flex:none;text-align:center;font-size:1em;font-weight:600;color:#4b6671;margin:0 0 .5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pola:nth-child(odd){transform:rotate(-1.8deg)}.pola:nth-child(even){transform:rotate(1.6deg)}
+#live .pola{max-height:97%;width:47.5%}#live .pola.p1{width:74%;height:96%}#live .pola img{aspect-ratio:1/1.08;flex:0 1 auto}#live .pola.p2{width:80%;height:48%}#live .pola.p3,#live .pola.p4{width:47%;height:47.5%}#live .pola.p1 img,#live .pola.p2 img,#live .pola.p3 img,#live .pola.p4 img{flex:1;height:0;aspect-ratio:auto}#live .pola.p3 p,#live .pola.p4 p,#live .pola.p2 p{-webkit-line-clamp:1;min-height:0}.stage{flex-wrap:wrap;gap:.6em 1em!important;align-content:center}#live .pola p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:.2em;padding-bottom:0;min-height:1.2em}#live .pola small{display:block;flex:none;text-align:center;font-size:1em;font-weight:600;color:#4b6671;margin:0 0 .5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pola:nth-child(odd){transform:rotate(-1.8deg)}.pola:nth-child(even){transform:rotate(1.6deg)}
 #live .card{align-self:flex-start;max-height:100%;width:100%;margin:0 .25em .2em 0;background:#fff;color:#0c2a36;box-shadow:.2em .25em 0 #6d4c3380;padding:.8em 1.1em;overflow:hidden;overflow-wrap:anywhere}#live .card h3{font-size:1.55em;line-height:1.22;font-weight:800;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#live .card>small{display:block;font-size:1.05em;font-weight:600;color:#4b6671;margin:.15em 0 .6em}
 #live .say{font-size:1.25em;line-height:1.28;padding:.4em .7em;margin-top:.4em;background:#e3f2f4;border-radius:.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .opt{position:relative;display:flex;justify-content:space-between;gap:.8em;align-items:center;overflow:hidden;background:#e3f2f4;border-radius:.4em;font-weight:600;text-align:left}.opt i{position:absolute;inset:0 auto 0 0;background:#9ed3dc}.opt span,.opt b{position:relative;overflow-wrap:anywhere}#live .opt{font-size:1.25em;padding:.36em .7em;margin-top:.36em;line-height:1.25}#live .opt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -168,7 +168,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
   <div id="nye" hidden></div>
   <div id="sign"><b>Scan<br>to join<small id="codeis" hidden></small></b><div id="qr"></div></div>
  </div>
- <div class="low"><div id="left"><section id="tday"></section><figure id="cam" class="cam" hidden><div><img alt="The lake from Belmont" hidden></div><figcaption><span class="shotat"></span>, <a href="https://www.windy.com/webcams/1638846846" target="_blank" rel="noopener">Windy.com</a></figcaption></figure></div><section id="ahead"><h2>Coming up</h2><div id="roll" tabindex="0" role="region" aria-label="Coming up"></div><button id="more" aria-label="Show later days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button><button id="less" class="end" aria-label="Show earlier days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button></section><div id="jetty"><section id="notes"></section><section id="shop"></section><section id="live"></section></div></div>
+ <div class="low"><div id="left"><section id="tday"></section><figure id="cam" class="cam" hidden><div><img alt="The lake from Belmont" hidden></div><figcaption><span class="shotat"></span>, <a href="https://www.windy.com/webcams/1638846846" target="_blank" rel="noopener">Windy.com</a></figcaption></figure></div><section id="ahead"><h2>Coming up</h2><div id="roll" tabindex="0" role="region" aria-label="Coming up"></div><button id="more" aria-label="Show later days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button><button id="less" class="end" aria-label="Show earlier days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button></section><div id="jetty"><section id="notes"></section><section id="live"></section></div></div>
  <div class="flag ex" hidden>Example data. Nothing here is saved. <button data-a="unexample">Back to our board</button></div>
 </main>
 
@@ -234,7 +234,7 @@ const DATABASE_URL='https://fennelbay-75e56-default-rtdb.asia-southeast1.firebas
 const PAGE_URL='';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const COLS=['people','events','meals','notices','board','shop','pelican','posts','album'];
+const COLS=['people','events','meals','notices','board','pelican','posts','album'];
 const HUES=['#b3203a','#0b6078','#7a4a12','#5b3fa0','#1f6b3a','#b0447f','#2f56b0','#a3480c','#45606b','#6d2f63','#0a6b66','#7d5b00'];
 const blank=()=>Object.fromEntries(COLS.map(c=>[c,{}]));
 let S=blank(),me=null,tab='today',view='tv',example=false,sky=null,earlier=false,npos=0,nshown=0,loaded=false,db=null,offline='',page=0,form=null,undo=null;
@@ -301,16 +301,15 @@ const binNights=()=>{const t=today();return BINS.filter(([d])=>d>=t).map(([d,k])
 const binCard=(b,c)=>`<div class="${c} bins${b.now?' pin':''}"><span>${b.pics}</span><div><b>Bins out ${b.when}</b><small>${b.what}</small></div></div>`;
 const notes=()=>list('notices').sort((a,b)=>(!!b.pin-!!a.pin)||(b.at||0)-(a.at||0));
 const board=()=>[...binNights().slice(0,1),...notes()]; // the next bin night takes its turn with the notices
-const toBuy=()=>list('shop').filter(x=>!x.got).sort((a,b)=>(a.at||0)-(b.at||0));
-const bought=()=>list('shop').filter(x=>x.got).sort((a,b)=>(b.gotAt||0)-(a.gotAt||0));
+
 
 /* ---- live: photos, questions and polls. Pictures are kept apart from the rest and fetched only when they are on screen ---- */
 const pics={},asked={},ABC=['a','b','c','d','e'];let lpos=0,lhtml='',shotNew='',older=20;
 const DAY=86400000; // Live posts last a day: hidden at 24 hours, then wiped from the database with their photo by whichever device is open
-async function sweep(){if(!db||example||!loaded||document.hidden)return;for(const p of list('posts'))if(p.at&&Date.now()-p.at>DAY+1800000)try{if(p.type==='photo'&&!S.album[p.id]){await db.photo?.del(p.id);delete pics[p.id]}await db.doc('posts/'+p.id).delete()}catch{}
+async function sweep(){if(!db||example||!loaded||document.hidden)return;for(const p of list('posts'))if(p.at&&Date.now()-p.at>DAY+(p.type==='photo'?0:1800000))try{if(p.type==='photo'&&!S.album[p.id]){const{id,...o}=p;await db.doc('album/'+id).set({...o,saved:Date.now()})}await db.doc('posts/'+p.id).delete()}catch{}
   for(const p of list('pelican'))if(p.voice&&Date.now()-p.at>600000)try{await db.photo?.del(p.id);await db.doc('pelican/'+p.id).delete();delete clips[p.id]}catch{}} // recordings are wiped soon after their 5 minutes
-let alb=false;const album=()=>list('album').filter(p=>p.saved).sort((a,b)=>b.at-a.at); // photos kept for good: moved out of Live, so the daily wipe never sees them
-const posts=()=>list('posts').filter(p=>FORMS[p.type]&&p.at&&!S.album[p.id]&&Date.now()-p.at<DAY).sort((a,b)=>b.at-a.at);
+let alb=false;const album=()=>list('album').filter(p=>p.saved).sort((a,b)=>b.at-a.at); // photos kept for good: moved out of Live, and the daily wipe moves them here too
+const posts=()=>list('posts').filter(p=>FORMS[p.type]&&p.at&&(!S.album[p.id]||p.kept)&&Date.now()-p.at<DAY).sort((a,b)=>b.at-a.at);
 const replies=p=>Object.entries(p.replies||{}).filter(e=>e[1]?.text).map(([id,x])=>({id,...x})).sort((a,b)=>a.at-b.at);
 const votes=p=>{const o=ABC.filter(k=>p[k]),v=Object.entries(p.votes||{}).filter(e=>o.includes(e[1])&&S.people[e[0]]);return{n:v.length,o:o.map(k=>{const w=v.filter(e=>e[1]===k).map(e=>e[0]);return{k,t:p[k],w,pc:v.length?Math.round(w.length/v.length*100):0}})}};
 const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<360?Math.floor(m/60)+(m<120?' hour ago':' hours ago'):rel(key(new Date(t)))};
@@ -323,12 +322,12 @@ function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(f
   const k=Math.min(1,960/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.74);okPic(d)?ok(d):no()};i.src=u})}
 $('#dlg').addEventListener('change',e=>{if(e.target.id==='f-wash-'+DISHES&&!e.target.checked){e.target.checked=true;toast('Nice try buddy')}});
 $('#pick').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{shotNew=await shrink(f);open('photo')}catch{toast("That photo wouldn't open. Try another one.")}});
-function drawLive(deal){ // TV: one question or poll, or two photos, at a time
+function drawLive(deal){ // TV: one question or poll, or up to four photos, at a time
   const pages=[],l=posts().slice(0,16);let half=null;
-  for(const p of l)if(p.type==='photo'){if(half){half.push(p);half=null}else pages.push(half=[p])}else pages.push([p]);
+  for(const p of l)if(p.type==='photo'){if(half){half.push(p);if(half.length>3)half=null}else pages.push(half=[p])}else pages.push([p]);
   if(deal)lpos++;if(lpos>=pages.length)lpos=0;const pg=pages[lpos];let h;
   if(!pg)h='<div class="card"><h3>Share a photo, ask a question or start a poll</h3><small>Scan the code, then tap Live.</small></div>';
-  else if(pg[0].type==='photo')h=pg.map(p=>`<figure class="pola${pg.length<2?' one':''}" style="margin:0">${img(p.id,p.text)}<p>${E(p.text||'')}</p><small>${E(name(p.by))}</small></figure>`).join('');
+  else if(pg[0].type==='photo')h=pg.map(p=>`<figure class="pola p${pg.length}" style="margin:0">${img(p.id,p.text)}<p>${E(p.text||'')}</p><small>${E(name(p.by))}</small></figure>`).join('');
   else{const p=pg[0],by=`<small>${E(name(p.by))}, ${ago(p.at).replace(/^To/,'to')}</small>`;
     if(p.type==='poll'){const v=votes(p);h=`<div class="card"><h3>${E(p.text)}</h3>${by}${v.o.map(o=>`<div class="opt"><i style="width:${o.pc}%"></i><span>${E(o.t)}</span><b>${o.w.length}</b></div>`).join('')}</div>`}
     else if(p.type==='in')h=`<div class="card"><h3>${E(p.text)}</h3>${by}<div class="say insay">${inTV(p)}</div>${replies(p).slice(-2).map(x=>`<div class="say"><b>${E(name(x.by))}</b> ${E(x.text)}</div>`).join('')}</div>`;
@@ -345,8 +344,8 @@ function postCard(p){
   return`<article class="post">${body}${a.map(x=>`<div class="re"><span><b>${E(name(x.by))}</b> ${E(x.text)} <small>${ago(x.at).replace(/^To/,'to')}</small></span>${x.by===me?`<button class="edit" data-a="unreply" data-id="${id}" data-k="${E(x.id)}">Delete</button>`:''}</div>`).join('')}
   <div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${ago(p.at).replace(/^To/,'to')}</div><footer><button class="edit heart" data-a="heart" data-id="${id}" aria-pressed="${mine}" aria-label="Love this">${HEART}${h.length||''}</button><button class="edit" data-a="reply" data-id="${id}">${p.type==='ask'?'Answer':'Reply'}</button><button class="edit" data-a="post" data-id="${id}">Edit</button>${p.type==='photo'?`<button class="edit" data-a="archive" data-id="${id}">Archive</button><button class="edit" data-a="keep" data-id="${id}">Save</button>`:''}</footer></article>`;
 }
-function albumPage(){const l=album();return`<h2>Photo archive</h2><button class="btn alt" data-a="album">Back to Live</button><p class="by">These stay here until someone deletes them. They don't show on the TV.</p>${l.slice(0,older).map(p=>`<article class="post"><button class="pola" data-a="zoom" data-id="${E(p.id)}" aria-label="Open photo">${img(p.id,p.text)}<p>${E(p.text||'')}</p></button><div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${E(new Date(p.at).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}))}</div><footer><button class="edit" data-a="keep" data-id="${E(p.id)}">Save</button><button class="edit" data-a="unalbum" data-id="${E(p.id)}">Delete</button></footer></article>`).join('')||'<p class="empty">Nothing archived yet. Tap Archive under a photo on Live to keep it here.</p>'}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
-function livePage(){if(alb)return albumPage();const l=posts(),kept=album().length;return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button><button class="btn" data-a="askin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-4 3-6 6.500-6 2 0 3.700.6 5 1.800M15 19l2.500 2.500L22 16.500"/></svg>Who's in?</button></div>${canLive()?'<button class="btn" data-a="live" style="width:100%">Stream live to the TV</button>':''}${canPic()?`<button class="btn alt" data-a="album" style="margin-top:10px">Photo archive${kept?` (${kept})`:''}</button>`:''}${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask something, start a poll or see who\'s in. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">Posts disappear after 24 hours. Archive a photo to keep it.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
+function albumPage(){const l=album();return`<h2>Photo archive</h2><button class="btn alt" data-a="album">Back to Live</button><p class="by">These stay here until someone deletes them. They don't show on the TV.</p>${l.slice(0,older).map(p=>`<article class="post"><button class="pola" data-a="zoom" data-id="${E(p.id)}" aria-label="Open photo">${img(p.id,p.text)}<p>${E(p.text||'')}</p></button><div class="by" style="margin:10px 0 0">${E(name(p.by))}, ${E(new Date(p.at).toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}))}</div><footer>${posts().some(q=>q.id===p.id)?'<span class="by" style="margin:0;align-self:center">On Live now</span>':`<button class="edit" data-a="restore" data-id="${E(p.id)}">Restore</button>`}<button class="edit" data-a="keep" data-id="${E(p.id)}">Save</button><button class="edit" data-a="unalbum" data-id="${E(p.id)}">Delete</button></footer></article>`).join('')||'<p class="empty">Nothing archived yet. Photos move here after a day on Live, or tap Archive under one.</p>'}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
+function livePage(){if(alb)return albumPage();const l=posts(),kept=album().length;return`<h2>Live</h2><div class="three">${canPic()?'<button class="btn" data-a="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7"/></svg>Add photo</button>':''}<button class="btn" data-a="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-8l-4 4v-4H4zM10 9.200a2 2 0 1 1 2.600 1.900c-.4.150-.6.400-.6.900M12 13.800v.1"/></svg>Ask</button><button class="btn" data-a="poll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Poll</button><button class="btn" data-a="askin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c0-4 3-6 6.500-6 2 0 3.700.6 5 1.800M15 19l2.500 2.500L22 16.500"/></svg>Who's in?</button></div>${canLive()?'<button class="btn" data-a="live" style="width:100%">Stream live to the TV</button>':''}${canPic()?`<button class="btn alt" data-a="album" style="margin-top:10px">Photo archive${kept?` (${kept})`:''}</button>`:''}${l.slice(0,older).map(postCard).join('')||'<p class="empty">Nothing here yet. Share a photo, ask something, start a poll or see who\'s in. It shows up on the TV too.</p>'}${l.length?'<p class="empty" style="border-top:1px solid var(--line);padding-top:14px">After 24 hours, photos move to the archive and everything else disappears.</p>':''}${l.length>older?'<button class="btn alt" data-a="older">Show older</button>':''}`}
 
 /* ---- storage: one small adapter, so moving to another host means replacing only this block ---- */
 const settled={};
@@ -454,7 +453,7 @@ function showExample(){
   notices:{a:{text:'Bins go out Tuesday night. Yellow lid this week.',pin:true,by:'x0',at:3},b:{text:'Whoever has the blue esky, can it come back to the shed please?',by:'x1',at:2},c:{text:'Spare towels are in the hall cupboard.',by:'x2',at:1}},
   pelican:{a:{text:'Whose turn is it to feed me?',by:'x2',at:Date.now()}},
   posts:{i1:{type:'in',text:'Kayaks to the bridge at 3',by:'x1',at:Date.now()-1e5,ins:y(1,3,4),guests:{g1:{n:'Tommy'},g2:{n:'Mia'}}},p1:{type:'photo',text:'Sunset off the jetty',by:'x4',at:Date.now()-6e5,hearts:y(1,2,3)},p2:{type:'photo',text:'Nan caught one!',by:'x3',at:Date.now()-12e5},q1:{type:'ask',text:'Does anyone have a spare phone charger?',by:'x5',at:Date.now()-3e5,replies:{a:{text:'Yep, top drawer in the kitchen',by:'x0',at:2},b:{text:'I have a USB-C one too',by:'x1',at:3}}},v1:{type:'poll',text:'What should we do on Saturday?',a:'Kayaks',b:'Beach at Caves',c:'Board games',by:'x0',at:Date.now()-9e5,votes:{x1:'b',x2:'c',x3:'b',x4:'a',x5:'b'}}},
-  shop:Object.fromEntries(['Milk x3','Bread','Snags','Tomato sauce','Ice','Bananas','Sunscreen','Dishwashing tablets','Eggs'].map((text,i)=>['s'+i,{text,by:'x'+i%7,at:i,got:i===8}]))};
+};
   for(const[id,a,b]of[['p1','#ff9e5e','#3b3f78'],['p2','#8fd4ea','#1f7f94']]){const c=document.createElement('canvas');c.width=c.height=300;const g=c.getContext('2d'),l=g.createLinearGradient(0,0,0,300);l.addColorStop(0,a);l.addColorStop(1,b);g.fillStyle=l;g.fillRect(0,0,300,300);g.fillStyle='#ffe9b0';g.beginPath();g.arc(150,140,38,0,7);g.fill();g.fillStyle='#123c4c';g.fillRect(0,190,300,110);pics[id]=c.toDataURL('image/jpeg',.8)}
   me='x3';npos=0;lpos=0;for(const c of COLS)settled[c]=true;page=0;draw();
 }
@@ -489,15 +488,13 @@ function drawTV(){
   const rows=days().filter(k=>k>t),h=rows.length?`<table><thead><tr><th>Day</th><th>Plans</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody>${rows.map(k=>`<tr><td>${k===add(t,1)?'Tomorrow':nice(k,{weekday:'short',day:'numeric'}).replace(',','')}</td><td>${planCell(evs(k))}</td>${['lunch','dinner'].map(m=>`<td><div>${who(meal(k,m))}</div>${on(meal(k,m).wash).length?`<small class="up">Dishes: ${E(words(meal(k,m).wash))}</small>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p style="font-size:1.4em">That was the last day on the calendar.</p>';
   if(h!==rolled){rolled=h;const el=$('#roll'),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y} // keep its place when something changes
   fit();arrow();
-  const grid=getComputedStyle($('#tv')).display==='grid',n=board(),nb=$('#notes'),sb=$('#shop');
+  const grid=getComputedStyle($('#tv')).display==='grid',n=board(),nb=$('#notes');
   $('#jetty').style.setProperty('--badge',document.querySelector('body>iframe')?'60px':'0px'); // keep clear of the host's corner badge
   if(npos>=n.length)npos=0;
   const noteHtml=k=>'<h2>Noticeboard</h2>'+n.slice(npos,npos+k).map(x=>x.pics?binCard(x,'note'):`<div class="note${x.pin?' pin':''}"><p>${E(x.text)}</p>${x.whosin?`<p class="ins">${inTV(x)}</p>`:''}<small>${E(name(x.by))}</small></div>`).join('')+(notes().length?'':'<div class="note"><p>No notices yet. Scan the code to post the first one.</p></div>');
   if(!grid)nb.innerHTML=noteHtml(3);
   else{nshown=Math.min(3,n.length-npos)||0;nb.innerHTML=noteHtml(nshown);while(nshown>1&&nb.scrollHeight>nb.clientHeight+1)nb.innerHTML=noteHtml(--nshown)} // as many as fit, the rest on the next turn
-  const buy=toBuy(),shopHtml=k=>`<h2>Shopping list</h2><div class="pad">${buy.length?`<ul>${buy.slice(0,k).map(x=>`<li><span>${E(x.text)}</span></li>`).join('')}${buy.length>k?`<li class="plus"><span>And ${buy.length-k} more</span></li>`:''}</ul>`:'Nothing to buy. Scan the code to add something.'}</div>`;
   drawLive();
-  let k=Math.min(buy.length,16);sb.innerHTML=shopHtml(k);if(grid)while(k>1&&sb.querySelector('.pad').scrollHeight>sb.querySelector('.pad').clientHeight+1)sb.innerHTML=shopHtml(--k);
 }
 function turn(){ // notices a few at a time, round and round
   npos+=nshown;if(npos>=board().length)npos=0;drawTV();
@@ -771,7 +768,7 @@ function tick(){
 }
 
 /* ---- phone ---- */
-const TABS={today:['Today','M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],live:['Live','M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7'],calendar:['Calendar','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],meals:['Meals','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4'],notices:['Notices','M5 4h14v12l-4 4H5zM15 20v-4h4M8 8h8M8 12h5'],shop:['Shopping','M3 4h2l2.5 11h10L20 7H6.2M9 19.5a.7.7 0 1 0 0 .1M16.500 19.5a.7.7 0 1 0 0 .1']};
+const TABS={today:['Today','M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8'],live:['Live','M4 8h4l2-3h4l2 3h4v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7'],calendar:['Calendar','M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],meals:['Meals','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 1-4 5-4 9h4'],notices:['Notices','M5 4h14v12l-4 4H5zM15 20v-4h4M8 8h8M8 12h5']};
 const slot=(k,m)=>{const x=meal(k,m);return`<button class="slot" data-a="meal" data-id="${k}-${m}"><small>${m==='lunch'?'Lunch':'Dinner'}</small>${who(x)}${x.dish?`<em>${E(x.dish)}</em>`:''}${on(x.wash).length?`<small>Washing up: ${E(words(x.wash))}</small>`:''}</button>`};
 const evRow=v=>`<div class="row"><span><b>${E(v.title)}</b><small>${[time(v.time),E(v.place)].filter(Boolean).join('. ')}</small></span><button class="edit" data-a="event" data-id="${E(v.id)}" aria-label="Edit ${E(v.title)}">Edit</button></div>`;
 // Who's in: people from the list, plus names typed in for kids and friends who aren't on it.
@@ -806,9 +803,6 @@ function drawPhone(){
     if(b.querySelector('#nm')===document.activeElement&&document.activeElement){const g=b.querySelector('.names');if(g)g.innerHTML=nameBtns();return}
     const keep=b.querySelector('#nm')?.value||'';
     h=`<h2>Who are you?</h2><p>Tap your name so everyone knows who added what. This phone will remember you.</p>${keeper?`<button class="btn ${cull?'bad':'alt'}" data-a="cull" style="margin-bottom:12px">${cull?'Done deleting':'Delete names'}</button>${cull?'<p class="by">Tap a name to delete it.</p>':''}`:''}<div class="names">${nameBtns()}</div><h3>Not on the list?</h3><form class="join" id="joinf"><input id="nm" aria-label="Your name" placeholder="Your name" maxlength="24" autocomplete="off" value="${E(keep)}"><button class="btn">Add me</button></form><div class="more"><button class="btn alt" data-a="tab" data-id="today">Just looking</button><button class="btn alt" data-a="admin">Admin</button></div>`;
-  }else if(tab==='shop'&&(loaded||example)){
-    if(b.querySelector('#shoplist')){b.querySelector('#shoplist').innerHTML=shopRows();return} // leave the box being typed in alone
-    h=`<h2>Shopping list</h2><form class="join" id="shopf"><input id="buy" aria-label="What do we need?" placeholder="Milk, bread, ice" maxlength="200" autocomplete="off" enterkeyhint="done"><button class="btn">Add</button></form><p class="empty" style="padding:6px 0 10px;font-size:14px">Put commas between items to add a few at once.</p><div id="shoplist">${shopRows()}</div>`;
   }else if(!loaded&&!example)h='<p class="empty">Opening the board…</p>';
   else if(tab==='today'){
     const e=evs(t),n=notes().filter(x=>x.pin);
@@ -828,8 +822,6 @@ function drawPhone(){
   const f=document.activeElement,k=f?.dataset?.a&&b.contains(f)?`[data-a="${f.dataset.a}"][data-id="${CSS.escape(f.dataset.id||'')}"]${f.dataset.k?`[data-k="${CSS.escape(f.dataset.k)}"]`:''}`:'';
   b.innerHTML=h;loadPics();if(k)b.querySelector(k)?.focus({preventScroll:true});
 }
-const shopRow=x=>`<button class="row buy" data-a="got" data-id="${E(x.id)}" role="checkbox" aria-checked="${!!x.got}"><i aria-hidden="true"></i><span><b>${E(x.text)}</b><small>${x.got?'Got by '+E(name(x.gotBy)):E(name(x.by))}</small></span></button>`;
-const shopRows=()=>{const a=toBuy(),g=bought();return(a.map(shopRow).join('')||`<p class="empty">${g.length?'All done. Nothing left to buy.':'Nothing on the list yet.'}</p>`)+(g.length?`<div class="hd" style="margin-top:28px"><h3>Got it</h3><button class="edit" data-a="clearshop">Clear these</button></div>${g.map(shopRow).join('')}`:'')};
 const nameBtns=()=>list('people').sort((a,b)=>String(a.name).localeCompare(b.name)).map(p=>`<button data-a="iam" data-id="${E(p.id)}" style="--c:${hue(p.id)}">${E(p.name)}</button>`).join('')||(loaded?'<p class="empty" style="grid-column:1/-1">Nobody has joined yet. Add yourself first.</p>':'<p class="empty" style="grid-column:1/-1">Loading names…</p>');
 
 /* ---- lake camera: the newest photo from the Belmont camera and the time it came in, both from Windy.com, checked every 10 minutes (website only) ---- */
@@ -906,15 +898,6 @@ async function submit(){
   if(isNew&&kind==='photo'){$('#ff .btn').textContent='Sharing…';if(!await putPic(id,shotNew)){if(form){$('#ff .btn').textContent='Share photo';$('#ff .btn').disabled=false}return}}
   if(await save(F.col,id,v)){$('#dlg').close();if(isNew&&F.add)toast(kind==='notice'?'Notice posted':kind==='pelican'?'The pelican is saying it now':F.col==='posts'?'Shared with everyone':'Added to the calendar')}else $('#ff .btn').disabled=false;
 }
-function addShop(){
-  const box=$('#buy'),items=[...new Set(box.value.split(/[,\n]/).map(x=>x.trim().replace(/\s+/g,' ').slice(0,60)).filter(Boolean))];if(!items.length)return box.focus();
-  need(async()=>{
-    if(tab!=='shop')go('shop');const same=[],now=Date.now();let ok=true;
-    for(const[i,text]of items.entries()){const old=list('shop').find(x=>String(x.text).toLowerCase()===text.toLowerCase());
-      if(old&&!old.got)same.push(old.text);else ok=await(old?save('shop',old.id,{got:false,by:me,at:now+i}):save('shop',newId(),{text,by:me,at:now+i,got:false}))&&ok}
-    const f=$('#buy');if(ok&&f){f.value='';f.focus()}if(same.length)toast(`${same.join(', ')} ${same.length>1?'are':'is'} already on the list`);
-  });
-}
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 let tt;function toast(t,u){const x=$('#toast');undo=u||null;x.querySelector('span').textContent=t;x.querySelector('button').hidden=!u;($('#dlg').open?$('#dlg'):document.body).append(x);x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,u?8000:4000)}
 let after=null; // what to do once the person has said who they are
@@ -953,22 +936,21 @@ const ACT={
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('Photo downloaded')},
  album:()=>{alb=!alb;older=20;draw();scrollTo(0,0)},
- archive:x=>need(async()=>{const p=S.posts[x.id];if(!p||p.type!=='photo')return;const old=JSON.parse(JSON.stringify(p));if(!await save('album',x.id,{...old,saved:Date.now(),savedBy:me}))return;await drop('posts',x.id);toast('Saved to the photo archive',async()=>{if(await save('posts',x.id,old))drop('album',x.id)})}), // saved first, taken down second
- unalbum:x=>need(async()=>{const old=JSON.parse(JSON.stringify(S.album[x.id]||null)),shot=pics[x.id];if(!old||!await drop('album',x.id))return;if(!example)db?.photo?.del(x.id).catch(()=>{});toast('Deleted',shot&&(async()=>{if(await putPic(x.id,shot))save('album',x.id,old)}))}),
+ archive:x=>need(async()=>{const p=S.posts[x.id];if(!p||p.type!=='photo')return;const old=JSON.parse(JSON.stringify(p));if(!await save('album',x.id,{...old,at:S.album[x.id]?.at||old.at,saved:Date.now(),savedBy:me}))return;await drop('posts',x.id);toast('Saved to the photo archive',async()=>{if(await save('posts',x.id,old)&&!old.kept)drop('album',x.id)})}), // saved first, taken down second
+ restore:x=>need(async()=>{const o=JSON.parse(JSON.stringify(S.album[x.id]||null));if(!o)return;delete o.saved;delete o.savedBy;if(await save('posts',x.id,{...o,at:Date.now(),kept:true}))toast('Back on Live for 24 hours',()=>drop('posts',x.id))}), // the archive keeps its copy, so the daily wipe can't take the photo with it
+ unalbum:x=>need(async()=>{const old=JSON.parse(JSON.stringify(S.album[x.id]||null)),shot=pics[x.id];if(!old||S.posts[x.id]&&!await drop('posts',x.id)||!await drop('album',x.id))return;if(!example)db?.photo?.del(x.id).catch(()=>{});toast('Deleted',shot&&(async()=>{if(await putPic(x.id,shot))save('album',x.id,old)}))}),
  full:()=>{let frame;try{frame=top!==self&&top.goFull}catch{}if(frame)return frame();const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();p?.catch?.(()=>toast('Full screen is blocked here. Use the TV or browser menu.'));navigator.wakeLock?.request('screen').catch(()=>{})},
  example:showExample,unexample:endExample,earlier:()=>{earlier=!earlier;draw()},
  event:x=>need(()=>open('event',x.id,x.date?{date:x.date}:x.id?{}:{date:days().find(k=>k>=today())||today()})),
  meal:x=>need(()=>open('meal',x.id,on(S.meals[x.id]?.cooks).length?{}:{cooks:{[me]:true}})),
  notice:x=>need(()=>open('notice',x.id)),pelican:x=>need(()=>open('pelican',x.id)),record:()=>need(openRec),recgo:recGo,recstop:recStop,clip:x=>openClip(x.id),
  setup:()=>open('setup','setup'),
- got:x=>need(()=>save('shop',x.id,S.shop[x.id].got?{got:false}:{got:true,gotBy:me,gotAt:Date.now()})),
- clearshop:async()=>{const old=bought().map(({id,...d})=>[id,d]);for(const[id]of old)if(!await drop('shop',id))return;toast(`Cleared ${old.length} ${old.length===1?'item':'items'}`,()=>old.forEach(([id,d])=>save('shop',id,d)))},
  close:()=>$('#dlg').close(),
- del:async()=>{const c=FORMS[form.kind].col,id=form.id,old=S[c][id];if(await drop(c,id)){const shot=old.type==='photo'?pics[id]:old.voice&&clips[id];if((old.type==='photo'||old.voice)&&!example)db?.photo?.del(id).catch(()=>{});$('#dlg').close();toast('Deleted',async()=>{if(old.voice){if(!shot||!await db.photo.set(id,shot).then(()=>true,fail))return}else if(shot&&!await putPic(id,shot))return;save(c,id,JSON.parse(JSON.stringify(old)))})}},
+ del:async()=>{const c=FORMS[form.kind].col,id=form.id,old=S[c][id];if(await drop(c,id)){const shot=old.type==='photo'?pics[id]:old.voice&&clips[id];if((old.type==='photo'||old.voice)&&!example&&!S.album[id])db?.photo?.del(id).catch(()=>{});$('#dlg').close();toast('Deleted',async()=>{if(old.voice){if(!shot||!await db.photo.set(id,shot).then(()=>true,fail))return}else if(shot&&!await putPic(id,shot))return;save(c,id,JSON.parse(JSON.stringify(old)))})}},
  undo:()=>{undo?.();$('#toast').hidden=true}
 };
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)ACT[b.dataset.a]?.(b.dataset)});
-addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='gate')return;if(e.target.id==='ff')return submit();if(e.target.id==='shopf')return addShop();
+addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='gate')return;if(e.target.id==='ff')return submit();
   const n=$('#nm').value.trim().replace(/\s+/g,' ');if(!n)return $('#nm').focus();
   const same=list('people').find(p=>String(p.name).toLowerCase()===n.toLowerCase());if(same)return toast(`${same.name} is already on the list. Tap that name, or add a surname initial.`);
   const id=newId();if(await save('people',id,{name:n,hue:Object.keys(S.people).length%HUES.length,at:Date.now()})){$('#nm').value='';$('#nm').blur();if(!S.people[id])S={...S,people:{...S.people,[id]:{name:n,hue:Object.keys(S.people).length%HUES.length}}};iam(id)}});
@@ -1056,9 +1038,9 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='c92d7cab';
+const BUILD='8e3195be';
 async function freshen(){
-  if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||$('#gatecode').value||$('#nm')?.value||$('#buy')?.value)return; // never interrupt someone typing
+  if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
     if(!/^[0-9a-f]{8}$/.test(v)||v===BUILD||sessionStorage.getItem('fb-tried')===v||form)return;
     sessionStorage.setItem('fb-tried',v);if(document.fullscreenElement)sessionStorage.setItem('fb-full','1'); // one try per version, so it can't loop
@@ -1082,7 +1064,7 @@ function start(d){
   weather();setInterval(weather,60000);document.addEventListener('visibilitychange',weather);
   setInterval(()=>{if(view==='tv'&&!turning)drawSpin()},10000);
   let seen=today();setInterval(()=>{tick();if(today()!==seen){seen=today();draw()}},5000);
-  setInterval(()=>{if(view==='tv'){turn();pelican(true)}},14000);setInterval(()=>{if(view==='tv')drawLive(true)},7000);setTimeout(sweep,20000);setInterval(sweep,600000);
+  setInterval(()=>{if(view==='tv'){turn();pelican(true)}},14000);setInterval(()=>{if(view==='tv')drawLive(true)},7000);setTimeout(sweep,20000);setInterval(sweep,60000);
 }
 start();
 }
