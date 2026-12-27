@@ -500,14 +500,22 @@ addEventListener('resize',()=>{if(view==='tv')lineUp()});
 function fitCaps(sel,base){for(const p of $$(sel)){const c=p.parentElement;let f=base(c);const least=Math.max(11,f*.5),room=c.clientHeight*.24;p.style.fontSize=f+'px';while(f>least&&(p.offsetHeight>room||p.scrollWidth>p.clientWidth+1))p.style.fontSize=(f-=1)+'px'}}
 const fitLive=()=>fitCaps('#live .pola p',c=>parseFloat(getComputedStyle(c).fontSize)*1.7),fitWall=()=>fitCaps('#wall .pola p',c=>c.clientWidth*.095);
 document.fonts?.ready.then(()=>{if(view==='tv'){fitLive();fitWall()}});
-/* the video over Live: a YouTube playlist, silent, round and round. It stops while the TV is paused or showing someone's live stream, so the Fire Stick only has one video to play */
-const VIDEO='dGfxit2VoB0',PLAYLIST='PLmSs-0cFIbfUw-lkSsSe9RTEkzNffiDK9';
+/* the video over Live: a YouTube playlist, silent, one after another. It stops while the TV is paused or showing someone's live stream, so the Fire Stick only has one video to play, and picks up where it left off */
+const VIDEO='dGfxit2VoB0',PLAYLIST='PLmSs-0cFIbfUw-lkSsSe9RTEkzNffiDK9';let vid=null;
+const vidAt=()=>{try{const v=JSON.parse(localStorage.getItem('fb-vid'));if(/^[\w-]{11}$/.test(v?.id))return{id:v.id,t:Math.max(0,Math.floor(v.t)||0)}}catch{}return{id:VIDEO,t:0}};
+const ytApi=()=>ytApi.p=ytApi.p||new Promise(ok=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;const x=document.createElement('script');x.src='https://www.youtube.com/iframe_api';x.onerror=()=>{ytApi.p=null};document.head.append(x)});
+function sizeVid(v){const f=v.f;f.style.cssText=v.k===1?'':`width:${100/v.k}%;height:${100/v.k}%;transform:scale(${v.k});transform-origin:0 0`} // YouTube picks the quality from the size of its player, so a smaller one stretched to fit uses less internet
 function drawVid(){
   const el=$('#vid'),run=!!BUILD&&view==='tv'&&loaded&&!rx?.up&&!adm().tv;el.hidden=!BUILD;
-  if(run===!!el.firstChild)return;if(!run)return el.replaceChildren();
-  const f=document.createElement('iframe');f.title='Video';f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';
-  f.src=`https://www.youtube.com/embed/${VIDEO}?list=${PLAYLIST}&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3`;el.append(f);
+  if(run===!!vid)return;if(!run){noteVid();clearInterval(vid.beat);vid=null;return el.replaceChildren()}
+  const at=vidAt(),f=document.createElement('iframe'),v=vid={f,k:1,bad:0};f.id='ytv'+Date.now();f.title='Video';f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src=`https://www.youtube.com/embed/${at.id}?list=${PLAYLIST}&start=${at.t}&autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;el.append(f);
+  ytApi().then(()=>{if(vid!==v)return;const next=()=>{if(vid===v&&v.bad++<8)v.p.nextVideo()};
+    v.p=new YT.Player(f.id,{events:{onReady:()=>{v.p.mute();v.p.playVideo()},onError:()=>setTimeout(next,1500), // one that can't be shown is skipped
+      onStateChange:e=>{if(e.data===1)v.bad=0;clearTimeout(v.end);if(e.data===0)v.end=setTimeout(next,4000)},onPlaybackQualityChange:e=>{if(/^(hd|highres)/.test(e.data)){v.k=Math.max(1,$('#vid').clientHeight/202);sizeVid(v)}}}}); // asks for less than HD; 200 pixels is the smallest player YouTube allows
+    v.beat=setInterval(noteVid,15000)}).catch(()=>{});
 }
+function noteVid(){try{const p=vid?.p,id=p?.getVideoData?.().video_id,t=p?.getCurrentTime?.();if(id&&t>0)localStorage.setItem('fb-vid',JSON.stringify({id,t}))}catch{}}
 const chat=()=>list('pelican').filter(x=>Date.now()-(x.at||0)<300000).sort((a,b)=>(a.at||0)-(b.at||0)); // each message lasts 5 minutes
 let said='',newest='',sayTurn=0;
 function pelican(next){ // the newest message pops up at once; if there are a few, take turns
@@ -649,7 +657,7 @@ async function openRx(s){
 function again(w){if(rx!==w)return;closeRx();setTimeout(relay,1500)}
 function closeRx(){const w=rx;if(!w)return;rx=null;clearTimeout(w.timer);clearTimeout(w.lost);w.pc.close();const v=$('#onair video');v.srcObject=null;$('#onair').hidden=true;drawVid();for(const k of['v_','a_'])if(S.board[k+w.id])drop('board',k+w.id)}
 for(const e of['pointerdown','keydown'])addEventListener(e,()=>{if(rx?.hush){rx.hush=false;$('#onair video').muted=false;$('#onair p').textContent=`${name(stream().by)} is live`}});
-addEventListener('pagehide',()=>{if(air)stopLive()});
+addEventListener('pagehide',()=>{noteVid();if(air)stopLive()});
 /* ---- name spinner: fills the screen on the phone that opened it and on the TV, and both turn together ---- */
 const SPIN=7000,sp=()=>S.board.spin||{};let shown=false,cut=null,spinHere=false,wheel=[],wkey='',ang=0,spun=null,turning=false;
 const inIt=()=>list('people').filter(p=>sp().gone?.[p.id]!==true).sort((a,b)=>String(a.name).localeCompare(b.name)||(a.id<b.id?-1:1));
@@ -1060,7 +1068,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='887be09a';
+const BUILD='c1db4994';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
