@@ -52,7 +52,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 .wx .flash{position:absolute;inset:0;background:#eaf2ff;opacity:0}.storm .wx .flash{animation:flash 19s ease-out infinite}@keyframes flash{0%,96.4%{opacity:0}97%{opacity:.5}100%{opacity:0}}
 .sky-grey .veil{opacity:.12}.wet .veil{opacity:.24}.pouring .veil{opacity:.4!important}
 /* after dark: nobody aboard, boats at anchor */
-.moored{display:none}[data-phase=night] .moored{display:inline}[data-phase=night] .riding{display:none}.moon,[data-phase=night] .sun{display:none}[data-phase=night] .moon{display:inline}.sway{animation:sway 5s ease-in-out infinite alternate;transform-origin:615px 345px}.sway.late{transform-origin:500px 402px}.pel{pointer-events:all;cursor:pointer}#tv.idle .pel{cursor:none}.fx{pointer-events:none}.fx text{font:400 25px "Paytone One",Impact,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;fill:#b3261e}.refl{animation:refl 3.6s ease-in-out infinite alternate}@keyframes refl{from{transform:translateX(-1.5px)}to{transform:translateX(1.8px)}}.chop1 .refl{opacity:.8}.chop2 .refl{opacity:.5}.chop3 .refl{opacity:.28}.bynight,[data-phase=night] .byday{display:none}[data-phase=night] .bynight{display:inline}.late{animation-delay:-2.3s;animation-duration:6s}.windy .sway{animation-duration:2.4s}@keyframes sway{from{transform:translateY(-1.5px) rotate(-.8deg)}to{transform:translateY(1.5px) rotate(.9deg)}}
+.moored{display:none}[data-phase=night] .moored{display:inline}[data-phase=night] .riding{display:none}.moon,[data-phase=night] .sun{display:none}[data-phase=night] .moon{display:inline}.sway{animation:sway 5s ease-in-out infinite alternate;transform-origin:615px 345px}.sway.late{transform-origin:500px 402px}.pel{pointer-events:all;cursor:pointer}#tv.idle .pel{cursor:none}.fx{pointer-events:none}.fx text{font:400 25px "Paytone One",Impact,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;fill:#b3261e}.chop1 .refl{opacity:.8}.chop2 .refl{opacity:.5}.chop3 .refl{opacity:.28}.bynight,[data-phase=night] .byday{display:none}[data-phase=night] .bynight{display:inline}.late{animation-delay:-2.3s;animation-duration:6s}.windy .sway{animation-duration:2.4s}@keyframes sway{from{transform:translateY(-1.5px) rotate(-.8deg)}to{transform:translateY(1.5px) rotate(.9deg)}}
 /* lake motion: small, slow, and the rope stays hitched because the rider swings from the tow bar */
 .bob{animation:bob 3.4s ease-in-out infinite alternate;transform-origin:647px 288px}.tow{animation:tow 4.6s ease-in-out infinite alternate;transform-origin:647px 288px}
 .ski{animation:ski 5.5s ease-in-out infinite alternate;transform-origin:505px 402px}.rip rect{animation:rip 7s ease-in-out infinite alternate}.rip rect:nth-child(even){animation-duration:9s;animation-direction:alternate-reverse}
@@ -109,7 +109,12 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 
 <style>
 #tv{--u:min(1vw,1.778vh);font-size:calc(var(--u)*1.05);height:100vh;height:100dvh;background:var(--deep);color:#fff;display:grid;grid-template-rows:33fr 67fr;overflow:hidden;position:relative}
-#tv .sky{position:relative;color:var(--skyink)}#tv .sky>svg{position:absolute;inset:0;width:100%;height:calc(100% + 1px)}
+#tv .sky{position:relative;color:var(--skyink)}.swing{position:absolute;inset:0 0 -1px;transform-origin:50% 100%;animation:swing var(--cam) ease-in-out infinite alternate;will-change:transform}#tv{--cam:15s}.swing>svg{display:block;width:100%;height:100%}
+/* the camera drifts from side to side: the whole scene turns a little, and each thing slides further the closer it is */
+@keyframes swing{from{transform:perspective(100vw) translateX(calc(.6vw - var(--off,0vw))) rotateY(4deg) scale(1.07)}to{transform:perspective(100vw) translateX(calc(-.6vw - var(--off,0vw))) rotateY(-4deg) scale(1.07)}}
+.swing .near{animation:near var(--cam) ease-in-out infinite alternate}@keyframes near{from{transform:translateX(var(--d))}to{transform:translateX(calc(var(--d)*-1))}}
+@media(min-width:900px) and (orientation:landscape){body:not(.novid) #tv{--off:.8vw}body:not(.novid) .swing .perch{transform:translateX(-14px)}}/* the video covers the right side, so keep the pelican clear of it */
+#say{--d:1.7vw;animation:near2 var(--cam) ease-in-out infinite alternate}@keyframes near2{from{translate:var(--d) 0}to{translate:calc(var(--d)*-1) 0}}
 #tv .when,#ph header .house{color:#fff;text-shadow:0 .03em .12em #04161fb3,0 0 .5em #04161f8c}#tv .when{position:absolute;left:3em;top:.45em}#tv .when h1{font-size:1.5em;line-height:1.2}#tv .clock{font-size:4.5em;line-height:1;margin:.02em 0}#tv .when p{font-size:1.5em;line-height:1.2;font-weight:600}
 #tide{color:#fff;margin-top:.7em}#tide .wxb{background:#062a3ab8;width:11em}.tide{display:block!important}.tide svg{display:block;overflow:visible}.tide text{font:700 14.5px Figtree,sans-serif;text-anchor:middle;fill:currentColor}#tv #tide p{font-size:.95em;line-height:1.2}#tide .tide{padding:.35em .7em .3em}#tide svg{width:100%;max-width:12.5em;margin:auto;height:auto}
 .fc .wxs .tide{background:#0d4f66;color:#fff;min-width:0}.fc .wxs .tide p{color:#fff;font-size:14px}.fc .tide svg{width:100%;height:auto}.fc .credit{font-size:13px;margin-top:6px}.fc .credit a{color:inherit}
@@ -151,7 +156,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #test{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(700px,calc(100vw - 24px));background:#fff;color:#0c2a36;border-radius:12px;padding:14px 18px 16px;z-index:8;font-size:15px;box-shadow:0 6px 30px #04161f80}#test[hidden]{display:none}#test header{display:flex;justify-content:space-between;align-items:center;gap:12px}#test h3{font-size:18px}#test label{display:flex;align-items:center;gap:14px;font-weight:600;margin:6px 0}#test output{min-width:5.2em;font-size:18px;font-weight:800}#test input{flex:1;min-width:0;width:auto;min-height:44px;padding:0;border:0;background:none;accent-color:#0b6078}#test p{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#test button{border:2px solid #b9ccd2;background:#fff;color:#0c2a36;border-radius:8px;min-height:44px;padding:4px 13px;font-size:15px;font-weight:600}#test button[aria-pressed=true]{background:#0b6078;border-color:#0b6078;color:#fff}#test header button{background:#0c2a36;border-color:#0c2a36;color:#fff}
 @media(max-width:1500px) and (min-width:900px){#tools button{font-size:12.5px;padding:4px 9px;min-height:36px}}
 #tv.idle #tools{opacity:0;pointer-events:none}
-#say{position:absolute;z-index:2;background:#fff;color:#0c2a36;border:.16em solid #0c2a36;border-radius:1em;padding:.45em .9em .55em;width:max-content;max-width:min(20em,60vw);transform-origin:100% 100%;overflow-wrap:anywhere}#say p{font-size:1.35em;font-weight:800;line-height:1.2}#say small{font-size:1em;font-weight:600;color:#4b6671}#say::after{content:"";position:absolute;right:1.1em;bottom:-.68em;width:1em;height:1em;background:#fff;border:solid #0c2a36;border-width:0 .16em .16em 0;transform:skewX(28deg) rotate(45deg)}#say.pop{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(0)}}.talk .bill{animation:talk .32s ease-in-out 12 alternate}.bill{transform-origin:1949px 150px}.gape{opacity:0}.talk .gape,.speaking #tv .gape{opacity:1}@keyframes talk{to{transform:rotate(-9deg)}}
+#say{position:absolute;z-index:2;background:#fff;color:#0c2a36;border:.16em solid #0c2a36;border-radius:1em;padding:.45em .9em .55em;width:max-content;max-width:min(20em,60vw);transform-origin:100% 100%;overflow-wrap:anywhere}#say p{font-size:1.35em;font-weight:800;line-height:1.2}#say small{font-size:1em;font-weight:600;color:#4b6671}#say::after{content:"";position:absolute;right:1.1em;bottom:-.68em;width:1em;height:1em;background:#fff;border:solid #0c2a36;border-width:0 .16em .16em 0;transform:skewX(28deg) rotate(45deg)}#say.pop{animation:near2 var(--cam) ease-in-out infinite alternate,pop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(0)}}.talk .bill{animation:talk .32s ease-in-out 12 alternate}.bill{transform-origin:1949px 150px}.gape{opacity:0}.talk .gape,.speaking #tv .gape{opacity:1}@keyframes talk{to{transform:rotate(-9deg)}}
 #plane{position:absolute;left:0;top:3.6em;display:flex;align-items:center;white-space:nowrap;z-index:2;visibility:hidden}
 #plane.fly{visibility:visible;animation:fly 17s linear}#plane svg{width:9em;flex:none}#plane span{background:#c2203c;color:#fff;font:400 2em/1 "Paytone One",sans-serif;padding:.5em .9em;max-width:46vw;overflow:hidden;text-overflow:ellipsis}#plane::after{content:""}#plane u{width:3.5em;height:.14em;background:#062a3a}
 @keyframes fly{from{transform:translateX(101vw)}to{transform:translateX(-101%)}}
@@ -163,7 +168,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 </style>
 <main id="tv" hidden>
  <div id="shut" role="alert" hidden><p></p></div>
- <div class="sky"><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div>
+ <div class="sky"><div class="swing"><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div><div class="wx" aria-hidden="true"></div>
   <div class="when"><h1 class="house">Fennell Bay</h1><div class="clock" id="clock"></div><p id="date"></p></div>
   <div id="tools"><button data-a="phone">Phone view</button><button data-a="full">Full screen</button><button data-a="voice">Pelican voice: on</button><button data-a="vidoff">Hide video</button><button data-a="vidbig">Big video</button><button data-a="vidskip">Skip 5 minutes</button><button data-a="wall">All photos</button><button data-a="spin">Name spinner</button><button data-a="test">Test mode</button></div>
   <div id="test" role="group" aria-label="Test mode" hidden></div>
@@ -281,7 +286,7 @@ const words=m=>{const n=on(m).map(name);return n.length<2?n.join(''):n.slice(0,-
 const evs=k=>list('events').filter(e=>e.date===k).sort((a,b)=>(a.time||'').localeCompare(b.time||'')||(a.at||0)-(b.at||0));
 const DISHES='my1er9440k003'; // Zander does the dishes at every meal, whatever anyone taps
 const meal=(k,m)=>{const x=S.meals[k+'-'+m]||{};return S.people[DISHES]?{...x,wash:{...x.wash,[DISHES]:true}}:x};
-// Bin nights: the evening they go out and the lid colour that swaps each week. The green garden bin goes every time.
+// Bin nights: the evening they go out and whether the yellow one goes too. Red and green go every Tuesday.
 // tide times for Lake Macquarie, within the lake, from https://tides.willyweather.com.au/nsw/hunter/lake-macquarie--within-the-lake.html (time, metres). After the last day the charts disappear
 const TIDES={'2026-12-24':'5:16 .15 11:49 1.32 18:56 .04','2026-12-25':'0:32 .78 6:10 .14 12:41 1.35 19:49 .03','2026-12-26':'1:28 .8 7:03 .15 13:32 1.33 20:42 .03','2026-12-27':'2:21 .81 7:58 .17 14:23 1.27 21:30 .05','2026-12-28':'3:13 .82 8:55 .2 15:13 1.17 22:17 .09','2026-12-29':'4:06 .83 9:55 .25 16:04 1.05 23:01 .12','2026-12-30':'5:00 .85 11:00 .29 16:57 .91 23:44 .16','2026-12-31':'5:58 .86 12:12 .33 17:53 .79',
  '2027-01-01':'0:28 .2 6:55 .88 13:28 .34 18:57 .69','2027-01-02':'1:14 .22 7:51 .91 14:43 .32 20:04 .63','2027-01-03':'2:03 .24 8:43 .95 15:48 .28 21:10 .61','2027-01-04':'2:52 .25 9:33 .99 16:41 .23 22:09 .61','2027-01-05':'3:39 .25 10:17 1.02 17:24 .19 22:58 .63','2027-01-06':'4:22 .24 10:59 1.05 18:01 .16 23:39 .66','2027-01-07':'5:02 .23 11:38 1.08 18:36 .15','2027-01-08':'0:14 .69 5:42 .22 12:15 1.1 19:10 .14','2027-01-09':'0:49 .71 6:20 .21 12:50 1.1 19:43 .14','2027-01-10':'1:24 .73 6:59 .21 13:25 1.09 20:16 .14','2027-01-11':'1:59 .75 7:40 .23 13:58 1.06 20:49 .15','2027-01-12':'2:37 .76 8:21 .25 14:33 1.02 21:22 .15'};
@@ -310,7 +315,7 @@ function drawMoon(){ // seen from Australia, a growing moon is lit on the left a
 const tides=()=>{const a=tideBox(today(),'Tide today',minuteNow()),b=tideBox(add(today(),1),'Tomorrow');return a||b?`<div class="wxs tides">${a}${b}</div>`:''};
 const BINS=[['2026-12-29','recycling'],['2027-01-05','general'],['2027-01-12','recycling']];
 const binSvg=c=>`<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M6 17H34L31 50H9Z" fill="#33414a"/><path d="M12 22L13.500 45M20 22V45M28 22L26.500 45" stroke="#55656f" stroke-width="1.500"/><circle cx="11" cy="51" r="3.500" fill="#12222b"/><circle cx="29" cy="51" r="3.500" fill="#12222b"/><path d="M16 4h8v4h-8z" fill="${c}"/><rect x="3" y="7" width="34" height="10" rx="2" fill="${c}" stroke="#0c2a36" stroke-opacity=".25"/></svg>`;
-const binNights=()=>{const t=today();return BINS.filter(([d])=>d>=t).map(([d,k])=>({now:d===t,when:d===t?'tonight':d===add(t,1)?'tomorrow night':d<add(t,7)?nice(d,{weekday:'long'})+' night':nice(d,{weekday:'long',day:'numeric',month:'short'}),what:k==='general'?'General (red) and garden (green)':'Recycling (yellow) and garden (green)',pics:binSvg(k==='general'?'#d23b3b':'#f0c02e')+binSvg('#4f9f4a')}))};
+const binNights=()=>{const t=today();return BINS.filter(([d])=>d>=t).map(([d,k])=>({now:d===t,when:d===t?'tonight':d===add(t,1)?'tomorrow night':d<add(t,7)?nice(d,{weekday:'long'})+' night':nice(d,{weekday:'long',day:'numeric',month:'short'}),what:k==='general'?'Red and green':'Red, yellow and green',pics:binSvg('#d23b3b')+(k==='general'?'':binSvg('#f0c02e'))+binSvg('#4f9f4a')}))};
 const binCard=(b,c)=>`<div class="${c} bins${b.now?' pin':''}"><span>${b.pics}</span><div><b>Bins out ${b.when}</b><small>${b.what}</small></div></div>`;
 const notes=()=>list('notices').sort((a,b)=>(!!b.pin-!!a.pin)||(b.at||0)-(a.at||0));
 
@@ -539,7 +544,7 @@ function setBig(){big=!big;try{localStorage.setItem('fb-big',big?'1':'0')}catch{
 addEventListener('resize',()=>{if(vid)sizeVid(vid)});addEventListener('keydown',e=>{if(e.key==='Escape'&&big&&vid&&!wallOpen)setBig()});
 let novid=false;try{novid=localStorage.getItem('fb-novid')==='1'}catch{}
 function showOff(){document.body.classList.toggle('novid',novid||!BUILD);$('#tools [data-a=vidoff]').textContent=novid?'Show video':'Hide video'}
-function setOff(){novid=!novid;try{localStorage.setItem('fb-novid',novid?'1':'0')}catch{}drawVid();if(view==='tv')drawTV()} // with the video gone, its part of the jetty goes too and the lake shows
+function setOff(){novid=!novid;try{localStorage.setItem('fb-novid',novid?'1':'0')}catch{}drawVid();if(view==='tv'){drawTV();pelican()}} // with the video gone, its part of the jetty goes too and the lake shows
 function drawVid(){showOff();
   const el=$('#vid'),run=!!BUILD&&view==='tv'&&loaded&&!novid&&!rx?.up&&!adm().tv;el.hidden=!BUILD||novid;
   if(run===!!vid)return;if(!run){noteVid();clearInterval(vid.beat);vid=null;el.replaceChildren();return showBig()}
@@ -559,8 +564,9 @@ function pelican(next){ // the newest message pops up at once; if there are a fe
   const l=chat(),box=$('#say');if(!l.length){box.hidden=true;said='';return}
   const last=l.at(-1);if(last.id!==newest){newest=last.id;sayTurn=l.length-1}else if(next&&!talking)sayTurn++;
   const x=l[sayTurn%l.length],key=x.id+x.text;box.hidden=false;box.querySelector('p').textContent=x.voice?(x.boss?'Listen to this':'Voice message')+(muted?' (voice is off)':''):x.text;box.querySelector('small').textContent=name(x.by);
-  const sky=$('#tv .sky').getBoundingClientRect(),h=$('#tv .head').getBoundingClientRect();
-  box.style.right=Math.max(8,sky.right-h.left-h.width)+'px';box.style.bottom=sky.bottom-h.top+h.height*2.6+'px';
+  const cam=e=>e?.getAnimations?.().find(a=>/^near/.test(a.animationName)),a1=cam($('#tv .pel').parentNode),a2=cam(box);if(a1?.startTime!=null&&a2)a2.startTime=a1.startTime; // the bubble drifts with the pelican
+  const sky=$('#tv .sky').getBoundingClientRect(),h=$('#tv .head').getBoundingClientRect(),off=parseFloat(getComputedStyle(box).translate)||0;
+  box.style.right=Math.max(8,sky.right-h.left-h.width+off)+'px';box.style.bottom=sky.bottom-h.top+h.height*2.6+'px';
   for(const f of[1.35,1.2,1.05,.95,.85]){box.querySelector('p').style.fontSize=f+'em';if(box.offsetTop>=4)break} // long messages shrink to stay on screen
   if(key!==said){said=key;const svg=$('#tv .lake');box.classList.remove('pop');svg.classList.remove('talk');void box.offsetWidth;box.classList.add('pop');svg.classList.add('talk')}
 }
@@ -1108,7 +1114,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='9b1e6348';
+const BUILD='74f1ed6a';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
@@ -1126,6 +1132,13 @@ for(const g of $$('#scene .sea'))g.innerHTML=g.dataset.rows.split(' ').map((q,i)
   for(let k=0;k<n+1;k++){d+=`q${.42*P} 0 ${.6*P} ${-A}q${.06*P} ${A} ${.4*P} ${A}`;if((k+i)%2===0){const x=(k-2+.6)*P;c+=`M${x-.24*P} ${-.42*A}Q${x-.06*P} ${-.62*A} ${x} ${-A*1.08}Q${x+.05*P} ${-.5*A} ${x+.17*P} ${-.12*A}Q${x} ${-.3*A} ${x-.24*P} ${-.42*A}Z`}}
   return`<g transform="translate(0 ${y})"><g class="heave" style="animation-delay:${-i*.7}s"><g class="amp"><g class="run" style="--t:${t}s;--p:${2*P}px"><path d="${d}V${A*1.6}H${-2*P}Z" fill="var(--deep)" opacity=".38"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" opacity=".42"/><path class="cap" d="${c}" fill="#fff" opacity=".92"/></g></g></g></g>`}).join('');
 $$('.lake').forEach(x=>{x.innerHTML=$('#scene').innerHTML;x.querySelector('#lamps').removeAttribute('id')});
+{ // sort what's on the lake by how close it is, so the camera can slide each by its own amount
+  const near=(els,d)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','near');g.style.setProperty('--d',d+'px');els[0].before(g);g.append(...els)};
+  const FAR={lewis:7,rider:7,cv:10,tin:12,sky:14,skg:14,skw:13},L=$('#tv .lake');
+  for(const box of L.querySelectorAll('.moored,.riding')){let run=[],d=0;for(const k of[...box.children]){const i=k.matches('[data-src]')?k:k.querySelector('[data-src]'),v=i?FAR[i.dataset.src.replace(/^r-|-n$/g,'')]:d;if(v!==d&&run.length){near(run,d);run=[]}d=v;run.push(k)}near(run,d)}
+  const pel=[];for(let k=L.querySelector('[data-src=r-pel]').parentNode;k;k=k.nextElementSibling)pel.push(k);near(pel,17);{const g=pel[0].parentNode,p=document.createElementNS('http://www.w3.org/2000/svg','g');p.setAttribute('class','perch');g.before(p);p.append(g)}
+  const orbs=[L.querySelector('.sun'),L.querySelector('.moon')];near(orbs,-6);const low=document.createElementNS('http://www.w3.org/2000/svg','g');low.setAttribute('transform','translate(0 17)');orbs[0].before(low);low.append(...orbs); // lower, as the closer view trims the top
+}
 /* ---- punch the pelican: click or tap it. A cartoon glove on a spring picks one of five hits ---- */
 const GLOVE='<path d="M-1100 0'+Array.from({length:134},(_,i)=>`L${-1096+i*8} ${i%2?-5:5}`).join('')+'" fill="none" stroke="#8d9aa3" stroke-width="2.4" stroke-linejoin="round"/><rect x="-40" y="-11" width="11" height="22" rx="3" fill="#fff" stroke="#8a0f1d" stroke-width="1.5"/><path d="M-30 -12Q-28 -20 -13 -20Q4 -20 5 -5Q6 13 -10 15Q-24 16 -30 11Z" fill="#d7263d" stroke="#8a0f1d" stroke-width="1.8"/><path d="M-26 -11Q-18 -24 -6 -16Q-3 -8 -13 -6Q-20 -5 -26 -11Z" fill="#ef5063" stroke="#8a0f1d" stroke-width="1.5"/><path d="M-2 -10Q1 -4 0 4" fill="none" stroke="#ff9aa6" stroke-width="2" stroke-linecap="round"/>';
 const svgBit=(box,html,at='')=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');if(at)g.setAttribute('transform',at);g.innerHTML='<g>'+html+'</g>';box.append(g);return g.firstChild};
