@@ -1094,7 +1094,8 @@ async function radar(){
       for(let k=0;k<196;k+=4){const[r,G,b,a]=d.slice(k,k+4);if(a<128)continue;if(r-b>100||(r>90&&G<60)||(r>200&&b>200))big++;else if(b-r>20)wet++} // blue is rain, yellow to red is heavy, sand is too light to reach the ground
       wetness=big>=10?2:wet+big>=12?1:0;frame=f.path}
     frameAt=f.time;return wetness}catch{return null}}
-async function byRadar(w){w.fc=w.fc||{rain:w.rain,heavy:w.heavy,storm:w.storm};const n=await radar();if(n===null)Object.assign(w,w.fc);else Object.assign(w,{rain:n>0,heavy:n>1,storm:n>1&&w.fc.storm});return w}
+// on warm clear evenings radar bounces off the water, hills and ships and looks like rain, so it only counts when there is cloud about
+async function byRadar(w){w.fc=w.fc||{rain:w.rain,heavy:w.heavy,storm:w.storm};const n=await radar();if(n===null||(w.cloud<40&&!w.fc.rain))Object.assign(w,w.fc);else Object.assign(w,{rain:n>0,heavy:n>1,storm:n>1&&w.fc.storm});return w}
 async function weather(){
   if(test)return;
   if(sky?.fc&&!document.hidden&&Date.now()-skyAt<540000&&Date.now()-radarAt>170000){const w=sky,was=[w.rain,w.heavy,w.storm].join(),got=w.got;await byRadar(w);if(!test&&sky===w&&[w.rain,w.heavy,w.storm].join()!==was){paintSky(w);sky.got=got}return}
@@ -1110,7 +1111,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='fc73e9f3';
+const BUILD='f211e710';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
