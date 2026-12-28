@@ -109,12 +109,8 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 
 <style>
 #tv{--u:min(1vw,1.778vh);font-size:calc(var(--u)*1.05);height:100vh;height:100dvh;background:var(--deep);color:#fff;display:grid;grid-template-rows:33fr 67fr;overflow:hidden;position:relative}
-#tv .sky{position:relative;color:var(--skyink)}.swing{position:absolute;inset:0 0 -1px;transform-origin:50% 100%;animation:swing var(--cam) ease-in-out infinite alternate;will-change:transform}#tv{--cam:15s}.swing>svg{display:block;width:100%;height:100%}
-/* the camera drifts from side to side: the whole scene turns a little, and each thing slides further the closer it is */
-@keyframes swing{from{transform:perspective(100vw) translateX(calc(.6vw - var(--off,0vw))) rotateY(4deg) scale(1.07)}to{transform:perspective(100vw) translateX(calc(-.6vw - var(--off,0vw))) rotateY(-4deg) scale(1.07)}}
-.swing .near{animation:near var(--cam) ease-in-out infinite alternate}@keyframes near{from{transform:translateX(var(--d))}to{transform:translateX(calc(var(--d)*-1))}}
-@media(min-width:900px) and (orientation:landscape){body:not(.novid) #tv{--off:.8vw}body:not(.novid) .swing .perch{transform:translateX(-14px)}}/* the video covers the right side, so keep the pelican clear of it */
-#say{--d:1.7vw;animation:near2 var(--cam) ease-in-out infinite alternate}@keyframes near2{from{translate:var(--d) 0}to{translate:calc(var(--d)*-1) 0}}
+#tv .sky{position:relative;color:var(--skyink)}.swing{position:absolute;inset:0 0 -1px;transform-origin:50% 100%;will-change:transform}.swing>*{position:absolute;inset:0;width:100%;height:100%}.swing>svg~svg{will-change:transform;pointer-events:none}#tv .rip rect,#tv .drift,.swing .neck,.swing .wing,.swing .hop{animation:none}.swing .neck{will-change:transform}.swing .flap .wing{animation:flap 19s linear -16.7s 1}.swing .flap .wing.far{animation-name:flapfar}.swing .flap .hop{animation:hop 19s ease-in-out -16.7s 1}.swing>*,.swing .rip{pointer-events:none}#tv .wx .rain{display:none}
+
 #tv .when,#ph header .house{color:#fff;text-shadow:0 .03em .12em #04161fb3,0 0 .5em #04161f8c}#tv .when{position:absolute;left:3em;top:.45em}#tv .when h1{font-size:1.5em;line-height:1.2}#tv .clock{font-size:4.5em;line-height:1;margin:.02em 0}#tv .when p{font-size:1.5em;line-height:1.2;font-weight:600}
 #tide{color:#fff;margin-top:.7em}#tide .wxb{background:#062a3ab8;width:11em}.tide{display:block!important}.tide svg{display:block;overflow:visible}.tide text{font:700 14.5px Figtree,sans-serif;text-anchor:middle;fill:currentColor}#tv #tide p{font-size:.95em;line-height:1.2}#tide .tide{padding:.35em .7em .3em}#tide svg{width:100%;max-width:12.5em;margin:auto;height:auto}
 .fc .wxs .tide{background:#0d4f66;color:#fff;min-width:0}.fc .wxs .tide p{color:#fff;font-size:14px}.fc .tide svg{width:100%;height:auto}.fc .credit{font-size:13px;margin-top:6px}.fc .credit a{color:inherit}
@@ -156,7 +152,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #test{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:min(700px,calc(100vw - 24px));background:#fff;color:#0c2a36;border-radius:12px;padding:14px 18px 16px;z-index:8;font-size:15px;box-shadow:0 6px 30px #04161f80}#test[hidden]{display:none}#test header{display:flex;justify-content:space-between;align-items:center;gap:12px}#test h3{font-size:18px}#test label{display:flex;align-items:center;gap:14px;font-weight:600;margin:6px 0}#test output{min-width:5.2em;font-size:18px;font-weight:800}#test input{flex:1;min-width:0;width:auto;min-height:44px;padding:0;border:0;background:none;accent-color:#0b6078}#test p{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#test button{border:2px solid #b9ccd2;background:#fff;color:#0c2a36;border-radius:8px;min-height:44px;padding:4px 13px;font-size:15px;font-weight:600}#test button[aria-pressed=true]{background:#0b6078;border-color:#0b6078;color:#fff}#test header button{background:#0c2a36;border-color:#0c2a36;color:#fff}
 @media(max-width:1500px) and (min-width:900px){#tools button{font-size:12.5px;padding:4px 9px;min-height:36px}}
 #tv.idle #tools{opacity:0;pointer-events:none}
-#say{position:absolute;z-index:2;background:#fff;color:#0c2a36;border:.16em solid #0c2a36;border-radius:1em;padding:.45em .9em .55em;width:max-content;max-width:min(20em,60vw);transform-origin:100% 100%;overflow-wrap:anywhere}#say p{font-size:1.35em;font-weight:800;line-height:1.2}#say small{font-size:1em;font-weight:600;color:#4b6671}#say::after{content:"";position:absolute;right:1.1em;bottom:-.68em;width:1em;height:1em;background:#fff;border:solid #0c2a36;border-width:0 .16em .16em 0;transform:skewX(28deg) rotate(45deg)}#say.pop{animation:near2 var(--cam) ease-in-out infinite alternate,pop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(0)}}.talk .bill{animation:talk .32s ease-in-out 12 alternate}.bill{transform-origin:1949px 150px}.gape{opacity:0}.talk .gape,.speaking #tv .gape{opacity:1}@keyframes talk{to{transform:rotate(-9deg)}}
+#say{position:absolute;z-index:2;background:#fff;color:#0c2a36;border:.16em solid #0c2a36;border-radius:1em;padding:.45em .9em .55em;width:max-content;max-width:min(20em,60vw);transform-origin:100% 100%;overflow-wrap:anywhere}#say p{font-size:1.35em;font-weight:800;line-height:1.2}#say small{font-size:1em;font-weight:600;color:#4b6671}#say::after{content:"";position:absolute;right:1.1em;bottom:-.68em;width:1em;height:1em;background:#fff;border:solid #0c2a36;border-width:0 .16em .16em 0;transform:skewX(28deg) rotate(45deg)}#say.pop{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(0)}}.talk .bill{animation:talk .32s ease-in-out 12 alternate}.bill{transform-origin:1949px 150px}.gape{opacity:0}.talk .gape,.speaking #tv .gape{opacity:1}@keyframes talk{to{transform:rotate(-9deg)}}
 #plane{position:absolute;left:0;top:3.6em;display:flex;align-items:center;white-space:nowrap;z-index:2;visibility:hidden}
 #plane.fly{visibility:visible;animation:fly 17s linear}#plane svg{width:9em;flex:none}#plane span{background:#c2203c;color:#fff;font:400 2em/1 "Paytone One",sans-serif;padding:.5em .9em;max-width:46vw;overflow:hidden;text-overflow:ellipsis}#plane::after{content:""}#plane u{width:3.5em;height:.14em;background:#062a3a}
 @keyframes fly{from{transform:translateX(101vw)}to{transform:translateX(-101%)}}
@@ -491,21 +487,22 @@ addEventListener('resize',()=>{if(view==='tv'){fit();arrow()}});
 const spot=v=>[time(v.time),v.place].filter(Boolean).join(', '); // "10 am, Front lawn", or whichever half there is
 const planCell=l=>l.slice(0,l.length>3?2:3).map(v=>`<div class="ev${l.length===1?' solo':''}"><b>${E(v.title)}</b>${spot(v)?`<small>${E(spot(v))}</small>`:''}</div>`).join('')+(l.length>3?`<div class="ev"><small>And ${l.length-2} more</small></div>`:'')||'<span style="color:#cfe8ee">Free</span>';
 const who=m=>on(m.cooks).length?`<b class="cook">${E(words(m.cooks))}</b>`:'<span class="need">Needs a cook</span>';
-let leftFit=null;if(window.ResizeObserver){const o=new ResizeObserver(()=>{if(view==='tv')leftFit?.()});o.observe($('#left'));o.observe($('#ahead'))} // the weather boxes above Coming up can change height at any time
+let leftFit=null,sideWas='';if(window.ResizeObserver){const o=new ResizeObserver(()=>{if(view==='tv')leftFit?.()});o.observe($('#left'));o.observe($('#ahead'))} // the weather boxes above Coming up can change height at any time
 function drawTV(){
   const t=today(),e=evs(t);
-  const side=$('#tday'),paint=n=>side.innerHTML='<h2>Today</h2><div class="meals">'+['lunch','dinner'].map(m=>{const x=meal(t,m);return`<div class="meal"><small>${m==='lunch'?'Lunch':'Dinner'}</small><div class="who">${who(x)}</div>${x.dish?`<span class="dish">${E(x.dish)}</span>`:''}<small class="wl">Dishes</small><div class="who wash">${on(x.wash).length?`<b class="cook">${E(words(x.wash))}</b>`:'<span class="need">Needs someone</span>'}</div></div>`}).join('')
+  const side=$('#tday'),words4=n=>'<h2>Today</h2><div class="meals">'+['lunch','dinner'].map(m=>{const x=meal(t,m);return`<div class="meal"><small>${m==='lunch'?'Lunch':'Dinner'}</small><div class="who">${who(x)}</div>${x.dish?`<span class="dish">${E(x.dish)}</span>`:''}<small class="wl">Dishes</small><div class="who wash">${on(x.wash).length?`<b class="cook">${E(words(x.wash))}</b>`:'<span class="need">Needs someone</span>'}</div></div>`}).join('')
    +`</div>${binNights().slice(0,1).map(b=>binCard(b,'bn')).join('')}<ul>${e.slice(0,n).map(v=>`<li><b>${E(v.title)}</b>${spot(v)?`<small>${E(spot(v))}</small>`:''}</li>`).join('')||'<li class="plain">Nothing planned. Scan the code and add something.</li>'}${e.length>n?`<li class="plain">And ${e.length-n} more</li>`:''}</ul>`;
+  const paint=n=>side.innerHTML=words4(n);
   leftFit=()=>{ // Today is as big as fits, and drops later plans only when it must
     const L=$('#left');let n=e.length;side.style.fontSize='';paint(n);
     if(getComputedStyle($('#tv')).display!=='grid'||!L.clientHeight)return;
     const fits=()=>side.scrollHeight<=side.clientHeight+1&&![...side.querySelectorAll('.need,.dish,h2')].some(x=>x.scrollWidth>x.clientWidth+1&&x.clientWidth);
     out:for(;;n--){paint(n);for(const f of['1.3em','1.2em','1.1em','1em','.93em']){side.style.fontSize=f;if(fits())break out}if(n<2)break}
     if(rolled){fit();arrow()}};
-  leftFit();
+  const now4=words4(99);if(now4!==sideWas){sideWas=now4;leftFit()} // measuring the text is slow on the TV, so only when it changes
   const rows=days().filter(k=>k>t),h=rows.length?`<table><thead><tr><th>Day</th><th>Plans</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody>${rows.map(k=>`<tr><td>${k===add(t,1)?'Tomorrow':nice(k,{weekday:'short',day:'numeric'}).replace(',','')}</td><td>${planCell(evs(k))}</td>${['lunch','dinner'].map(m=>`<td><div>${who(meal(k,m))}</div>${on(meal(k,m).wash).length?`<small class="up">Dishes: ${E(words(meal(k,m).wash))}</small>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p style="font-size:1.4em">That was the last day on the calendar.</p>';
-  if(h!==rolled){rolled=h;const el=$('#roll'),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y} // keep its place when something changes
-  fit();arrow();
+  if(h!==rolled){rolled=h;const el=$('#roll'),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y;fit()} // keep its place when something changes
+  arrow();
   lineUp();$('#jetty').style.setProperty('--badge',document.querySelector('body>iframe')?'60px':'0px'); // keep clear of the host's corner badge
   drawLive();
 }
@@ -564,7 +561,6 @@ function pelican(next){ // the newest message pops up at once; if there are a fe
   const l=chat(),box=$('#say');if(!l.length){box.hidden=true;said='';return}
   const last=l.at(-1);if(last.id!==newest){newest=last.id;sayTurn=l.length-1}else if(next&&!talking)sayTurn++;
   const x=l[sayTurn%l.length],key=x.id+x.text;box.hidden=false;box.querySelector('p').textContent=x.voice?(x.boss?'Listen to this':'Voice message')+(muted?' (voice is off)':''):x.text;box.querySelector('small').textContent=name(x.by);
-  const cam=e=>e?.getAnimations?.().find(a=>/^near/.test(a.animationName)),a1=cam($('#tv .pel').parentNode),a2=cam(box);if(a1?.startTime!=null&&a2)a2.startTime=a1.startTime; // the bubble drifts with the pelican
   const sky=$('#tv .sky').getBoundingClientRect(),h=$('#tv .head').getBoundingClientRect(),off=parseFloat(getComputedStyle(box).translate)||0;
   box.style.right=Math.max(8,sky.right-h.left-h.width+off)+'px';box.style.bottom=sky.bottom-h.top+h.height*2.6+'px';
   for(const f of[1.35,1.2,1.05,.95,.85]){box.querySelector('p').style.fontSize=f+'em';if(box.offsetTop>=4)break} // long messages shrink to stay on screen
@@ -1075,7 +1071,7 @@ const pretend=k=>({temp:21,cloud:/grey|cloudy|rain|storm/.test(k)?100:/some/.tes
 const KINDS={clear:'Clear',some:'Some cloud',cloudy:'Cloudy',rain:'Rain','heavy-rain':'Heavy rain',storm:'Storm'},TIMES={Dawn:350,Day:720,Dusk:1170,Night:1320};let testEnd;
 function showTest(){
   const p=$('#test');p.hidden=!test;clearTimeout(testEnd);if(!test)return;testEnd=setTimeout(endTest,600000);
-  if(!p.firstChild)p.innerHTML=`<header><h3>Test mode</h3><button data-a="untest">Back to live</button></header><label>Time <input type="range" min="0" max="1439" step="1"><output></output></label><p>${Object.keys(TIMES).map(n=>`<button data-a="testt" data-id="${n}">${n}</button>`).join('')}</p><p>${Object.entries(KINDS).map(([k,n])=>`<button data-a="testw" data-id="${k}">${n}</button>`).join('')}<button data-a="testwind">Wind</button></p><p>${['Flat water','Ripples','Choppy','Rough'].map((n,i)=>`<button data-a="testsea" data-id="${i}">${n}</button>`).join('')}<button data-a="testvoice">Hear the pelican</button></p>`;
+  if(!p.firstChild)p.innerHTML=`<header><h3>Test mode</h3><button data-a="untest">Back to live</button></header><label>Time <input type="range" min="0" max="1439" step="1"><output></output></label><p>${Object.keys(TIMES).map(n=>`<button data-a="testt" data-id="${n}">${n}</button>`).join('')}</p><p>${Object.entries(KINDS).map(([k,n])=>`<button data-a="testw" data-id="${k}">${n}</button>`).join('')}<button data-a="testwind">Wind</button></p><p>${['Flat water','Ripples','Choppy','Rough'].map((n,i)=>`<button data-a="testsea" data-id="${i}">${n}</button>`).join('')}<button data-a="testvoice">Hear the pelican</button></p><small id="fps"></small>`;
   tick();p.querySelector('input').value=test.m;p.querySelector('output').textContent=$('#clock').textContent;
   for(const b of p.querySelectorAll('p button'))b.setAttribute('aria-pressed',b.dataset.a==='testw'?b.dataset.id===test.k:b.dataset.a==='testwind'?test.wind:b.dataset.a==='testsea'?+b.dataset.id===test.sea:b.dataset.a==='testvoice'?false:document.body.dataset.phase===b.dataset.id.toLowerCase());
   const w=pretend(test.k);w.wind=test.wind?70:5;w.sea=test.sea;paintSky(w);
@@ -1114,7 +1110,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='74f1ed6a';
+const BUILD='a89bbf52';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
@@ -1132,13 +1128,77 @@ for(const g of $$('#scene .sea'))g.innerHTML=g.dataset.rows.split(' ').map((q,i)
   for(let k=0;k<n+1;k++){d+=`q${.42*P} 0 ${.6*P} ${-A}q${.06*P} ${A} ${.4*P} ${A}`;if((k+i)%2===0){const x=(k-2+.6)*P;c+=`M${x-.24*P} ${-.42*A}Q${x-.06*P} ${-.62*A} ${x} ${-A*1.08}Q${x+.05*P} ${-.5*A} ${x+.17*P} ${-.12*A}Q${x} ${-.3*A} ${x-.24*P} ${-.42*A}Z`}}
   return`<g transform="translate(0 ${y})"><g class="heave" style="animation-delay:${-i*.7}s"><g class="amp"><g class="run" style="--t:${t}s;--p:${2*P}px"><path d="${d}V${A*1.6}H${-2*P}Z" fill="var(--deep)" opacity=".38"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" opacity=".42"/><path class="cap" d="${c}" fill="#fff" opacity=".92"/></g></g></g></g>`}).join('');
 $$('.lake').forEach(x=>{x.innerHTML=$('#scene').innerHTML;x.querySelector('#lamps').removeAttribute('id')});
-{ // sort what's on the lake by how close it is, so the camera can slide each by its own amount
-  const near=(els,d)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','near');g.style.setProperty('--d',d+'px');els[0].before(g);g.append(...els)};
-  const FAR={lewis:7,rider:7,cv:10,tin:12,sky:14,skg:14,skw:13},L=$('#tv .lake');
-  for(const box of L.querySelectorAll('.moored,.riding')){let run=[],d=0;for(const k of[...box.children]){const i=k.matches('[data-src]')?k:k.querySelector('[data-src]'),v=i?FAR[i.dataset.src.replace(/^r-|-n$/g,'')]:d;if(v!==d&&run.length){near(run,d);run=[]}d=v;run.push(k)}near(run,d)}
-  const pel=[];for(let k=L.querySelector('[data-src=r-pel]').parentNode;k;k=k.nextElementSibling)pel.push(k);near(pel,17);{const g=pel[0].parentNode,p=document.createElementNS('http://www.w3.org/2000/svg','g');p.setAttribute('class','perch');g.before(p);p.append(g)}
-  const orbs=[L.querySelector('.sun'),L.querySelector('.moon')];near(orbs,-6);const low=document.createElementNS('http://www.w3.org/2000/svg','g');low.setAttribute('transform','translate(0 17)');orbs[0].before(low);low.append(...orbs); // lower, as the closer view trims the top
-}
+$('#scene').remove(); // only a pattern to copy from, and it was animating out of sight
+/* ---- the TV's lake. The scenery is a still picture; everything that moves is drawn on one canvas 30 times a second, because a TV stick can't blend dozens of moving layers ---- */
+const art={},lakeTV=(()=>{
+  const L=$('#tv .lake'),swing=L.parentNode,cv=document.createElement('canvas'),top=L.cloneNode(false),g=cv.getContext('2d'),NS='http://www.w3.org/2000/svg';
+  for(let k=L.querySelector('[data-src=r-pel]').parentNode;k;){const n=k.nextElementSibling;top.append(k);k=n} // the pelican keeps its own layer in front, for punching
+  L.after(cv,top);{const w=document.createElementNS(NS,'g'),o=[L.querySelector('.sun'),L.querySelector('.moon')];w.setAttribute('transform','translate(0 17)');o[0].before(w);w.append(...o)} // lower, as the closer view trims the top
+  const FAR={lewis:7,rider:7,cv:10,tin:12,sky:14,skg:14,skw:13},HUB={sway:[615,345],bob:[647,288],tow:[647,288],ski:[505,402]}; // how far each slides with the camera, and what it rocks around
+  const ruler=document.createElementNS(NS,'svg');ruler.style.cssText='position:absolute;width:0;height:0;visibility:hidden';document.body.append(ruler);
+  const read=box=>{ // turn the drawing into parts that each move as one piece
+    const parts=[];let d=0;
+    const walk=(e,m,ink,part)=>{
+      const own=e.transform.baseVal.consolidate()?.matrix;if(own)m=m.multiply(new DOMMatrix([own.a,own.b,own.c,own.d,own.e,own.f]));
+      ink={...ink};for(const k of['fill','stroke','stroke-width','stroke-linecap'])if(e.hasAttribute(k))ink[k]=e.getAttribute(k);ink.o=(ink.o??1)*(e.getAttribute('opacity')??1);
+      const kind=Object.keys(HUB).find(k=>e.classList.contains(k));
+      if(kind){part={kind,m,d,at:e.style.transformOrigin?e.style.transformOrigin.split(' ').map(parseFloat):HUB[kind],wait:parseFloat(e.style.animationDelay)||0,bits:[]};parts.push(part);m=new DOMMatrix()}
+      if(e.tagName==='g'){for(const c of e.children)walk(c,m,ink,part);return}
+      if(!part){part=parts.at(-1);if(!part||part.kind||part.d!==d)parts.push(part={m:new DOMMatrix(),d,at:[0,0],bits:[]})}
+      const c=e.cloneNode();ruler.append(c);const b=c.getBBox(),p=5;c.remove();
+      const xs=[[b.x-p,b.y-p],[b.x+b.width+p,b.y-p],[b.x-p,b.y+b.height+p],[b.x+b.width+p,b.y+b.height+p]].map(([x,y])=>m.transformPoint({x,y}));
+      const q=part.box??=[1e9,1e9,-1e9,-1e9];for(const o of xs){q[0]=Math.min(q[0],o.x);q[1]=Math.min(q[1],o.y);q[2]=Math.max(q[2],o.x);q[3]=Math.max(q[3],o.y)}
+      const n=k=>+e.getAttribute(k);part.refl||=e.classList.contains('refl');
+      if(e.tagName==='image')part.bits.push({m,ink,src:e.dataset.src,r:['x','y','width','height'].map(n)});
+      else{const path=new Path2D(e.getAttribute('d')||undefined);if(e.tagName!=='path')path.ellipse(n('cx'),n('cy'),n('rx')||n('r'),n('ry')||n('r'),0,0,7);part.bits.push({m,ink,path})}
+    };
+    for(const k of box.children){const i=k.matches('[data-src]')?k:k.querySelector('[data-src]');if(i)d=FAR[i.dataset.src.replace(/^r-|-n$/g,'')];walk(k,new DOMMatrix(),{},null)}
+    box.remove();return parts};
+  const night=read(L.querySelector('.moored')),day=read(L.querySelector('.riding')),drops=[...L.querySelectorAll('.drops ellipse')].map(e=>[+e.getAttribute('cx'),+e.getAttribute('cy'),parseFloat(e.style.animationDelay)]);
+  const sea=[...L.querySelectorAll('.sea .run')].map((e,i)=>({y:+L.querySelector('.sea').dataset.rows.split(' ')[i].split(',')[0],A:+L.querySelector('.sea').dataset.rows.split(' ')[i].split(',')[2],t:parseFloat(e.style.getPropertyValue('--t')),p:parseFloat(e.style.getPropertyValue('--p')),paths:[...e.children].map(x=>new Path2D(x.getAttribute('d')))}));
+  L.querySelector('.drops').remove();L.querySelector('.sea').remove();
+  let W=0,H=0,R=1,built='',Y0=0;new ResizeObserver(()=>{W=swing.clientWidth;H=swing.clientHeight;if(W)size()}).observe(swing);
+  const size=()=>{const s=Math.max(W/1600,H/420);cv.width=Math.min(1600,Math.round(W*devicePixelRatio));R=s*cv.width/W;Y0=document.body.classList.contains('wet')?0:Math.max(0,H-160*s);cv.height=Math.round((H-Y0)*cv.width/W);cv.style.cssText=`top:${Y0}px;height:${H-Y0}px`;built=''}; // nothing on the water reaches higher than this, so only rain needs the whole sky
+  const sheet=(x,y,w,h)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*R);c.height=Math.ceil(h*R);const q=c.getContext('2d');q.scale(R,R);q.translate(-x,-y);q.imageSmoothingQuality='high';return[c,q]};
+  const build=(parts,chop)=>{
+    for(const p of parts){const[x,y,X,Y]=p.box,[c,q]=sheet(x,y,X-x,Y-y);p.pic=c;
+      for(const b of p.bits){q.save();q.transform(b.m.a,b.m.b,b.m.c,b.m.d,b.m.e,b.m.f);q.globalAlpha=b.ink.o;
+        if(b.src){if(art[b.src])q.drawImage(art[b.src],...b.r)}
+        else{q.lineWidth=b.ink['stroke-width']||1;q.lineCap=b.ink['stroke-linecap']||'butt';if(b.ink.fill!=='none'){q.fillStyle=b.ink.fill||'#000';q.fill(b.path)}if(b.ink.stroke){q.strokeStyle=b.ink.stroke;q.stroke(b.path)}}q.restore()}}
+    const amp=[0,.42,.85,1.45][chop],deep=getComputedStyle(document.body).getPropertyValue('--deep');
+    if(chop)for(const w of sea){const h=w.A*1.8*amp+4,[c,q]=sheet(-w.p,-h,1610+w.p,h*2);w.h=h;w.pic=c;q.scale(1,amp);q.globalAlpha=.38;q.fillStyle=deep;q.fill(w.paths[0]);q.globalAlpha=.42;q.strokeStyle='#fff';q.lineWidth=2.4;q.stroke(w.paths[1]);if(chop>1){q.globalAlpha=chop>2?.92:.75;q.fillStyle='#fff';q.fill(w.paths[2])}}
+  };
+  // each kind of rocking: seconds one way, then [x, y, degrees] at each step; calm, choppy, rough
+  const SKI=[[12,2,-1.5],[2,-4,2],[-8,2,-1],[-16,-3,2]],B2=[[0,0,-2],[0,0,2.2]],B3=[[0,0,-3.6],[0,0,3.8]];
+  const MOVE={bob:[[3.4,[0,0,-.9],[0,0,1.1]],[2.3,...B2],[1.5,...B3]],tow:[[4.6,[0,0,-1.4],[0,0,1.6]],[2.9,...B2],[1.9,...B3]],ski:[[5.5,...SKI],[3.4,...SKI],[2.3,[14,5,-6],[2,-12,7],[-8,5,-5],[-18,-9,6]]],sway:[[5,[0,-1.5,-.8],[0,1.5,.9]],[2.6,[0,-3,-2.2],[0,3,2.4]],[1.8,[0,-6,-4.5],[0,5,4.8]]]};
+  const ease=p=>.5-.5*Math.cos(Math.PI*p),there=p=>{p=((p%2)+2)%2;return p<1?p:2-p};
+  const pose=(p,t,chop)=>{const[s,...k]=MOVE[p.kind][Math.max(0,chop-1)],u=there((t-p.wait)/s)*(k.length-1),i=Math.min(k.length-2,Math.floor(u)),e=ease(u-i);return k[i].map((v,j)=>v+(k[i+1][j]-v)*e)};
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,NOD=[[0,0],[.3,-3.5],[.45,1],[.6,-2.5],[1,0]],necks=[...top.querySelectorAll('.neck')],rain=Array.from({length:150},()=>[Math.random(),Math.random(),.8+Math.random()*.6]),box=$('#say');
+  if(!still)setInterval(()=>{top.classList.remove('flap');void top.clientWidth;top.classList.add('flap')},19000);
+  let n=0,step=0,c=1,since=0,got=0,grew=0,settled=0;
+  requestAnimationFrame(function frame(ms){const on=view==='tv'&&!document.hidden&&W;setTimeout(()=>requestAnimationFrame(frame),on?29:500);if(!on)return; // about 30 a second
+    if(++n&&ms-since>2000){const f=$('#fps');if(f)f.textContent=Math.round(n*1000/(ms-since))+' of 30 pictures a second';n=0;since=ms}
+    const t=still?0:ms/1000,b=document.body.classList,dark=document.body.dataset.phase==='night',chop=b.contains('chop3')?3:b.contains('chop2')?2:b.contains('chop1')?1:0,parts=dark?night:day;
+    const count=Object.keys(art).length;if(count!==got){got=count;grew=ms}if(ms-grew>400)settled=got; // pictures arrive in a rush, so wait for a pause
+    if(b.contains('wet')?Y0:!Y0&&H>200)size();
+    const key=[document.body.dataset.phase,chop,settled].join();if(key!==built){built=key;build(parts,chop)}
+    const vid=!b.contains('novid')&&W>=900,ox=(cv.width-1600*R)/2,oy=cv.height-420*R; // c runs from 1 to -1 and back as the camera drifts from side to side
+    if(step++%3===0){c=still?0:Math.cos(Math.PI*t/15); // the camera moves a few pixels a second, so ten times a second looks the same as every time
+      swing.style.transform=`perspective(100vw) translateX(${(.6*c-(vid?.8:0)).toFixed(3)}vw) rotateY(${(4*c).toFixed(3)}deg) scale(1.07)`;
+      top.style.transform=`translateX(${((17*c-(vid?14:0))*R*W/cv.width).toFixed(2)}px)`;box.style.translate=(1.7*c).toFixed(3)+'vw 0'}
+    {const u=t/4.6%1,k=NOD.findIndex(x=>x[0]>u),[a,b]=[NOD[k-1],NOD[k]],v=`rotate(${(a[1]+(b[1]-a[1])*ease((u-a[0])/(b[0]-a[0]))).toFixed(2)}deg)`;for(const x of necks)x.style.transform=v}
+    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);const base=()=>g.setTransform(R,0,0,R,ox,oy);
+    if(chop){g.globalAlpha=dark?.55:1;sea.forEach((w,i)=>{base();g.drawImage(w.pic,-w.p+t/(w.t*[1,1,.7,.48][chop])%1*w.p,w.y-w.h-2+5*ease(there((t+i*.7)/(chop>2?1.5:2.6))),w.pic.width/R,w.pic.height/R)})}
+    for(const p of parts){base();g.globalAlpha=p.refl?[1,.8,.5,.28][chop]:1;g.translate(p.d*c,0);g.transform(p.m.a,p.m.b,p.m.c,p.m.d,p.m.e,p.m.f);
+      if(p.kind){const[x,y,a]=pose(p,t,chop);g.translate(x+p.at[0],y+p.at[1]);g.rotate(a*Math.PI/180);g.translate(-p.at[0],-p.at[1])}
+      g.drawImage(p.pic,p.box[0],p.box[1],p.pic.width/R,p.pic.height/R)}
+    if(b.contains('wet')){base();g.strokeStyle='#fff';g.lineWidth=2;
+      for(const[x,y,w]of drops){const u=((t-w)/1.1)%1,k=.1+1.4*u;g.globalAlpha=.75*(1-u);g.beginPath();g.ellipse(x,y,13*k,3.5*k,0,0,7);g.stroke()}
+      const hard=b.contains('pouring'),lean=b.contains('windy')?.45:hard?.2:.12;g.globalAlpha=hard?.75:.5;g.lineCap='round';g.beginPath();
+      for(let i=0;i<(hard?150:55);i++){const[x,y,v]=rain[i],Y=(y+t*v*(hard?1.5:1))%1*380+60,X=x*1800-100+lean*(Y-240);g.moveTo(X,Y);g.lineTo(X+lean*26,Y+26)}g.stroke()}
+    g.globalAlpha=1;
+  });
+})();
 /* ---- punch the pelican: click or tap it. A cartoon glove on a spring picks one of five hits ---- */
 const GLOVE='<path d="M-1100 0'+Array.from({length:134},(_,i)=>`L${-1096+i*8} ${i%2?-5:5}`).join('')+'" fill="none" stroke="#8d9aa3" stroke-width="2.4" stroke-linejoin="round"/><rect x="-40" y="-11" width="11" height="22" rx="3" fill="#fff" stroke="#8a0f1d" stroke-width="1.5"/><path d="M-30 -12Q-28 -20 -13 -20Q4 -20 5 -5Q6 13 -10 15Q-24 16 -30 11Z" fill="#d7263d" stroke="#8a0f1d" stroke-width="1.8"/><path d="M-26 -11Q-18 -24 -6 -16Q-3 -8 -13 -6Q-20 -5 -26 -11Z" fill="#ef5063" stroke="#8a0f1d" stroke-width="1.5"/><path d="M-2 -10Q1 -4 0 4" fill="none" stroke="#ff9aa6" stroke-width="2" stroke-linecap="round"/>';
 const svgBit=(box,html,at='')=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');if(at)g.setAttribute('transform',at);g.innerHTML='<g>'+html+'</g>';box.append(g);return g.firstChild};
@@ -1172,7 +1232,7 @@ async function punch(lake){
     act(f,[{...T(x,y,r0),easing:'cubic-bezier(.1,.8,.3,1)'},{...T(ex,ey,r0+rnd(120,320)),offset:.2,easing:'ease-in-out'},{...T(ex+s,ey+(end-ey)*.35,r0+200),offset:.45,easing:'ease-in-out'},{...T(ex-s,ey+(end-ey)*.7,r0+320),offset:.7,easing:'ease-in-out'},{...T(ex+s*.6,end,r0+420),offset:.9},T(ex+s*.8,end,r0+425,0)],rnd(2300,3900),{easing:'linear'}).then(()=>f.parentNode.remove())}};
   const pow=(word,x,y)=>{const p=Array.from({length:22},(_,i)=>{const a=i*Math.PI/11,q=i%2?21:rnd(34,42);return(Math.cos(a)*q*1.25).toFixed(1)+','+(Math.sin(a)*q*.8).toFixed(1)}).join(' '),b=svgBit(fx,`<polygon points="${p}" fill="#ffc93c" stroke="#e4572e" stroke-width="2.5" stroke-linejoin="round"/><text y="9">${word}</text>`,`translate(${x} ${y})`),t=rnd(-12,12);
     act(b,[{transform:`scale(.2) rotate(${t-20}deg)`,opacity:1},{transform:`scale(1.2) rotate(${t}deg)`,offset:.16},{transform:`scale(1) rotate(${t}deg)`,offset:.28},{transform:`scale(1) rotate(${t}deg)`,opacity:1,offset:.75},{transform:`scale(.9) rotate(${t}deg)`,opacity:0}],850).then(()=>b.parentNode.remove())};
-  const shake=(n=3)=>act(lake,[0,-n,n,-n*.6,n*.4,0].map(v=>({transform:`translate(${v}px,${-v*.6}px)`})),240,{easing:'linear'});
+  const shake=(n=3)=>(lake.closest('.swing')?[...lake.parentNode.children]:[lake]).forEach(x=>act(x,[0,-n,n,-n*.6,n*.4,0].map(v=>({transform:`translate(${v}px,${-v*.6}px)`})),240,{easing:'linear',composite:'add'}));
   const glove=async(x,y,rot,go=130,back=280)=>{noise('swing');const g=svgBit(fx,GLOVE,`translate(${x} ${y}) rotate(${rot})`);await act(g,[{transform:'translateX(-230px)',easing:'cubic-bezier(.6,0,1,.6)'},{transform:'translateX(4px)'}],was?45:go);if(+lake.dataset.busy!==id)g.parentNode.remove();live();act(g,[{transform:'translateX(4px)'},{transform:'translateX(0)',offset:.25,easing:'ease-in'},{transform:'translateX(-1250px)'}],back+260).then(()=>g.parentNode.remove())};
   const dizzy=(x,y,ms)=>{for(let i=0;i<4;i++){const b=svgBit(fx,'<path d="M0 -6L1.700 -1.900L6 -1.700L2.700 1L3.800 5.200L0 2.800L-3.800 5.200L-2.700 1L-6 -1.700L-1.700 -1.900Z" fill="#ffd45e" stroke="#c98a12" stroke-width=".8"/>',`translate(${x} ${y})`),k=[];for(let j=0;j<=24;j++){const a=(i/4+j/24*3)*6.283;k.push({transform:`translate(${Math.cos(a)*21}px,${Math.sin(a)*6}px) scale(${(.85+Math.sin(a)*.25).toFixed(2)})`,opacity:j>21?0:1})}act(b,k,ms,{easing:'linear'}).then(()=>b.parentNode.remove())}};
   const splash=(x,y,n=14)=>{noise('splash');for(let i=0;i<3;i++){const e=svgBit(fx,'<ellipse rx="16" ry="3.500" fill="none" stroke="#fff" stroke-width="1.800"/>',`translate(${x} ${y})`);act(e,[{transform:'scale(.3)',opacity:.9},{transform:'scale(3)',opacity:0}],1100,{delay:i*170,fill:'backwards'}).then(()=>e.parentNode.remove())}
@@ -1200,7 +1260,7 @@ async function punch(lake){
 }
 addEventListener('click',e=>{const p=e.target.closest?.('.pel');if(p)punch(p.closest('.lake'))});
 /* boats and pelican: each picture keeps trying until it arrives */
-for(const n of new Set($$('.lake [data-src]').map(x=>x.dataset.src)))(function get(){const u=`scene/${n}.webp`,i=new Image();i.onload=()=>$$(`.lake [data-src="${n}"]`).forEach(x=>x.setAttribute('href',u));i.onerror=()=>setTimeout(get,15000);i.src=u})();
+for(const n of new Set($$('.lake [data-src]').map(x=>x.dataset.src)))(function get(){const u=`scene/${n}.webp`,i=new Image();i.onload=()=>{art[n]=i;$$(`.lake [data-src="${n}"]`).forEach(x=>x.setAttribute('href',u))};i.onerror=()=>setTimeout(get,15000);i.src=u})();
 /* the painted bridge: one picture for each part of the day, plus a grey one for cloudy days. The sky is see-through, so the sun, moon and clouds are behind it */
 let pic='';
 function drawPic(){const b=document.body,p=b.dataset.phase||'day',want=p==='day'&&(b.classList.contains('sky-grey')||b.classList.contains('wet'))?'grey':p;if(want===pic)return;pic=want;
