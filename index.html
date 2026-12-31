@@ -182,7 +182,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #ph{max-width:680px;margin:auto;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #ph header{position:relative;height:148px;color:var(--skyink);padding:14px 16px;display:flex;justify-content:space-between;align-items:start;gap:12px;overflow:hidden}
 #ph header>svg{position:absolute;inset:0;width:100%;height:100%}#ph header>*:not(svg){position:relative}#ph h1{font-size:27px}
-#me{border:0;min-height:44px;border-radius:8px;padding:6px 14px;font-weight:800;color:#fff;background:var(--c,#0c2a36);max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdr{display:flex;gap:8px}#adm{border:0;min-height:44px;border-radius:8px;padding:6px 14px;font-weight:800;color:#0c2a36;background:#ffd45e}#adm[hidden]{display:none}#me{border:0;min-height:44px;border-radius:8px;padding:6px 14px;font-weight:800;color:#fff;background:var(--c,#0c2a36);max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #body{padding:20px 16px}#body h2{font-size:25px;margin-bottom:12px}#body h2:not(:first-child){margin-top:30px}#body h3{font-size:17px;font-weight:800}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.hd h2{margin:0!important}
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 0;min-height:56px}
@@ -212,7 +212,7 @@ dialog h2{font-size:24px;margin-bottom:14px}dialog label,dialog fieldset{display
 <div id="ph" hidden>
  <div class="flag ex" hidden>Example data. Nothing here is saved. <button data-a="unexample">Back to our board</button></div>
  <div class="flag" id="off" hidden></div>
- <header><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div><h1 class="house">Fennell Bay</h1><button id="me" data-a="who">Who are you?</button></header>
+ <header><svg class="lake" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="wx" aria-hidden="true"></div><h1 class="house">Fennell Bay</h1><span class="hdr"><button id="adm" data-a="admin" hidden>Admin</button><button id="me" data-a="who">Who are you?</button></span></header>
  <div id="body"></div>
  <figure id="phcam" class="cam" hidden><h2>Lake camera</h2><div><img alt="The lake from Belmont" hidden></div><figcaption><span class="shotat"></span>. See the last 24 hours on <a href="https://www.windy.com/webcams/1638846846" target="_blank" rel="noopener">Windy.com</a>.</figcaption></figure>
  <nav id="tabs"></nav>
@@ -935,7 +935,7 @@ async function saveIn(){ // sends only what changed, so two people adding at onc
 const paper=x=>`<div class="paper${x.pin?' pin':''}">${E(x.text)}${x.whosin?inBox(x,'notices'):''}<footer><span>${E(name(x.by))}${x.at>1e6?', '+rel(key(new Date(x.at))).replace(/^To/,'to'):''}</span><button class="edit" data-a="notice" data-id="${E(x.id)}">Edit</button></footer></div>`;
 function drawPhone(){
   const t=today(),el=$('#me');el.textContent=S.people[me]?name(me):'Who are you?';el.style.setProperty('--c',S.people[me]?hue(me):'#0c2a36');
-  $('#off').hidden=!offline||example;$('#off').textContent=offline;
+  $('#adm').hidden=!keeper||tab==='admin';$('#off').hidden=!offline||example;$('#off').textContent=offline;
   $('#tabs').innerHTML=Object.entries(TABS).map(([k,[n,p]])=>`<button data-a="tab" data-id="${k}"${k===tab?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${n}</button>`).join('');
   const b=$('#body');let h='';
   if(tab==='admin'&&!keeper)tab='today';
@@ -943,7 +943,7 @@ function drawPhone(){
   else if(tab==='who'){
     if(b.querySelector('#nm')===document.activeElement&&document.activeElement){const g=b.querySelector('.names');if(g)g.innerHTML=nameBtns();return}
     const keep=b.querySelector('#nm')?.value||'';
-    h=`<h2>Who are you?</h2><p>Tap your name so everyone knows who added what. This phone will remember you.</p>${keeper?`<button class="btn ${cull?'bad':'alt'}" data-a="cull" style="margin-bottom:12px">${cull?'Done deleting':'Delete names'}</button>${cull?'<p class="by">Tap a name to delete it.</p>':''}`:''}<div class="names">${nameBtns()}</div><h3>Not on the list?</h3><form class="join" id="joinf"><input id="nm" aria-label="Your name" placeholder="Your name" maxlength="24" autocomplete="off" value="${E(keep)}"><button class="btn">Add me</button></form><div class="more"><button class="btn alt" data-a="tab" data-id="today">Just looking</button><button class="btn alt" data-a="admin">Admin</button></div>`;
+    h=`<h2>Who are you?</h2><p>Tap your name so everyone knows who added what. This phone will remember you.</p><div class="more" style="margin:0 0 14px"><button class="btn alt" data-a="tab" data-id="today">Just looking</button><button class="btn alt" data-a="admin">Admin</button></div>${keeper?`<button class="btn ${cull?'bad':'alt'}" data-a="cull" style="margin-bottom:12px">${cull?'Done deleting':'Delete names'}</button>${cull?'<p class="by">Tap a name to delete it.</p>':''}`:''}<div class="names">${nameBtns()}</div><h3>Not on the list?</h3><form class="join" id="joinf"><input id="nm" aria-label="Your name" placeholder="Your name" maxlength="24" autocomplete="off" value="${E(keep)}"><button class="btn">Add me</button></form>`;
   }else if(!loaded&&!example)h='<p class="empty">Opening the board…</p>';
   else if(tab==='today'){
     const e=evs(t),n=notes().filter(x=>x.pin);
@@ -1116,7 +1116,7 @@ let idle;const wake=()=>{$('#tv').classList.remove('idle');clearTimeout(idle);id
 addEventListener('pointermove',e=>{const far=mx===null||Math.hypot(e.clientX-mx,e.clientY-my)>3;if(far){mx=e.clientX;my=e.clientY;wake()}});
 addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY;if(e.pointerType==='touch'&&!e.target.closest?.('.pel'))wake()}); // a touch screen has no pointer to move
 addEventListener('wheel',wake);addEventListener('keydown',e=>{if(!['Enter',' '].includes(e.key))wake()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='tv')show('tv');if(h==='join')show('phone')});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='tv')show('tv');if(h==='join')show('phone');if(h==='admin'){show('phone');askCode()}});
 
 /* ---- weather at Fennell Bay: Open-Meteo first, MET Norway if that one is busy ---- */
 const LAT=-32.992,LON=151.6;let skyAt=0;
@@ -1187,7 +1187,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='91d805cc';
+const BUILD='c0452722';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
@@ -1345,10 +1345,10 @@ function drawPic(){const b=document.body,p=b.dataset.phase||'day',want=p==='day'
   const u=`scene/${want}.webp`,i=new Image();i.onload=()=>{if(pic===want)$$('.lake .pic').forEach(x=>x.setAttribute('href',u))};i.onerror=()=>{if(pic===want)setTimeout(()=>{if(pic===want){pic='';drawPic()}},20000)};i.src=u}
 new MutationObserver(drawPic).observe(document.body,{attributes:true,attributeFilter:['class','data-phase']});drawPic();
 function start(d){
-  const h=location.hash.slice(1);view=h==='tv'?'tv':h==='join'||h.startsWith('own=')?'phone':innerWidth<900?'phone':'tv';
+  const h=location.hash.slice(1);view=h==='tv'?'tv':h==='join'||h==='admin'||h.startsWith('own=')?'phone':innerWidth<900?'phone':'tv';
   if(!me)tab='who';
   if(d?.view){view=d.view;tab=d.tab;me=d.me??me}
-  openKeeper();tick();draw();wake();connect().then(()=>{if(d?.example)showExample();if(d?.form){open(d.form.kind,d.form.id,merge(d.form.preset||{},d.vals||{}))}else if(d?.nm&&$('#nm'))$('#nm').value=d.nm});
+  openKeeper().then(()=>{if(h==='admin')askCode()});tick();draw();wake();connect().then(()=>{if(d?.example)showExample();if(d?.form){open(d.form.kind,d.form.id,merge(d.form.preset||{},d.vals||{}))}else if(d?.nm&&$('#nm'))$('#nm').value=d.nm});
   weather();setInterval(weather,60000);document.addEventListener('visibilitychange',weather);
   setInterval(()=>{if(view==='tv'){if(!turning)drawSpin();if(wallOpen)drawWall()}},10000);
   let seen=today();setInterval(()=>{tick();if(today()!==seen){seen=today();draw()}},5000);
