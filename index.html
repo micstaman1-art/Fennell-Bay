@@ -120,7 +120,6 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 #now{color:#fff;white-space:nowrap;font-size:1.12em}#now .wxb{background:#062a3ab8;width:11em;padding-inline:.7em}#tv #now p{font-size:1em;line-height:1.25}.wxs{display:flex;gap:.6em;align-items:stretch}.wxb{border-radius:.6em;padding:.45em .8em;display:grid;align-content:center}.wxb p{font-weight:600}.wxb .small{display:flex;align-items:baseline;gap:.5em;font-weight:600;line-height:1.25}.small b{font:400 1.6em/1.2 "Paytone One",sans-serif}.small span::first-letter{text-transform:uppercase}.small span{display:block}
 .nowrow{display:flex;align-items:center;gap:.7em;font-weight:600;line-height:1.2}.nowrow b{font:400 2.5em/1.15 "Paytone One",sans-serif}.nowrow span{display:block}.nowrow span::first-letter{text-transform:uppercase}#tv .nowrow{font-size:1.02em;gap:.6em}.fc{margin:-4px 0 16px}.fc p{color:var(--soft)}.fc .wxb{background:var(--fill);border-radius:8px;padding:10px 12px;flex:1}.fc .nowrow b{font-size:2.1em}
 #sign{z-index:3;position:absolute;right:3.2em;top:.65em;display:flex;align-items:center;gap:.7em;background:#fff;color:#0c2a36;border-radius:.4em;padding:.35em .35em .35em .9em}#sign svg,#sign .noqr{width:5.5em;height:5.5em;display:block}#sign b{font:400 1.1em/1.15 "Paytone One",sans-serif}
-#nye{position:absolute;z-index:3;right:15.4em;top:.7em;background:#0c2a36e0;color:#fff;border-radius:.4em;padding:.45em .9em .55em;text-align:center;font-weight:600;font-size:.95em;line-height:1.25;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}#nye[hidden]{display:none}#nye b{display:block;white-space:nowrap;margin:0 -.4em;font:400 1.32em/1.2 "Paytone One",sans-serif;color:#ffd45e;font-variant-numeric:tabular-nums}
 #codeis{display:block;font:600 .84em/1.3 Figtree,sans-serif;margin-top:.35em}#codeis[hidden]{display:none}#codeis span{display:block;font-weight:800;font-size:1.15em}
 #tv .low{font-size:.8em;display:grid;grid-template-columns:36.4fr 27fr 36.6fr;min-height:0}
 #tv h2{font-size:2em;margin-bottom:.45em}
@@ -163,7 +162,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
 .flag{background:#ffc93c;color:#0c2a36;font-weight:600;font-size:14px;padding:6px 16px;text-align:center}.flag button{border:0;background:none;text-decoration:underline;font-weight:800;min-height:32px}
 #tv .flag{position:absolute;top:0;left:34vw;width:27vw;z-index:4;border-radius:0 0 8px 8px}
 @media(max-width:899px),(orientation:portrait){#tv{--u:9px;font-size:11.5px;height:auto;min-height:100vh;display:block;overflow:visible}#tv .sky{height:540px}#tv .when{left:16px;top:64px}#tv .clock{font-size:5em}#tools{left:16px;right:auto;top:10px;bottom:auto}
-#tv.idle #tools{opacity:1;pointer-events:auto}#sign{right:16px;top:auto;bottom:16px}#nye{right:16px;top:64px}.stage{height:330px;flex:none}#tv .low{display:block}#left,#tday{margin:16px}#ahead{padding:12px 16px 20px;display:block}#roll{flex:none}#more{display:block;margin:auto;padding:16px 40px 4px}#less{top:4px;padding:16px 40px}#jetty{margin:0 16px;padding-bottom:20px;grid-template-rows:auto}#plane{top:19em}#plane span{max-width:75vw}#tv .flag{position:static;width:auto}}
+#tv.idle #tools{opacity:1;pointer-events:auto}#sign{right:16px;top:auto;bottom:16px}.stage{height:330px;flex:none}#tv .low{display:block}#left,#tday{margin:16px}#ahead{padding:12px 16px 20px;display:block}#roll{flex:none}#more{display:block;margin:auto;padding:16px 40px 4px}#less{top:4px;padding:16px 40px}#jetty{margin:0 16px;padding-bottom:20px;grid-template-rows:auto}#plane{top:19em}#plane span{max-width:75vw}#tv .flag{position:static;width:auto}}
 </style>
 <main id="tv" hidden>
  <div id="shut" role="alert" hidden><p></p></div><div id="bigsay" role="alert" hidden><p></p></div><div id="timer" role="timer" hidden></div><div id="dim" hidden><span></span></div>
@@ -173,7 +172,6 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}[h
   <div id="test" role="group" aria-label="Test mode" hidden></div>
   <div id="plane" role="status"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M8 32Q14 20 40 22L104 26L116 8H120L116 36Q70 46 30 42Q12 42 8 32Z" fill="#ffc93c"/><path d="M34 26L48 6H64L58 26Z" fill="#fff"/><path d="M36 38L50 54H66L62 38Z" fill="#e0a913"/><rect x="3" y="16" width="4" height="32" rx="2" fill="#062a3a"/><path d="M22 23L30 14H42L44 23Z" fill="#8fd4ea"/></svg><u></u><span></span></div>
   <div id="say" role="status" hidden><p></p><small></small><em hidden>Press OK on the remote to hear me</em></div>
-  <div id="nye" hidden></div>
   <div id="sign"><b>Scan<br>to join<small id="codeis" hidden></small></b><div id="qr"></div></div>
  </div>
  <div class="low"><div id="left"><div id="wx"><div id="now" hidden></div><div id="tide"></div></div><section id="ahead"><h2>Coming up</h2><div id="roll" tabindex="0" role="region" aria-label="Coming up"></div><button id="more" aria-label="Show later days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button><button id="less" class="end" aria-label="Show earlier days"><svg viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l9 8 9-8"/></svg></button></section></div><section id="tday"></section><figure id="cam" class="cam" hidden><div><img alt="The lake from Belmont" hidden></div><figcaption><span class="shotat"></span>, <a href="https://www.windy.com/webcams/1638846846" target="_blank" rel="noopener">Windy.com</a></figcaption></figure><div id="jetty"><section id="vid" aria-label="Video"></section><div id="vidbar"><button data-a="vidskip">Skip 5 minutes</button><button data-a="vidbig">Make it small</button><button data-a="vidoff">Hide video</button></div><section id="live" aria-label="Live"></section></div></div>
@@ -506,12 +504,9 @@ function drawTV(){
   const rows=days().filter(k=>k>t),h=rows.length?`<table><thead><tr><th>Day</th><th>Plans</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody>${rows.map(k=>`<tr><td>${k===add(t,1)?'Tomorrow':nice(k,{weekday:'short',day:'numeric'}).replace(',','')}</td><td>${planCell(evs(k))}</td>${['lunch','dinner'].map(m=>`<td><div>${who(meal(k,m))}</div>${on(meal(k,m).wash).length?`<small class="up">Dishes: ${E(words(meal(k,m).wash))}</small>`:''}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p style="font-size:1.4em">That was the last day on the calendar.</p>';
   if(h!==rolled){rolled=h;const el=$('#roll'),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y;fit()} // keep its place when something changes
   arrow();
-  lineUp();$('#jetty').style.setProperty('--badge',document.querySelector('body>iframe')?'60px':'0px'); // keep clear of the host's corner badge
+  $('#jetty').style.setProperty('--badge',document.querySelector('body>iframe')?'60px':'0px'); // keep clear of the host's corner badge
   drawLive();
 }
-function lineUp(){const n=$('#nye'),q=$('#sign');if(getComputedStyle($('#tv')).display!=='grid'){n.style.cssText='';return}
-  const Q=q.getBoundingClientRect(),P=(n.offsetParent||$('#tv')).getBoundingClientRect(),w=Math.min(Q.width,innerWidth*.12);n.style.cssText=`left:${Q.left-P.left-w-innerWidth*.008}px;right:auto;top:${Q.top-P.top}px;width:${w}px;height:${Q.height}px`}
-addEventListener('resize',()=>{if(view==='tv')lineUp()});
 /* captions shrink until all the words fit; a really long one takes a little room from its photo */
 function fitCaps(sel,base){for(const p of $$(sel)){const c=p.parentElement;let f=base(c);const least=Math.max(11,f*.5),room=c.clientHeight*.24;p.style.fontSize=f+'px';while(f>least&&(p.offsetHeight>room||p.scrollWidth>p.clientWidth+1))p.style.fontSize=(f-=1)+'px'}}
 /* photos get as much of the jetty as possible: try every way of splitting them into rows, using their real shapes, and keep the one that shows the most photo. Up to a fifth of one may be trimmed to fill a gap */
@@ -904,14 +899,7 @@ function drawQR(){
 const queue=[];let flying=false;
 function announce(t){if(view!=='tv'||queue.length>5)return;queue.push(t);fly()}
 function fly(){if(flying||!queue.length)return;flying=true;const p=$('#plane');p.querySelector('span').textContent=queue.shift();p.classList.add('fly');setTimeout(()=>{p.classList.remove('fly');flying=false;setTimeout(fly,600)},17000)}
-let test=null,nyeWas='',tideWas='';
-function nye(){ // from 20 December until the end of New Year's Day
-  const d=new Date(),m=d.getMonth(),n=d.getDate(),x=$('#nye');let h='';
-  if(m===0&&n===1)h='<b>Happy New Year!</b>';
-  else if(m===11&&n>=20){const s=Math.max(0,Math.ceil((new Date(d.getFullYear()+1,0,1)-d)/1000)),D=Math.floor(s/86400),H=Math.floor(s/3600)%24,M=Math.floor(s/60)%60,p=v=>String(v).padStart(2,'0');h=(D?`<b>${D} day${D>1?'s':''} ${H} hr${H===1?'':'s'}</b>`:H?`<b>${H} hr${H>1?'s':''} ${M} min</b>`:`<b>${p(M)}:${p(s%60)}</b>`)+'to New Year'}
-  if(h!==nyeWas){nyeWas=h;x.innerHTML=h;x.hidden=!h}
-}
-nye();setInterval(nye,1000);
+let test=null,tideWas='';
 function tick(){
   try{top.alive=Date.now()}catch{} // tells the outer TV page that the board is still running
   const d=new Date();if(test&&!test.boss)d.setHours(0,test.m);const m=test?.m??d.getHours()*60+d.getMinutes();
@@ -1199,7 +1187,7 @@ async function weather(){
 }
 $$('.wx').forEach(x=>x.innerHTML='<div class="rain"><i></i><i></i><i></i></div><div class="gusts">'+[[8,0,5],[24,-2.1,4.2],[40,-3.4,5.6],[58,-1.2,4.6],[15,-4.4,6]].map(([t,d,s])=>`<svg viewBox="0 0 200 36" style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"><path d="M0 22H150Q176 22 174 9Q170 -2 160 4Q154 10 161 14M34 31H112"/></svg>`).join('')+[[12,-.4,3.6],[30,-1.7,4.4],[46,-2.9,3.9],[20,-3.3,5],[62,-.9,4.1],[38,-2.2,3.4]].map(([t,d,s])=>`<b style="top:${t}%;animation-delay:${d}s;animation-duration:${s}s"></b>`).join('')+'</div><div class="flash"></div>');
 /* ---- pick up new versions by itself: version.txt sits beside this page and changes with every update ---- */
-const BUILD='47219457';
+const BUILD='91d805cc';
 async function freshen(){
   if(!BUILD||example||form||test||!$('#spin').hidden||air||rx?.up||wallOpen||$('#gatecode').value||$('#nm')?.value)return; // never interrupt someone typing
   try{const q=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!q.ok)return;const v=(await q.text()).trim();
